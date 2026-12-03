@@ -1,3 +1,4 @@
+
 /*
  * Everything of the system except the CPU and its instruction memory:
  * interconnect, data memory, DMA and accelerator.
@@ -47,9 +48,9 @@ module soc_subsys
 
     // CPU AXI READ DATA
     output logic [AXIL_DATA_WIDTH-1:0] s_axi_rdata,
-    output logic [1:0]                s_axi_rresp,
-    output logic                      s_axi_rvalid,
-    input  logic                      s_axi_rready,
+    output logic [1:0]                 s_axi_rresp,
+    output logic                       s_axi_rvalid,
+    input  logic                       s_axi_rready,
 
     output logic irq_o
 );
@@ -185,13 +186,14 @@ module soc_subsys
     assign mst_awvalid[MST_CPU] = s_axi_awvalid;
     assign s_axi_awready        = mst_awready[MST_CPU];
 
-    assign mst_wdata[MST_CPU]   = s_axi_wdata;
-    assign mst_wstrb[MST_CPU]   = s_axi_wstrb;
-    assign mst_wvalid[MST_CPU]  = s_axi_wvalid;
-    assign s_axi_wready         = mst_wready[MST_CPU];
+    assign mst_wdata[MST_CPU]  = s_axi_wdata;
+    assign mst_wstrb[MST_CPU]  = s_axi_wstrb;
+    assign mst_wvalid[MST_CPU] = s_axi_wvalid;
+    assign s_axi_wready        = mst_wready[MST_CPU];
 
     assign s_axi_bresp  = mst_bresp[MST_CPU];
     assign s_axi_bvalid = mst_bvalid[MST_CPU];
+
     assign mst_bready[MST_CPU] = s_axi_bready;
 
     assign mst_araddr[MST_CPU]  = s_axi_araddr;
@@ -446,8 +448,15 @@ module soc_subsys
     // =====================================================
 
     /*
-     * The decoder routes buffer addresses to the accelerator.
-     * This adapter handles the CTRL/STATUS region.
+     * The decoder routes buffer addresses directly to the
+     * accelerator AXI port.
+     *
+     * The adapter handles the CTRL/STATUS region.
+     *
+     * Its auxiliary shell data interface is not connected
+     * to another module in this subsystem. Therefore its
+     * ready and error inputs must not feed back from its
+     * own request output.
      */
 
     accel_adapter #(
@@ -493,9 +502,10 @@ module soc_subsys
         .data_we_o(),
         .data_addr_o(),
         .data_wdata_o(),
+
         .data_rdata_i('0),
-        .data_ready_i(shell_req),
-        .data_error_i(1'b1)
+        .data_ready_i(1'b1),
+        .data_error_i(1'b0)
 
     );
 

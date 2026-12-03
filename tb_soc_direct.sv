@@ -17,7 +17,7 @@ module tb_soc_direct;
     localparam integer DMEM_WORDS = DMEM_BYTES / 4;
 
     localparam integer MAX_CYCLES = 500000;
-    localparam integer PROGRESS_INTERVAL = 10000;
+    localparam integer PROGRESS_INTERVAL = 1000;
 
     // Parameter block in shared memory
     localparam integer PB_CMD        = 0;
@@ -49,8 +49,14 @@ module tb_soc_direct;
     // C = 19 22
     //     43 50
     //
-    // Four signed int8 values packed little-endian.
+    // Packed little-endian:
+    // 19 = 0x13
+    // 22 = 0x16
+    // 43 = 0x2B
+    // 50 = 0x32
+
     localparam [31:0] EXPECTED_C = 32'h322B1613;
+
 
     // =====================================================
     // CLOCK AND RESET
@@ -62,14 +68,22 @@ module tb_soc_direct;
     wire irq_o;
 
     integer cycles;
+    integer clock_edges;
     integer i;
 
-    initial clk_i = 1'b0;
-
-    always #5 clk_i = ~clk_i;
 
     // =====================================================
-    // SOC INSTANCE
+    // CLOCK GENERATION
+    // =====================================================
+
+    initial begin
+        clk_i = 1'b0;
+        forever #5 clk_i = ~clk_i;
+    end
+
+
+    // =====================================================
+    // SOC TOP-LEVEL
     // =====================================================
 
     soc_top #(
@@ -78,21 +92,58 @@ module tb_soc_direct;
         .DMEM_BYTES(DMEM_BYTES),
         .IMEM_BYTES(IMEM_BYTES)
     ) dut (
-
         .clk_i(clk_i),
         .rst_ni(rst_ni),
         .irq_o(irq_o)
-
     );
 
+
     // =====================================================
-    // INITIALIZATION AND SIMULATION
+    // CLOCK MONITOR
+    // =====================================================
+
+    always @(posedge clk_i) begin
+
+        clock_edges = clock_edges + 1;
+
+        if ((clock_edges <= 10) ||
+            ((clock_edges % 100) == 0)) begin
+
+            $display("");
+            $display(
+                "[CLOCK] EDGE=%0d | TIME=%0t | PC=%08h",
+                clock_edges,
+                $time,
+                dut.imem_addr
+            );
+
+            $display(
+                "        INSTR=%08h | RESET=%b | IRQ=%b",
+                dut.imem_rdata,
+                rst_ni,
+                irq_o
+            );
+
+        end
+
+    end
+
+
+    // =====================================================
+    // MAIN TEST
     // =====================================================
 
     initial begin
 
+        // -------------------------------------------------
+        // INITIAL VALUES
+        // -------------------------------------------------
+
         rst_ni = 1'b0;
+
         cycles = 0;
+        clock_edges = 0;
+
 
         // -------------------------------------------------
         // WAVEFORM
@@ -121,36 +172,42 @@ module tb_soc_direct;
             dut.cpu_rready
         );
 
+
         // -------------------------------------------------
         // INITIALIZE INSTRUCTION MEMORY
         // -------------------------------------------------
 
         $display("");
-        $display("Initializing instruction memory...");
+        $display("[INIT] Initializing instruction memory...");
 
-        // Default unused instructions: NOP
-        for (i = 0; i < IMEM_WORDS; i = i + 1)
+        // Initialize unused instruction words with NOP.
+        for (i = 0; i < IMEM_WORDS; i = i + 1) begin
             dut.u_imem.mem[i] = 32'h00000013;
+        end
 
+        // Load the compiled RISC-V firmware.
         // Firmware contains 39 words (indexes 0 to 38).
         $readmemh(
-            "build/rtl_soc/mm_fw.hex",
+            "05.Verification/soc/firmware/mm_fw.hex",
             dut.u_imem.mem,
             0,
             38
         );
 
+
         // -------------------------------------------------
         // INITIALIZE SHARED DATA MEMORY
         // -------------------------------------------------
 
-        $display("Initializing shared data memory...");
+        $display("[INIT] Initializing shared data memory...");
 
-        for (i = 0; i < DMEM_WORDS; i = i + 1)
+        for (i = 0; i < DMEM_WORDS; i = i + 1) begin
             dut.u_subsys.u_dmem.mem[i] = 32'h00000000;
+        end
+
 
         // -------------------------------------------------
-        // MATRIX A
+        // INITIALIZE MATRIX A
         // -------------------------------------------------
 
         // A = [1 2]
@@ -159,8 +216,9 @@ module tb_soc_direct;
         dut.u_subsys.u_dmem.mem[A_INDEX] =
             32'h04030201;
 
+
         // -------------------------------------------------
-        // MATRIX B
+        // INITIALIZE MATRIX B
         // -------------------------------------------------
 
         // B = [5 6]
@@ -169,12 +227,14 @@ module tb_soc_direct;
         dut.u_subsys.u_dmem.mem[B_INDEX] =
             32'h08070605;
 
+
         // -------------------------------------------------
         // INITIALIZE MATRIX C
         // -------------------------------------------------
 
         dut.u_subsys.u_dmem.mem[C_INDEX] =
             32'h00000000;
+
 
         // -------------------------------------------------
         // CONFIGURE PARAMETER BLOCK
@@ -194,8 +254,9 @@ module tb_soc_direct;
         dut.u_subsys.u_dmem.mem[PB_STATUS] = 32'd0;
         dut.u_subsys.u_dmem.mem[PB_DONE_COUNT] = 32'd0;
 
+
         // -------------------------------------------------
-        // RELEASE RESET
+        // RESET SEQUENCE
         // -------------------------------------------------
 
         repeat (5) @(posedge clk_i);
@@ -204,14 +265,20 @@ module tb_soc_direct;
 
         rst_ni = 1'b1;
 
+
         // -------------------------------------------------
         // START FIRMWARE COMMAND
         // -------------------------------------------------
 
-        // The firmware is polling PB_CMD.
+        // The firmware polls PB_CMD.
         // Setting CMD=1 starts the operation.
 
         dut.u_subsys.u_dmem.mem[PB_CMD] = 32'd1;
+
+
+        // -------------------------------------------------
+        // TEST INFORMATION
+        // -------------------------------------------------
 
         $display("");
         $display("========================================");
@@ -237,12 +304,17 @@ module tb_soc_direct;
         $display("43 50");
 
         $display("");
+        $display("Firmware: mm_fw.hex");
         $display("Starting firmware and DMA...");
-        $display("Progress interval: %0d cycles", PROGRESS_INTERVAL);
+
+        $display("Progress interval: %0d cycles",
+                 PROGRESS_INTERVAL);
+
+        $display("Maximum cycles: %0d", MAX_CYCLES);
+
 
         // -------------------------------------------------
         // WAIT FOR FIRMWARE COMPLETION
-        // WITH PROGRESS MONITOR
         // -------------------------------------------------
 
         while (
@@ -252,12 +324,12 @@ module tb_soc_direct;
 
             @(posedge clk_i);
 
+            // Sample after sequential updates.
+            #1;
+
             cycles = cycles + 1;
 
-            // Print progress every 10,000 cycles
             if ((cycles % PROGRESS_INTERVAL) == 0) begin
-
-                #1;
 
                 $display("");
                 $display(
@@ -279,8 +351,14 @@ module tb_soc_direct;
 
         end
 
-        // Allow final memory updates to settle.
+
+        // -------------------------------------------------
+        // WAIT FOR FINAL MEMORY UPDATES
+        // -------------------------------------------------
+
         @(negedge clk_i);
+        #1;
+
 
         // -------------------------------------------------
         // DISPLAY RESULTS
@@ -313,6 +391,7 @@ module tb_soc_direct;
             dut.u_subsys.u_dmem.mem[PB_DONE_COUNT]
         );
 
+
         $display("");
         $display("Matrix A memory:");
 
@@ -320,6 +399,7 @@ module tb_soc_direct;
             "A = %08h",
             dut.u_subsys.u_dmem.mem[A_INDEX]
         );
+
 
         $display("");
         $display("Matrix B memory:");
@@ -329,6 +409,7 @@ module tb_soc_direct;
             dut.u_subsys.u_dmem.mem[B_INDEX]
         );
 
+
         $display("");
         $display("Matrix C memory:");
 
@@ -336,6 +417,7 @@ module tb_soc_direct;
             "C = %08h",
             dut.u_subsys.u_dmem.mem[C_INDEX]
         );
+
 
         // -------------------------------------------------
         // TIMEOUT CHECK
@@ -377,10 +459,12 @@ module tb_soc_direct;
 
         end
 
+
         // -------------------------------------------------
         // DMA STATUS CHECKS
         // -------------------------------------------------
 
+        // DMA DONE bit must be set.
         if (
             dut.u_subsys.u_dmem.mem[PB_STATUS][1] !== 1'b1
         ) begin
@@ -392,6 +476,8 @@ module tb_soc_direct;
 
         end
 
+
+        // DMA ERROR bit must remain clear.
         if (
             dut.u_subsys.u_dmem.mem[PB_STATUS][2] !== 1'b0
         ) begin
@@ -403,6 +489,7 @@ module tb_soc_direct;
 
         end
 
+
         // -------------------------------------------------
         // MATRIX RESULT CHECK
         // -------------------------------------------------
@@ -411,7 +498,6 @@ module tb_soc_direct;
             dut.u_subsys.u_dmem.mem[C_INDEX] !== EXPECTED_C
         ) begin
 
-            $display("");
             $display(
                 "Expected C = %08h",
                 EXPECTED_C
@@ -423,6 +509,7 @@ module tb_soc_direct;
             );
 
         end
+
 
         // -------------------------------------------------
         // FIRMWARE COMPLETION CHECKS
@@ -439,6 +526,7 @@ module tb_soc_direct;
 
         end
 
+
         if (
             dut.u_subsys.u_dmem.mem[PB_DONE_COUNT] !== 32'd1
         ) begin
@@ -449,6 +537,7 @@ module tb_soc_direct;
             );
 
         end
+
 
         // -------------------------------------------------
         // PASS
