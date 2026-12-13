@@ -1,0 +1,36 @@
+\documentclass[border=8pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{navy}{HTML}{061C5B}
+\definecolor{blue}{HTML}{3D85C6}
+\definecolor{light}{HTML}{EAF2FB}
+\definecolor{pink}{HTML}{D6336C}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\small,
+  b/.style={draw=navy,line width=0.9pt,rounded corners=3pt,fill=light,align=center,
+            minimum height=1.05cm,text=navy},
+  a/.style={-{Latex[length=2.2mm]},line width=1pt,draw=navy}]
+\node[b,text width=2.6cm] (cpu) at (0,3.2) {\textbf{CPU RV32I}\\\scriptsize roda o firmware};
+\node[b,text width=2.8cm] (im) at (4.2,3.2) {\textbf{Memória de}\\\textbf{instruções}};
+\node[draw=blue,fill=blue,text=white,minimum width=11.8cm,minimum height=0.6cm,rounded corners=3pt]
+  (bus) at (4.3,1.75) {\textbf{Interconexão AXI4-Lite}\ \ \scriptsize (prioridade ao DMA)};
+\node[b,text width=2.3cm] (dm) at (-0.6,0.0) {\textbf{Memória}\\\textbf{de dados}\\\scriptsize A, B, C};
+\node[b,text width=2.0cm] (dma) at (2.4,0.0) {\textbf{DMA}\\\scriptsize tiling e\\\scriptsize soma em C};
+\node[b,text width=2.0cm] (ad) at (5.0,0.0) {\textbf{Adaptador}\\\scriptsize CTRL e\\\scriptsize STATUS};
+\node[b,text width=2.4cm] (ac) at (9.0,0.0) {\textbf{Malha S\,$\times$\,S}\\\scriptsize S = 2, 4 ou 8};
+\draw[a] (cpu) -- node[above,font=\scriptsize]{busca} (im);
+\draw[a] (cpu) -- (cpu |- bus.north);
+\draw[a] (dm |- bus.south) -- (dm);
+\draw[a,{Latex[length=2.2mm]}-{Latex[length=2.2mm]}] (dma |- bus.south) -- (dma);
+\draw[a] (ad |- bus.south) -- (ad);
+\draw[a] (ac |- bus.south) -- (ac);
+\draw[a] (ad) -- node[above,font=\scriptsize]{comandos} (ac);
+\draw[a,draw=pink,dashed] (dma.south) -- ++(0,-0.45) -| node[pos=0.25,below,font=\scriptsize,text=pink]{\texttt{irq\_o}}
+  ($(cpu.west)+(-0.55,0)$) -- (cpu.west);
+\node[font=\scriptsize,text=navy,anchor=west] at (6.6,3.2) {\texttt{soc\_top}: só clock, reset e \texttt{irq\_o}};
+\end{tikzpicture}
+\end{document}

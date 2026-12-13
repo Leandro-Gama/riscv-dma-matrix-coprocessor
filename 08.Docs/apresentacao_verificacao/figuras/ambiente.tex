@@ -1,0 +1,46 @@
+\documentclass[border=8pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\definecolor{navy}{HTML}{061C5B}
+\definecolor{blue}{HTML}{3D85C6}
+\definecolor{light}{HTML}{EAF2FB}
+\definecolor{mint}{HTML}{E6F4EA}
+\definecolor{pink}{HTML}{D6336C}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\small,
+  c/.style={draw=navy,line width=0.9pt,rounded corners=3pt,fill=light,align=center,
+            minimum height=0.95cm,text=navy,inner sep=3pt},
+  a/.style={-{Latex[length=2mm]},line width=0.9pt,draw=navy},
+  lbl/.style={font=\scriptsize,text=navy,fill=white,inner sep=1pt}]
+\node[c,text width=2.2cm] (seq) at (0,4.6) {sequences (11)};
+\node[c,text width=2.0cm] (sqr) at (0,3.0) {sequencer};
+\node[c,text width=2.6cm,fill=blue!20] (drv) at (0,1.5) {driver\\\scriptsize\texttt{fw} ou \texttt{bfm} (factory)};
+\node[c,text width=1.9cm] (mon) at (3.6,1.5) {monitor\\\scriptsize passivo};
+\node[draw=navy,dashed,line width=0.8pt,rounded corners=4pt,fit=(sqr)(drv)(mon),inner sep=7pt] (ag) {};
+\node[font=\scriptsize\bfseries,text=navy,anchor=south east] at (ag.north east) {agente \texttt{mm\_agent}};
+\node[c,text width=2.4cm,fill=mint] (ref) at (7.2,4.1) {modelo de referência\\\scriptsize TLM};
+\node[c,text width=2.0cm] (sb) at (10.6,2.8) {scoreboard};
+\node[c,text width=2.0cm] (cov) at (7.2,1.5) {cobertura};
+\node[c,text width=2.0cm] (aut) at (10.6,0.6) {autonomia};
+\node[c,text width=2.4cm] (bus) at (7.2,-0.5) {2 agentes AXI\\\scriptsize passivos};
+\node[draw=pink,line width=0.9pt,rounded corners=3pt,fill=pink!8,text width=6.6cm,align=center,
+  minimum height=1.0cm,text=navy] (dut) at (1.4,-0.5)
+  {\textbf{DUT} \texttt{soc\_top} (ou \texttt{soc\_subsys} sem CPU)\\\scriptsize asserções de sistema
+   e checador de protocolo por \texttt{bind}};
+\draw[a] (seq) -- (sqr);
+\draw[a] (sqr) -- (drv);
+\draw[a] (drv.south) -- node[lbl,left]{memória} (drv.south |- dut.north);
+\draw[a] (mon.south |- dut.north) -- node[lbl,right]{memória} (mon.south);
+\draw[line width=0.9pt,draw=navy] (mon.east) -- (5.4,1.5) -- (5.4,4.1);
+\draw[a] (5.4,4.1) -- (ref.west);
+\draw[a] (5.4,2.8) -- node[lbl,above,pos=0.55]{observado} (sb.west);
+\draw[a] (5.4,1.5) -- (cov.west);
+\draw[a] (ref.east) -| node[lbl,above,pos=0.3]{esperado} (sb.north);
+\draw[a] (dut.east) -- (bus.west);
+\draw[a] (bus.east) -- (aut.west);
+\end{tikzpicture}
+\end{document}
