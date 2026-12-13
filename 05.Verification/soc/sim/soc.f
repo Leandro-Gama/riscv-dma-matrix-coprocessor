@@ -31,8 +31,14 @@
 ../../../04.RTL/accel/accel_top.sv
 ../../../04.RTL/soc/soc_subsys.sv
 ../../../04.RTL/soc/soc_top.sv
-// The CPU: this model until the core is delivered, then the core files in its place.
-../../models/cpu_model.sv
+// RV32I CPU RTL
+../../../04.RTL/cpu/cpu_alu.sv
+../../../04.RTL/cpu/cpu_immediate_generator.sv
+../../../04.RTL/cpu/cpu_register_file.sv
+../../../04.RTL/cpu/cpu_control_unit.sv
+../../../04.RTL/cpu/cpu_core.sv
+../../../04.RTL/cpu/cpu_axi_master.sv
+../../../04.RTL/cpu/cpu_top.sv
 ../../common/axil_checker.sv
 ../../common/accel_shell_checker.sv
 ../../common/axil_checker_bind.sv

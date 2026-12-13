@@ -504,7 +504,7 @@ module soc_subsys
         .data_wdata_o(),
 
         .data_rdata_i('0),
-        .data_ready_i(1'b1),
+        .data_ready_i(1'b0),
         .data_error_i(1'b0)
 
     );
