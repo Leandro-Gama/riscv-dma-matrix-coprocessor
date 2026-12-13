@@ -6,24 +6,26 @@ Projeto final da Fase 03 do CI Digital. O enunciado está em [01.Specs/](01.Spec
 
 ## Status
 
+Situação em 13/12/2026:
+
 | Entrega | Data | Status |
 |---|---|---|
-| E1 · Planejamento, microarquitetura e golden model | 01/11/2026 | em andamento: [especificação](08.Docs/e1_especificacao.md) e [golden model](03.Reference/) |
-| E2 · RTL do acelerador e testes unitários | 14/11/2026 | — |
-| E3 · RTL do DMA e memória compartilhada | 22/11/2026 | — |
-| E4 · Integração top-level, firmware e UVM integrado | 13/12/2026 | — |
-| Final · relatório e apresentação | 18–19/12/2026 | — |
+| E1 · Planejamento, microarquitetura e golden model | 01/11/2026 | concluída: [especificação](08.Docs/e1_especificacao.md), [golden model](03.Reference/) e relatório |
+| E2 · RTL do acelerador e testes unitários | 14/11/2026 | concluída: acelerador com malha de 2, 4 ou 8 e testbench contra o golden model; o teste ainda roda só no Vivado |
+| E3 · RTL do DMA e memória compartilhada | 22/11/2026 | concluída c/ pendências: DMA e memória prontos e rodando no sistema; faltam correções no script e no resumo do testbench do DMA |
+| E4 · Integração top-level, firmware e UVM integrado | 13/12/2026 | em andamento: CPU RV32I real integrada ao top-level e ao ambiente UVM; firmware pronto; 74 de 74 testes com o modelo de CPU, e a mesma regressão com a CPU real em andamento |
+| Final · relatório e apresentação | 18–19/12/2026 | em andamento: síntese do sistema e de cada bloco, relatório, slides e demo entre 14 e 16/12; defesa de 40 minutos, cerca de 10 por bloco |
 
-O andamento detalhado está em [02.Architecture/roadmap.md](02.Architecture/roadmap.md).
+O andamento detalhado, com prazos e pendências de cada bloco, está em [02.Architecture/roadmap.md](02.Architecture/roadmap.md).
 
 ## Time
 
 | Bloco | Responsável | Diretórios |
 |---|---|---|
-| CPU (RV32I + firmware) | _a preencher_ | `04.RTL/cpu`, `06.Firmware` |
-| DMA | _a preencher_ | `04.RTL/dma` |
-| Acelerador (systolic array) | _a preencher_ | `04.RTL/accel` |
-| Sistema (memória, barramento, top-level, golden model, UVM integrado) | Leandro Gama | `04.RTL/common`, `04.RTL/soc`, `03.Reference`, `05.Verification/{common,models,subsys,soc}` |
+| CPU (RV32I + firmware) | Carolina Correia | `04.RTL/cpu`, `06.Firmware`, `05.Verification/unit/cpu` |
+| DMA | Valério Gabriel | `04.RTL/dma`, `05.Verification/unit/dma` |
+| Acelerador (systolic array) | Gustavo Santiago | `04.RTL/accel`, `05.Verification/unit/accel_top_tb.sv` |
+| Sistema (memória, barramento, top-level, golden model, UVM integrado, síntese do sistema) | Leandro Gama | `04.RTL/common`, `04.RTL/soc`, `03.Reference`, `05.Verification/{common,models,subsys,soc,unit/soc}`, `07.Synthesis`, `08.Docs` |
 
 ## Estrutura
 

@@ -1,97 +1,104 @@
 # Roadmap
 
-Documento vivo. Cada entrega parcial é um épico, dividido em sprints curtas. As decisões de arquitetura não são tomadas aqui: elas saem dos estudos do E1 e ficam registradas como ADRs em [decisions/](decisions/).
+Documento vivo com o andamento do projeto até a defesa. Cada entrega lista o que o enunciado pede, quem faz, quando e em que pé está. As decisões de arquitetura não são tomadas aqui: ficam registradas como ADRs (Architecture Decision Records, um arquivo curto por decisão, com o contexto e o porquê) em [decisions/](decisions/).
 
-Depois do E1, a integração avança tratando CPU, DMA e acelerador como **interfaces**: modelos comportamentais com as portas do ICD, trocados pelo RTL real conforme cada bloco é entregue.
+Desde a primeira entrega, a integração trata CPU, DMA e acelerador como **interfaces**: enquanto um bloco não chega, entra no lugar dele um modelo de simulação com as mesmas portas. O modelo é trocado pelo RTL real quando o bloco é entregue.
 
-Status: `—` não iniciada · `em andamento` · `concluída` · `concluída c/ pendências`
+**Atualizado em 13/12/2026.**
 
-## Sprint 0 — Ambiente (29–30/10)
+Status: `—` não iniciado · `em andamento` · `concluído` · `concluído c/ pendências`
 
-| Sprint | Objetivo | Status |
+## Calendário até a defesa
+
+| Data | O quê | Quem |
 |---|---|---|
-| 0 | Estrutura do repositório, convenções, Makefile, `make check`, ambiente UVM de diagnóstico | concluída c/ pendências |
+| dom 13/12 | Entrega 4: CPU real no top-level e no ambiente de verificação | Leandro |
+| seg 14 e ter 15/12 | Síntese do sistema nas 3 malhas, com área, fmax e ciclos | Leandro |
+| até ter 15/12 | Síntese, seção do relatório e slides de cada bloco ([modelo](../08.Docs/final/modelo_secao_bloco.md)) | cada dono |
+| qua 16/12 | Relatório em PDF e slides consolidados | Leandro |
+| sex 18 e sáb 19/12 | Entrega final e defesa: 40 minutos, cerca de 10 por pessoa, cada um apresenta o próprio bloco | todos |
 
-## E1 — Planejamento, microarquitetura e golden model (até 01/11)
+## Entrega 1: planejamento, microarquitetura e golden model (01/11)
 
-O enunciado pede:
-- repositório com estrutura e primeiro commit;
-- especificação com diagrama de blocos, mapa de memória e sinais de interface entre CPU, DMA e acelerador;
-- golden model com tiling.
-
-| Sprint | Período | Objetivo | Saídas | Status |
-|---|---|---|---|---|
-| 1.0 | 30/10 | Repositório no GitHub, colegas convidados, primeiro commit; cada colega roda `make check` | repositório, `main` protegida | concluída |
-| 1.1 | 30/10 | Requisitos e critérios | `requirements.md`, restrições, critérios de decisão, backlog de perguntas | adiada |
-| 1.2 | 30/10 | Estudo de topologia e interconexão | estudo, ADR(s), diagrama top-level v1 | concluída (ADR 0001 + diagrama) |
-| 1.3 | 31/10 | Estudo de interfaces e protocolos | ADRs, **ICD v1.0** (sinais, temporização, mapa de memória e de registradores) | concluída c/ pendências (v1.0 na especificação; pontos a combinar listados nela) |
-| 1.4 | 31/10 | Esqueleto da arquitetura de verificação (o estudo completo vai para a sprint 2.0) | esqueleto do plano de verificação, perguntas em aberto | adiada |
-| 1.5 | 30–31/10 | Golden model (Python) | modelo com tiling, modelo de ciclos, geradores, testes | concluída c/ pendências (modelo com tiling e testes; modelo de ciclos fica para depois) |
-| 1.6 | 01/11 | Fechamento do E1 | especificação única em `08.Docs/e1_especificacao.md` (diagrama, mapa de memória, sinais; aponta para o ICD), relatório consolidado da entrega em `08.Docs/e1_relatorio.md`, ICD v1.0, tag `e1` | em andamento |
-
-**O que cada bloco entrega no E1:**
-
-| Quando | O quê |
-|---|---|
-| 30/10 | Cada dono descreve restrições e preferências para a interface do seu bloco (meia página). |
-| 31/10 | Todos revisam o ICD v0.9. |
-| 01/11 | ICD v1.0 aprovado. |
-
-## E2 — Acelerador e infraestrutura de integração (02/11 → 14/11)
-
-| Sprint | Período | Objetivo | Status |
+| Item | Quem | Status | Onde |
 |---|---|---|---|
-| 2.0 | 02/11 | Estudo da arquitetura de verificação: estratégia por nível, UVM integrado, consumo do golden model, checagem, cobertura (ADR + plano de verificação v0) | — |
-| 2.1 | 03–05/11 | Package comum e memória compartilhada (RTL, testbench, assertions, síntese de verificação) | concluída c/ pendências (RTL, testbenches e assertions prontos; ensaio de síntese pendente) |
-| 2.2 | 04–07/11 | Barramento/interconexão e blocos de sistema (RTL, checker de protocolo, testbench) | em andamento (interconexão e checador de protocolo prontos; adaptador do acelerador e top-level a fazer) |
-| 2.3 | 07–11/11 | Modelos comportamentais dos blocos + VIP do barramento + top-level esqueleto; primeira multiplicação ponta a ponta sobre modelos | — |
-| 2.4 | 11–14/11 | Acelerador real no top-level esqueleto; fechamento do E2 (tag `e2`) | — |
+| Repositório com estrutura de diretórios e primeiro commit | Leandro | concluído | raiz do repositório |
+| Especificação: diagrama de blocos, mapa de memória, registradores e sinais entre CPU, DMA e acelerador | Leandro | concluído | [08.Docs/e1_especificacao.md](../08.Docs/e1_especificacao.md) |
+| Golden model (modelo de referência em Python) com tiling, ou seja, a multiplicação feita bloco a bloco do tamanho da malha | Leandro | concluído | [03.Reference/](../03.Reference/) |
+| Modelo de referência do RV32I em Python | Carolina | concluído | `03.Reference/golden/rv32i_reference_model.py` |
+| Interfaces e registradores do DMA | Valério | concluído | [icd/](icd/) |
+| Decisão do barramento: AXI4-Lite, uma interconexão, prioridade ao DMA | Leandro | concluído | [ADR 0001](decisions/0001-barramento-axi4-lite.md) |
+| Relatório da entrega | Leandro | concluído | `08.Docs/e1_relatorio.pdf` |
 
-**Entregas entre blocos:**
+## Entrega 2: RTL do acelerador e testes unitários (14/11)
 
-| Data | De → para | O quê |
-|---|---|---|
-| 03/11 | Sistema → Acelerador | vetores de teste do golden model |
-| 06–07/11 | Sistema → DMA | RTL da memória e modelo do acelerador |
-| 07/11 | CPU, DMA, Acelerador → Sistema | *stubs* que compilam com as portas do ICD |
-| 09/11 | Sistema → DMA | VIP do barramento (agente que faz o papel da CPU) |
-| 09/11 | Sistema → CPU | modelo do DMA |
-| 12–14/11 | Acelerador | RTL e testbench unitário (2×2 e 4×4, no mínimo) |
-
-## E3 — DMA e memória compartilhada, sem CPU (15/11 → 22/11)
-
-| Sprint | Período | Objetivo | Status |
+| Item | Quem | Status | Onde |
 |---|---|---|---|
-| 3.1 | 15–18/11 | Ambiente de subsistema: o testbench faz o papel da CPU; memória e acelerador reais | — |
-| 3.2 | 18–22/11 | DMA real integrado, regressão por seeds × tamanho da malha, waveform, tag `e3` | — |
+| RTL do acelerador: unidade MAC (multiplica e acumula) e malha sistólica parametrizável, N = 2, 4 ou 8 | Gustavo | concluído (12/11) | [04.RTL/accel/](../04.RTL/accel/) |
+| Testbench do acelerador contra o golden model, nas 3 malhas × 3 larguras de dado | Gustavo | concluído c/ pendências: roda só no Vivado; falta rodar no Xcelium por um alvo do Makefile | `05.Verification/unit/accel_top_tb.sv` |
+| Memórias de dados e de instruções, interconexão AXI4-Lite e adaptador do acelerador, com testbenches e assertions | Leandro | concluído (25/11) | `04.RTL/common/`, `04.RTL/soc/`, `05.Verification/unit/soc/` |
 
-**Entregas entre blocos:** DMA entrega o RTL por volta de 17–18/11. A CPU entrega o core com porta de dados externa (mesmo incompleto).
+## Entrega 3: RTL do DMA e memória compartilhada (22/11)
 
-## E4 — Top-level, firmware e UVM integrado (23/11 → 13/12)
-
-| Sprint | Período | Objetivo | Status |
+| Item | Quem | Status | Onde |
 |---|---|---|---|
-| 4.1 | 23–29/11 | CPU real e firmware no top-level; resultado igual ao golden | concluída c/ pendências: topo e firmware rodando com o modelo de CPU; falta o core |
-| 4.2 | 30/11–06/12 | UVM integrado completo, cobertura, regressão nas 3 configurações, plano de verificação | em andamento: ambiente, cobertura e regressão prontos; falta o plano 1.0 |
-| 4.3 | 07–13/12 | Robustez (injeção de falhas, casos de canto), ensaio da síntese do sistema, tag `e4` | em andamento: falhas e mutantes detectados; falta a síntese do sistema |
+| RTL do DMA: registradores, máquina de estados do tiling, mestre do barramento | Valério | concluído (22/11) | [04.RTL/dma/](../04.RTL/dma/) |
+| Memória de dados compartilhada | Leandro | concluído | `04.RTL/common/mem_data.sv` |
+| Testbench sem CPU, em que o próprio teste faz o papel da CPU: 9 configurações × 11 casos | Valério | concluído c/ pendências: o script aprova mesmo com falha, e o resumo do Xcelium deixa de fora a última configuração | `05.Verification/unit/dma/` |
+| Ambiente UVM sem CPU: memória, interconexão, DMA e acelerador reais | Leandro | concluído (28/11): 74 de 74 testes como esperado | [05.Verification/subsys/](../05.Verification/subsys/) |
+| Revisão do DMA e entrada na branch principal | Leandro | em andamento: revisão técnica feita, pull request aberto; o DMA já roda na branch de integração | — |
+
+## Entrega 4: top-level, firmware e UVM integrado (13/12)
+
+| Item | Quem | Status | Onde |
+|---|---|---|---|
+| Top-level com CPU, memória, DMA e acelerador | Leandro | concluído c/ pendências: a CPU real entrou no top-level em 13/12; a regressão completa com ela está em andamento | `04.RTL/soc/soc_top.sv` |
+| CPU RV32I em RTL | Carolina | concluído c/ pendências (03 e 13/12): integrada ao top-level e ao ambiente UVM; sem interrupção, então o firmware espera o fim lendo o status do DMA | `04.RTL/cpu/` |
+| Firmware em assembly RISC-V, fonte e binário | Leandro | concluído: roda qualquer número de multiplicações sem recompilar | `05.Verification/soc/firmware/` |
+| UVM integrado, comparando C com o golden model | Leandro, com a CPU da Carolina | em andamento: 74 de 74 com o modelo de CPU e cobertura funcional de 100% nas 3 malhas com 8 bits; a mesma regressão com a CPU real está em andamento | [05.Verification/soc/](../05.Verification/soc/README.md) |
+| Plano de verificação | Leandro | concluído (versão 1.0) | `08.Docs/plano_de_verificacao/` |
+
+## Entrega final e defesa (18 e 19/12)
+
+| Item | Quem | Prazo | Status |
+|---|---|---|---|
+| Síntese do sistema nas 3 malhas: área, fmax e ciclos de uma multiplicação de teste | Leandro | ter 15/12 | — |
+| Síntese de cada bloco: área, fmax, caminho crítico; o acelerador nas 3 malhas | cada dono | ter 15/12 | — |
+| Seção de cada bloco no relatório, seguindo o [modelo](../08.Docs/final/modelo_secao_bloco.md) | cada dono | ter 15/12 | — |
+| Relatório técnico em PDF único: arquitetura, máquina de estados do DMA, protocolo CPU–DMA–acelerador, análise das 3 malhas e trade-offs | Leandro consolida | qua 16/12 | — |
+| Slides para cerca de 10 minutos por bloco, e a consolidação | cada dono; Leandro | ter 15 e qua 16/12 | — |
+| Demo de waveform de uma operação completa (configuração, DMA, cálculo na malha, escrita de C) | Leandro | qua 16/12 | em andamento: já existe a captura de uma operação; faltam o roteiro e o script |
+| Defesa: 40 minutos, cerca de 10 por pessoa; a parte do Sistema mostra como os blocos se conectam, a verificação, a síntese do sistema e a demo | todos | sex 18 / sáb 19/12 | — |
+
+## Pendências por bloco
+
+Síntese, seção do relatório e slides de cada bloco até **ter 15/12**. As correções de código abaixo são desejáveis antes disso.
+
+**CPU (Carolina):**
+- mover os testes da raiz (`tb_cpu_top.sv`, `tb_soc_direct.sv`) para `05.Verification/unit/cpu/`, com caminhos a partir da raiz do repositório e uma linha de veredito no log;
+- README do core em `04.RTL/cpu/`;
+- seção do relatório (CPU e firmware) e slides;
+- área e fmax do core.
+
+**DMA (Valério):**
+- no testbench, o resumo contar todas as configurações e a linha "OK" não sair quando C difere do esperado;
+- as 3 violações de lint em `dma_dp.sv` e `dma_regs.sv`;
+- desejável: levar `soc_dmem` e `soc_accel_csr`, que só servem ao teste do DMA, de `04.RTL/soc/` para junto do testbench;
+- seção do relatório, com a máquina de estados em figura, e slides;
+- área e fmax do DMA.
+
+**Acelerador (Gustavo):**
+- README com a interface como ela está no RTL, a latência de carga e de cálculo, a largura do acumulador e o motivo de a saída ter `DATA_WIDTH` bits;
+- seção do relatório, com a justificativa das larguras que o enunciado pede, e slides;
+- área, fmax e caminho crítico nas 3 malhas.
+
+**Sistema (Leandro):**
+- regressão completa com a CPU real nas 3 malhas, mantendo o modelo de CPU como opção;
+- rever as mudanças que a integração da CPU fez em arquivos do Sistema: como termina um acesso ao acelerador que não cai em nenhum registrador, e a checagem de protocolo nas portas mestre do barramento, que foi retirada;
+- voltar a elaborar os testbenches que usam a porta antiga do acelerador;
+- o script do teste do DMA passar a reprovar quando há falha;
+- alvos do Makefile para rodar no Xcelium os testes do DMA e do acelerador;
+- síntese do sistema nas 3 malhas, com a área de cada bloco dentro do sistema;
+- demo de waveform, relatório e slides consolidados.
 
 O ambiente de verificação do sistema e o modo de rodar estão em [05.Verification/soc/README.md](../05.Verification/soc/README.md).
-
-**Entregas entre blocos:**
-
-| Data | Bloco | O quê |
-|---|---|---|
-| 24/11 | CPU | core |
-| 25/11 | CPU | firmware |
-| 29/11 | time | decisão sobre interrupção |
-| 06/12 | todos | relatórios de síntese de cada bloco |
-
-## Final — Síntese do sistema, análise, demo e relatório (14/12 → 19/12)
-
-| Sprint | Período | Objetivo | Status |
-|---|---|---|---|
-| F.1 | 14–15/12 | Síntese do sistema nas 3 configurações, métricas e ciclos medidos | — |
-| F.2 | 15–16/12 | Análise de trade-offs (área, fmax, ciclos, latência, utilização) e relatório | — |
-| F.3 | 16–17/12 | Demo em waveform, slides consolidados, ensaio; tag `final` | — |
-
-**Entregas entre blocos:** cada bloco entrega a sua seção do relatório e os seus slides até 15/12.
