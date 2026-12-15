@@ -33,4 +33,28 @@ make regress-accel SEEDS="1 2"                 # 4 testes × 9 configurações �
 make sim-accel TEST=accel_smoke_test PLUSARGS=+ERR_INJECT   # deve dar SIM FAIL
 ```
 
-Logs e cobertura ficam em `build/accel_uvm/n<N>_w<DW>/`.
+Os logs ficam em `build/accel_uvm/n<N>_w<DW>/`.
+
+## Cobertura (IMC)
+
+Todo `sim-accel` grava cobertura de código e funcional em `build/cov_work/accel_n<N>_w<DW>/<teste>_s<seed>`. O que é medido está em `accel_cov.ccf`:
+
+- **código** (bloco, expressão, FSM, toggle): só a hierarquia `tb_accel_uvm.dut`, sem o TB nem as interfaces;
+- **funcional**: os covergroups de `accel_coverage.sv`, por tipo e por instância.
+
+```bash
+make regress-accel SEEDS="1 2"   # ou alguns sim-accel
+make cov-report                  # merge (union) de todos os runs + relatórios
+make cov-gui                     # abre o merge no IMC (WSLg)
+make cov-gui RUN=build/cov_work/accel_n4_w16/accel_rand_test_s1   # um run isolado
+```
+
+`cov-merge` junta as 9 configurações com `-initial_model union_all`, já que cada `N × DW` elabora um modelo diferente. `cov-report` gera:
+
+| Arquivo | Conteúdo |
+|---|---|
+| `build/cov_report/summary.txt` | resumo por tipo: bloco, expressão, toggle, FSM, covergroup |
+| `build/cov_report/covergroups.txt` | bins de cada covergroup |
+| `build/cov_report/html/` | relatório HTML detalhado (`report_metrics`) |
+
+`cg_accel_data` amostra a classe do valor (`value_e`: MIN, NEG, −1, 0, 1, POS, MAX) em vez do valor cru. Assim o covergroup é o mesmo em todo `DATA_WIDTH` e o merge não descarta bins.

@@ -6,6 +6,9 @@ class accel_coverage extends uvm_component;
   typedef enum {REG_IN, REG_OUT, REG_OTHER} region_e;
   typedef enum {STRB_FULL, STRB_ZERO, STRB_ONE, STRB_PARTIAL} strb_e;
   typedef enum {AW_FIRST, W_FIRST, AW_W_SAME} order_e;
+  // Operand value class: the covergroup does not depend on DW, so IMC can merge the
+  // N x DW configurations into one cg_accel_data.
+  typedef enum {V_MIN, V_NEG, V_MINUS_ONE, V_ZERO, V_ONE, V_POS, V_MAX} value_e;
 
   uvm_analysis_imp_axil #(accel_axil_exp, accel_coverage) axil_imp;
   uvm_analysis_imp_ctrl #(ctrl_item, accel_coverage)      ctrl_imp;
@@ -51,16 +54,8 @@ class accel_coverage extends uvm_component;
     x_clr: cross cp_error_set, cp_invalid;
   endgroup
 
-  covergroup cg_accel_data with function sample (bit is_weight, elem_t value);
-    cp_value: coverpoint value {
-      bins min = {MIN_VAL};
-      bins neg = {[MIN_VAL + 1 : -2]};
-      bins minus_one = {-1};
-      bins zero = {0};
-      bins one = {1};
-      bins pos = {[2 : MAX_VAL - 1]};
-      bins max = {MAX_VAL};
-    }
+  covergroup cg_accel_data with function sample (bit is_weight, value_e value);
+    cp_value: coverpoint value;
     cp_operand: coverpoint is_weight;
     x_operand_value: cross cp_operand, cp_value;
   endgroup
@@ -99,8 +94,8 @@ class accel_coverage extends uvm_component;
 
   function void write_op(accel_op t);
     for (int k = 0; k < N * N; k++) begin
-      cg_accel_data.sample(1'b0, t.a[k]);
-      cg_accel_data.sample(1'b1, t.w[k]);
+      cg_accel_data.sample(1'b0, value_class(t.a[k]));
+      cg_accel_data.sample(1'b1, value_class(t.w[k]));
     end
     cg_accel_op.sample(t.wrapped);
   endfunction
@@ -109,6 +104,16 @@ class accel_coverage extends uvm_component;
     if (addr >= IN_BASE && addr - IN_BASE < BYTES) return REG_IN;
     if (addr >= OUT_BASE && addr - OUT_BASE < BYTES) return REG_OUT;
     return REG_OTHER;
+  endfunction
+
+  function value_e value_class(elem_t value);
+    longint v = value;
+    if (v == MIN_VAL) return V_MIN;
+    if (v == MAX_VAL) return V_MAX;
+    if (v == -1) return V_MINUS_ONE;
+    if (v == 0) return V_ZERO;
+    if (v == 1) return V_ONE;
+    return v < 0 ? V_NEG : V_POS;
   endfunction
 
   function strb_e strb_class(bit [3:0] strb);
