@@ -16,11 +16,22 @@ SMOKE_BUILD := $(BUILD)/env_smoke
 
 XRUN_FLAGS  := -uvm -access +rwc -timescale 1ns/1ps
 
+# Accelerator UVM: one N x DW configuration per run.
+N           ?= 2
+DW          ?= 8
+SEEDS       ?= 1 2
+PLUSARGS    ?=
+ACCEL_TESTS := accel_smoke_test accel_directed_test accel_rand_test accel_err_test
+ACCEL_DIR   := 05.Verification/unit/accel_uvm
+ACCEL_BUILD := $(BUILD)/accel_uvm/n$(N)_w$(DW)
+ACCEL_FLAGS := $(XRUN_FLAGS) -F ../../../$(ACCEL_DIR)/accel_uvm.f -top tb_accel_uvm \
+               -define ACCEL_N=$(N) -define ACCEL_DW=$(DW)
+
 LINT_SRCS := $(shell find 04.RTL $(SMOKE_DIR) -name '*.sv' 2>/dev/null | sort)
 
 .DEFAULT_GOAL := help
 
-.PHONY: help check test lint elab-smoke sim-smoke clean
+.PHONY: help check test lint elab-smoke sim-smoke elab-accel sim-accel regress-accel clean
 
 help:
 	@echo "Targets (run inside WSL from the repo root):"
@@ -29,6 +40,9 @@ help:
 	@echo "  lint        Verible lint of 04.RTL and the smoke environment"
 	@echo "  elab-smoke  elaborate the UVM smoke environment"
 	@echo "  sim-smoke   simulate the UVM smoke test (needs license), TEST=$(TEST) SEED=$(SEED)"
+	@echo "  elab-accel  elaborate the accelerator UVM environment, N=$(N) DW=$(DW)"
+	@echo "  sim-accel   accelerator UVM test with coverage, TEST=<accel_*_test> SEED N DW PLUSARGS"
+	@echo "  regress-accel  4 accelerator tests x 9 configurations x SEEDS=\"$(SEEDS)\""
 	@echo "  clean       remove $(BUILD)/"
 
 check: test lint elab-smoke
@@ -53,6 +67,25 @@ sim-smoke:
 	rc=0; (cd $(SMOKE_BUILD) && $(XRUN) $(XRUN_FLAGS) -F ../../$(SMOKE_DIR)/env_smoke.f -top tb_env_smoke \
 	  +UVM_TESTNAME=$(TEST) -svseed $(SEED) -l $(TEST)_s$(SEED).log > /dev/null) || rc=$$?; \
 	bash $(SCRIPTS)/uvm_verdict.sh $(SMOKE_BUILD)/$(TEST)_s$(SEED).log $$rc
+
+elab-accel:
+	@mkdir -p $(ACCEL_BUILD) && rm -f $(ACCEL_BUILD)/elab.log
+	rc=0; (cd $(ACCEL_BUILD) && $(XRUN) $(ACCEL_FLAGS) -elaborate -l elab.log > /dev/null) || rc=$$?; \
+	bash $(SCRIPTS)/elab_check.sh $(ACCEL_BUILD)/elab.log $$rc
+
+sim-accel:
+	@mkdir -p $(ACCEL_BUILD) && rm -f $(ACCEL_BUILD)/$(TEST)_s$(SEED).log
+	rc=0; (cd $(ACCEL_BUILD) && $(XRUN) $(ACCEL_FLAGS) -coverage all -covoverwrite \
+	  -covtest $(TEST)_s$(SEED) +UVM_TESTNAME=$(TEST) -svseed $(SEED) $(PLUSARGS) \
+	  -l $(TEST)_s$(SEED).log > /dev/null) || rc=$$?; \
+	bash $(SCRIPTS)/uvm_verdict.sh $(ACCEL_BUILD)/$(TEST)_s$(SEED).log $$rc
+
+regress-accel:
+	@fail=0; for n in 2 4 8; do for dw in 8 16 32; do for t in $(ACCEL_TESTS); do \
+	  for s in $(SEEDS); do \
+	    $(MAKE) --no-print-directory sim-accel N=$$n DW=$$dw TEST=$$t SEED=$$s || fail=$$((fail+1)); \
+	  done; done; done; done; \
+	echo "REGRESS ACCEL: $$fail falha(s)"; test $$fail -eq 0
 
 clean:
 	rm -rf $(BUILD)
