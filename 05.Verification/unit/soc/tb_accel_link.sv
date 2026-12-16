@@ -185,7 +185,25 @@ module tb_accel_link
       .start_i    (acc_start),
       .clr_error_i(acc_clr),
       .status_o   (acc_status),
-      .s_axi      (acc_bus)
+      .s_axi_awaddr (acc_bus.awaddr),
+      .s_axi_awprot (acc_bus.awprot),
+      .s_axi_awvalid(acc_bus.awvalid),
+      .s_axi_awready(acc_bus.awready),
+      .s_axi_wdata  (acc_bus.wdata),
+      .s_axi_wstrb  (acc_bus.wstrb),
+      .s_axi_wvalid (acc_bus.wvalid),
+      .s_axi_wready (acc_bus.wready),
+      .s_axi_bresp  (acc_bus.bresp),
+      .s_axi_bvalid (acc_bus.bvalid),
+      .s_axi_bready (acc_bus.bready),
+      .s_axi_araddr (acc_bus.araddr),
+      .s_axi_arprot (acc_bus.arprot),
+      .s_axi_arvalid(acc_bus.arvalid),
+      .s_axi_arready(acc_bus.arready),
+      .s_axi_rdata  (acc_bus.rdata),
+      .s_axi_rresp  (acc_bus.rresp),
+      .s_axi_rvalid (acc_bus.rvalid),
+      .s_axi_rready (acc_bus.rready)
   );
 
   // Reference: a second accelerator wired straight to a driver, to count cycles against.
@@ -245,7 +263,25 @@ module tb_accel_link
       .start_i    (1'b0),
       .clr_error_i(1'b0),
       .status_o   (ref_status),
-      .s_axi      (ref_bus)
+      .s_axi_awaddr (ref_bus.awaddr),
+      .s_axi_awprot (ref_bus.awprot),
+      .s_axi_awvalid(ref_bus.awvalid),
+      .s_axi_awready(ref_bus.awready),
+      .s_axi_wdata  (ref_bus.wdata),
+      .s_axi_wstrb  (ref_bus.wstrb),
+      .s_axi_wvalid (ref_bus.wvalid),
+      .s_axi_wready (ref_bus.wready),
+      .s_axi_bresp  (ref_bus.bresp),
+      .s_axi_bvalid (ref_bus.bvalid),
+      .s_axi_bready (ref_bus.bready),
+      .s_axi_araddr (ref_bus.araddr),
+      .s_axi_arprot (ref_bus.arprot),
+      .s_axi_arvalid(ref_bus.arvalid),
+      .s_axi_arready(ref_bus.arready),
+      .s_axi_rdata  (ref_bus.rdata),
+      .s_axi_rresp  (ref_bus.rresp),
+      .s_axi_rvalid (ref_bus.rvalid),
+      .s_axi_rready (ref_bus.rready)
   );
 
   task automatic check(input string name, input logic cond);
@@ -320,7 +356,7 @@ module tb_accel_link
     // Commands reach the accelerator, STATUS comes from it, byte writes keep the other bytes.
     expect_write("DATA_IN palavra 0", DIN, 32'h4433_2211, 4'hF, RESP_OKAY);
     expect_write("DATA_IN so o byte 1", DIN, 32'h0000_AA00, 4'b0010, RESP_OKAY);
-    check("escrita por byte preservada no buffer", u_accel.input_q[0] == 32'h4433_AA11);
+    check("escrita por byte preservada no buffer", u_accel.input_q[31:0] == 32'h4433_AA11);
     seen_load = 1'b0;
     fork
       begin

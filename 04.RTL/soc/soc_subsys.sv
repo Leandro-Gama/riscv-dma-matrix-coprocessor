@@ -175,6 +175,7 @@ module soc_subsys
     logic acc_clr_error;
 
     logic shell_req;
+    logic shell_ready_q;
 
     wire [AXIL_DATA_WIDTH-1:0] acc_status;
 
@@ -449,15 +450,17 @@ module soc_subsys
 
     /*
      * The decoder routes buffer addresses directly to the
-     * accelerator AXI port.
-     *
-     * The adapter handles the CTRL/STATUS region.
-     *
-     * Its auxiliary shell data interface is not connected
-     * to another module in this subsystem. Therefore its
-     * ready and error inputs must not feed back from its
-     * own request output.
+     * accelerator AXI port; the adapter only sees CTRL/STATUS.
+     * Its buffer side has nothing behind it, so a stray request
+     * is answered one cycle later with an error instead of
+     * hanging the bus. The answer is registered so the ready
+     * input never depends combinationally on the request output.
      */
+
+    always_ff @(posedge clk_i or negedge rst_ni) begin
+        if (!rst_ni) shell_ready_q <= 1'b0;
+        else shell_ready_q <= shell_req && !shell_ready_q;
+    end
 
     accel_adapter #(
         .BASE_ADDR(ACCEL_BASE),
@@ -504,8 +507,8 @@ module soc_subsys
         .data_wdata_o(),
 
         .data_rdata_i('0),
-        .data_ready_i(1'b0),
-        .data_error_i(1'b0)
+        .data_ready_i(shell_ready_q),
+        .data_error_i(1'b1)
 
     );
 

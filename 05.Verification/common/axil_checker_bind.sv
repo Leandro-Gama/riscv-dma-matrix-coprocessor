@@ -24,6 +24,30 @@ bind axil_slave_port axil_checker #(
     .rready(s_axi_rready)
 );
 
+bind axil_master_port axil_checker #(
+    .NAME("master")
+) u_chk (
+    .clk_i(clk_i),
+    .rst_ni(rst_ni),
+    .awaddr(m_axi_awaddr),
+    .awvalid(m_axi_awvalid),
+    .awready(m_axi_awready),
+    .wdata(m_axi_wdata),
+    .wstrb(m_axi_wstrb),
+    .wvalid(m_axi_wvalid),
+    .wready(m_axi_wready),
+    .bresp(m_axi_bresp),
+    .bvalid(m_axi_bvalid),
+    .bready(m_axi_bready),
+    .araddr(m_axi_araddr),
+    .arvalid(m_axi_arvalid),
+    .arready(m_axi_arready),
+    .rdata(m_axi_rdata),
+    .rresp(m_axi_rresp),
+    .rvalid(m_axi_rvalid),
+    .rready(m_axi_rready)
+);
+
 bind accel_adapter accel_shell_checker u_shell_chk (
     .clk_i(clk_i),
     .rst_ni(rst_ni),

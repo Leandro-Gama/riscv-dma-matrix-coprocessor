@@ -72,4 +72,4 @@ ok mm_smoke_test S=4 W=8 seed=1 expect=fail BUG=mem_strobe :: SIM PASS (failure 
 ok mm_smoke_test S=4 W=8 seed=1 expect=fail BUG=adapter_level :: SIM PASS (failure expected and seen): TEST FAIL: mm_smoke_test UVM_ERROR=33 UVM_FATAL=0 ops=1 finished=1 (build/uvm/subsys_s4_w8_bug_adapter_level/mm_smoke_test_s1.log)
 ok mm_smoke_test S=4 W=8 seed=1 expect=fail BUG=dma_row_step :: SIM PASS (failure expected and seen): TEST FAIL: mm_smoke_test UVM_ERROR=10 UVM_FATAL=0 ops=1 finished=1 (build/uvm/subsys_s4_w8_bug_dma_row_step/mm_smoke_test_s1.log)
 ok mm_limits_test S=4 W=8 seed=1 expect=fail BUG=dma_k_sum :: SIM PASS (failure expected and seen): TEST FAIL: mm_limits_test UVM_ERROR=36 UVM_FATAL=0 ops=10 finished=1 (build/uvm/subsys_s4_w8_bug_dma_k_sum/mm_limits_test_s1.log)
-REGRESS: 74 run(s), 74 as expected, 0 unexpected, 576s, harness subsys, meshes 2 4 8
+REGRESS: 74 run(s), 74 as expected, 0 unexpected, 613s, harness subsys, meshes 2 4 8

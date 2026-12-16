@@ -11,7 +11,7 @@ EXTRA       ?=
 TEST        ?=
 UNIT_TOP    ?= tb_axil_port_loop
 
-TB          ?= subsys
+TB          ?= soc
 ARRAY_SIZE  ?= 4
 DATA_WIDTH  ?= 8
 NUM_OPS     ?=

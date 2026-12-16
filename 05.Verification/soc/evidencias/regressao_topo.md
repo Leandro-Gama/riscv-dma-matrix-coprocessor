@@ -75,4 +75,4 @@
 | mm_smoke_test BUG=dma_row_step | 4 | 8 | 1 | fail | ok (FAIL) | 10 | 1 | 29.76% | build/uvm/soc_s4_w8_bug_dma_row_step/mm_smoke_test_s1.log |
 | mm_limits_test BUG=dma_k_sum | 4 | 8 | 1 | fail | ok (FAIL) | 36 | 10 | 72.72% | build/uvm/soc_s4_w8_bug_dma_k_sum/mm_limits_test_s1.log |
 
-REGRESS: 74 run(s), 74 as expected, 0 unexpected, 580s, harness soc, meshes 2 4 8
+REGRESS: 74 run(s), 74 as expected, 0 unexpected, 647s, harness soc, meshes 2 4 8

@@ -162,7 +162,26 @@ module dma_subsys_case #(
 
     accel_top #(.N(N), .DATA_WIDTH(DATA_WIDTH)) u_acc (
         .clk_i(clk), .rst_ni(rst_n), .mode_i(acc_mode), .load_i(acc_load),
-        .start_i(acc_start), .clr_error_i(acc_clr_error), .status_o(acc_status), .s_axi(acc_bus)
+        .start_i(acc_start), .clr_error_i(acc_clr_error), .status_o(acc_status),
+        .s_axi_awaddr(acc_bus.awaddr),
+        .s_axi_awprot(acc_bus.awprot),
+        .s_axi_awvalid(acc_bus.awvalid),
+        .s_axi_awready(acc_bus.awready),
+        .s_axi_wdata(acc_bus.wdata),
+        .s_axi_wstrb(acc_bus.wstrb),
+        .s_axi_wvalid(acc_bus.wvalid),
+        .s_axi_wready(acc_bus.wready),
+        .s_axi_bresp(acc_bus.bresp),
+        .s_axi_bvalid(acc_bus.bvalid),
+        .s_axi_bready(acc_bus.bready),
+        .s_axi_araddr(acc_bus.araddr),
+        .s_axi_arprot(acc_bus.arprot),
+        .s_axi_arvalid(acc_bus.arvalid),
+        .s_axi_arready(acc_bus.arready),
+        .s_axi_rdata(acc_bus.rdata),
+        .s_axi_rresp(acc_bus.rresp),
+        .s_axi_rvalid(acc_bus.rvalid),
+        .s_axi_rready(acc_bus.rready)
     );
 
     task automatic check(input bit condition, input string message);
