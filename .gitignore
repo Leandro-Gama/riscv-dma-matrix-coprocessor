@@ -9,6 +9,9 @@ xrun.log
 *.shm/
 .simvision/
 *.diag
+imc.key
+imc.log
+mdv.log
 *.fsdb
 # Waveform dumps are build output; targeted VCDs kept as evidence live under evidencias/
 *.vcd

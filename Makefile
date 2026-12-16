@@ -211,5 +211,49 @@ syn-one:
 	SYN_TOP=$(SYN_TOP) SYN_RUN=$(SYN_RUN) SYN_PERIOD=$(SYN_PERIOD) SYN_PARAMS='$(SYN_PARAMS)' SYN_EFFORT=$(SYN_EFFORT) 	  $(GENUS) -no_gui -f $(SYN_DIR)/scripts/syn_block.tcl -log $(BUILD)/syn/$(SYN_RUN).log > /dev/null
 	@bash $(SCRIPTS)/syn_verdict.sh $(SYN_DIR)/runs/$(SYN_RUN) $(BUILD)/syn/$(SYN_RUN).log
 
+elab-accel:
+	@mkdir -p $(ACCEL_BUILD) && rm -f $(ACCEL_BUILD)/elab.log
+	rc=0; (cd $(ACCEL_BUILD) && $(XRUN) $(ACCEL_FLAGS) -elaborate -l elab.log > /dev/null) || rc=$$?; \
+	bash $(SCRIPTS)/elab_check.sh $(ACCEL_BUILD)/elab.log $$rc
+
+sim-accel:
+	@mkdir -p $(ACCEL_BUILD) && rm -f $(ACCEL_BUILD)/$(TEST)_s$(SEED).log
+	rc=0; (cd $(ACCEL_BUILD) && $(XRUN) $(ACCEL_FLAGS) $(COV_FLAGS) \
+	  -covtest $(TEST)_s$(SEED) +UVM_TESTNAME=$(TEST) -svseed $(SEED) $(PLUSARGS) \
+	  -l $(TEST)_s$(SEED).log > /dev/null) || rc=$$?; \
+	bash $(SCRIPTS)/uvm_verdict.sh $(ACCEL_BUILD)/$(TEST)_s$(SEED).log $$rc
+
+regress-accel:
+	@fail=0; for n in 2 4 8; do for dw in 8 16 32; do for t in $(ACCEL_TESTS); do \
+	  for s in $(SEEDS); do \
+	    $(MAKE) --no-print-directory sim-accel N=$$n DW=$$dw TEST=$$t SEED=$$s || fail=$$((fail+1)); \
+	  done; done; done; done; \
+	echo "REGRESS ACCEL: $$fail falha(s)"; test $$fail -eq 0
+
+# Union merge: the 9 configurations elaborate different models (N x N PEs, DW-sized bins).
+cov-merge:
+	@runs=$$(find $(COV_WORK) -mindepth 2 -maxdepth 2 -type d 2>/dev/null | sort); \
+	if [ -z "$$runs" ]; then echo "COV: no runs in $(COV_WORK) (run sim-accel or regress-accel)"; exit 1; fi; \
+	mkdir -p $(dir $(COV_MERGED)) && printf '%s\n' $$runs > $(dir $(COV_MERGED))runs.txt; \
+	echo "COV: merging $$(printf '%s\n' $$runs | wc -l) run(s)"; \
+	$(IMC) -nocopyright -logfile $(dir $(COV_MERGED))merge.log -execcmd \
+	  "merge -runfile $(dir $(COV_MERGED))runs.txt -initial_model union_all -out $(COV_MERGED) -overwrite" \
+	  > /dev/null && echo "COV MERGED: $(COV_MERGED)"
+
+cov-report: cov-merge
+	@mkdir -p $(COV_REPORT) && rm -f $(COV_REPORT)/summary.txt $(COV_REPORT)/covergroups.txt
+	@$(IMC) -nocopyright -logfile $(COV_REPORT)/report.log -execcmd \
+	  "load -run $(COV_MERGED); \
+	   report -summary -type -metrics overall:block:expression:toggle:fsm:covergroup \
+	     -out $(COV_REPORT)/summary.txt; \
+	   report -detail -metrics covergroup -all -type -out $(COV_REPORT)/covergroups.txt; \
+	   report_metrics -detail -metrics all -out $(COV_REPORT)/html -overwrite" > /dev/null
+	@cat $(COV_REPORT)/summary.txt
+	@echo "COV REPORT: $(COV_REPORT)/summary.txt, covergroups.txt, html/"
+
+RUN ?= $(COV_MERGED)
+cov-gui:
+	$(IMC) -gui -load $(RUN) &
+
 clean:
 	rm -rf $(BUILD)

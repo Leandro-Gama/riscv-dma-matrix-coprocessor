@@ -2,9 +2,9 @@
 
 | Diretório | Conteúdo | Dono |
 |---|---|---|
-| `common/` | VIP compartilhado, assertions de protocolo, scripts de veredito | Sistema |
+| `common/` | VIP compartilhado (agente AXI4-Lite em `vip/axil/`), assertions de protocolo, scripts de veredito | Sistema |
 | `models/` | modelos comportamentais dos blocos, conformes ao ICD | Sistema |
-| `unit/` | testbenches unitários, um subdiretório por bloco | dono de cada bloco |
+| `unit/` | testbenches unitários, um subdiretório por bloco; UVM do acelerador em [`unit/accel_uvm/`](unit/accel_uvm/README.md) | dono de cada bloco |
 | `subsys/` | ambiente DMA + memória + acelerador, sem CPU (E3) | Sistema |
 | `soc/` | UVM integrado do sistema completo (E4) | Sistema |
 | `env_smoke/` | teste UVM mínimo que valida o ambiente (Xcelium + UVM + licença) | Sistema |
