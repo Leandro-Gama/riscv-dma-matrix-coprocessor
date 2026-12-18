@@ -1,6 +1,6 @@
 # Convenções do time
 
-Valem para todo o repositório. Itens marcados **(a confirmar no E1)** são propostas que serão fechadas por ADR durante a entrega 1.
+Valem para todo o repositório.
 
 ## Princípios
 
@@ -21,8 +21,8 @@ Valem para todo o repositório. Itens marcados **(a confirmar no E1)** são prop
   - módulos pequenos e de responsabilidade única; o que puder ser encapsulado vira submódulo.
 - Parâmetros em `MAIÚSCULAS`. Larguras derivadas com `$clog2`, sem número mágico.
 - Nomes de sinais em `snake_case`. Sufixos: `_q`/`_d` para saída e próximo valor de flop, `_n` para ativo-baixo.
-- Nomes de módulo com prefixo do bloco, para evitar colisão na compilação integrada **(a confirmar no E1)**.
-- Clock único e convenção de reset **(a confirmar no E1)**.
+- Nomes de módulo com prefixo do bloco, para evitar colisão na compilação integrada.
+- Clock único (`clk_i`) e reset assíncrono, ativo em nível baixo (`rst_ni`).
 - Nada de `initial` nem `$readmemh` no RTL sintetizável. A carga de memórias é feita pelo testbench.
 
 ## Comentários
@@ -75,14 +75,14 @@ Valem para todo o repositório. Itens marcados **(a confirmar no E1)** são prop
 
 ## Definition of Done
 
-**Sprint:**
+**Cada mudança:**
 - código com testes;
 - `make check` verde;
 - revisão técnica sem pendências bloqueantes;
 - documentação afetada atualizada (ICD, README);
 - status no `roadmap.md`.
 
-**Entrega (épico):**
+**Cada entrega:**
 - todos os itens do enunciado para a entrega com evidência;
 - revisão de produto aprovada;
 - tag criada.

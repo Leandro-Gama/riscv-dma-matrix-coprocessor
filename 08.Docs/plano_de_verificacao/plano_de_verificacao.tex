@@ -80,8 +80,8 @@ $\cdot$ \code{soc_subsys} $\cdot$ \code{soc_top}\par}
 \begin{tabular}{@{}p{2.3cm}L{12.6cm}@{}}
 \toprule
 Documento & Plano de Verificação\\
-Versão & 1.0\\
-Data & 28/11/2026\\
+Versão & 1.1\\
+Data & 16/12/2026\\
 Base & Especificação de interfaces (\code{08.Docs/e1_especificacao.md}); decisões de arquitetura
 0001 a 0003; RTL do acelerador, do DMA e dos blocos do Sistema; enunciado do projeto e enunciado do
 trabalho final de verificação\\
@@ -108,6 +108,8 @@ checagem em quatro camadas, cobertura, regressão, falhas injetadas e mutantes, 
 da revisão técnica. Acrescenta os
 resultados (Seção~\ref{sec:resultados}) e atualiza o estado dos blocos e dos pontos de
 atenção.\\
+1.1 & 16/12/2026 & Core RV32I real no topo e regressão ampliada, com 16 e 32 bits nas três malhas
+(Seção~\ref{sec:corereal}). O resto do texto descreve o ambiente como foi entregue em 28/11.\\
 \bottomrule
 \end{tabular}
 \clearpage
@@ -309,7 +311,8 @@ do DMA também são observadas por um agente passivo do ambiente, e as regras qu
 acelerador e a interrupção são asserções de sistema ligadas ao subsistema.
 
 \paragraph{CPU e firmware.}
-O core RV32I ainda não foi entregue. Para o top-level existir e o firmware rodar, a verificação
+Quando o ambiente foi construído, o core RV32I ainda não tinha sido entregue (ele entrou depois; veja a
+Seção~\ref{sec:corereal}). Para o top-level existir e o firmware rodar, a verificação
 usa um \textbf{modelo comportamental} da CPU (\code{cpu_model.sv}, módulo \code{cpu_top}), só
 de simulação e com as mesmas portas do contrato: busca de instrução no mesmo ciclo, porta de dados AXI4-Lite que espera a
 resposta, e entrada de interrupção. Quando o core chegar, ele entra trocando uma linha da lista de
@@ -1022,6 +1025,31 @@ ele mostrou em 28/11/2026, com Xcelium 24.09 e UVM~1.2. Os comandos estão no RE
 (\code{05.Verification/soc/README.md}); as tabelas completas, com a seed e o veredito de cada
 execução, estão em \code{05.Verification/soc/evidencias/}.
 
+\subsection{Atualização: o core real no topo}\label{sec:corereal}
+
+Em 13/12 o core RV32I real entrou no topo no lugar do modelo, trocando a lista de arquivos, como
+previsto. Os testes são os mesmos. A lista cresceu: 16 e 32 bits passaram a rodar nas três malhas.
+A regressão de 16/12/2026 ficou assim:
+
+\begin{table}[htbp]
+\centering\small
+\caption{Resultado da regressão de 16/12/2026, com o core real.}
+\begin{tabular}{@{}L{3.4cm}L{2.2cm}L{2.6cm}L{6.4cm}@{}}
+\toprule
+Harness & Execuções & Como esperado & Observação\\
+\midrule
+Topo, com o core real & 89 & 89 & 75 terminam em \code{TEST PASS} e 14 em \code{TEST FAIL}, por falha ou
+mutante injetado\\
+Subsistema, sem CPU & 89 & 89 & mesma divisão\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A cobertura funcional com 8 bits continua em 100\,\%, com as 64 combinações, nas três malhas. O core também
+roda sozinho contra o simulador RV32I em Python (\code{make sim-cpu}): dois programas, 37 instruções
+diferentes, mesmos registradores no fim. As subseções seguintes trazem os números de 28/11, com o modelo
+de CPU, menos a tabela de ciclos, que é a do core real; os atuais estão em \code{05.Verification/soc/evidencias/}.
+
 \subsection{Regressão}
 
 A regressão (\code{make regress}) roda cada linha da lista de testes nas três malhas, com a
@@ -1031,7 +1059,7 @@ injetadas e os cinco mutantes de RTL, que têm de terminar em \code{TEST FAIL}.
 
 \begin{table}[htbp]
 \centering\small
-\caption{Resultado da regressão.}
+\caption{Resultado da regressão de 28/11/2026, com o modelo de CPU.}
 \label{tab:regressao}
 \begin{tabular}{@{}L{3.4cm}L{2.2cm}L{2.6cm}L{6.4cm}@{}}
 \toprule
@@ -1115,21 +1143,21 @@ regressão com esse teste.
 
 \begin{table}[htbp]
 \centering\small
-\caption{Ciclos da escrita de START até a interrupção, com 8 bits, no top-level.}
+\caption{Ciclos da escrita de START até a interrupção, com 8 bits, no top-level com o core real (16/12/2026).}
 \label{tab:latencia}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Malha & $S \times S \times S$ & $S \times 3S \times S$ & $(2S{+}1) \times S \times (2S{+}3)$ &
 $8 \times 8 \times 8$\\
 \midrule
-2 & 130 & 418 & 976 & 6970\\
-4 & 422 & 1438 & 2353 & 3166\\
-8 & 1560 & 5428 & 7964 & 1560\\
+2 & 127 & 411 & 959 & 6841\\
+4 & 412 & 1410 & 2307 & 3113\\
+8 & 1534 & 5352 & 7866 & 1534\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-A mesma multiplicação $8 \times 8 \times 8$ cai de 6970 ciclos na malha 2 para 1560 na malha 8. Os
+A mesma multiplicação $8 \times 8 \times 8$ cai de 6841 ciclos na malha 2 para 1534 na malha 8. Os
 números ficam perto de 1,5 vez os que o DMA mediu no próprio testbench, que usa uma memória de apoio
 mais rápida que a do sistema. Pelo teste de unidade da ligação do acelerador, o decodificador local
 não acrescenta nenhum ciclo: uma escrita no buffer de entrada leva 4 ciclos e uma leitura no buffer

@@ -1,10 +1,10 @@
 # CSR
 
-Módulo que o host (RISC-V) usa para configurar e ler os status dos IPs presente no barramento. Acessivel na faxia de endereço: 0x0000_0000 a 0x4000_0000
+Registradores que a CPU e o DMA usam para configurar e ler o estado dos blocos ligados ao barramento.
 
 ## CSR do DMA
 
-Base `0x2000_0000`, registradores de 32 bits. Definição completa na seção 5 da [especificação da E1](../../08.Docs/e1_especificacao.md); RTL em [04.RTL/dma](../../04.RTL/dma/README.md).
+Base `0x2000_0000`, registradores de 32 bits. Definição completa na [especificação](../../08.Docs/e1_especificacao.md); RTL em [04.RTL/dma](../../04.RTL/dma/README.md).
 
 | Offset | Registrador | Acesso |
 |---|---|---|
@@ -19,12 +19,12 @@ Base `0x2000_0000`, registradores de 32 bits. Definição completa na seção 5 
 
 ## CSR do acelerador
 
-Os endereços entre 0x1000_0000 e 0x2000_0000 são destinados a configuração do [acelerador Weight-Stationary](../../04.RTL/accel/readme.md). Os registradores têm 32 bits e base `0x1000_0000`.
+Os endereços de `0x4000_0000` a `0x4000_FFFF` são do [acelerador Weight-Stationary](../../04.RTL/accel/readme.md). Os registradores têm 32 bits e base `0x4000_0000`. Quem guarda CTRL e gera os pulsos é o adaptador do Sistema (`accel_adapter`).
 
 | Offset | Endereço | Registrador | Acesso |
 |---|---|---|---|
-| `0x0000` | `0x1000_0000` | CTRL | RW |
-| `0x0004` | `0x1000_0004` | STATUS | RO |
+| `0x0000` | `0x4000_0000` | CTRL | RW |
+| `0x0004` | `0x4000_0004` | STATUS | RO |
 
 ### CTRL
 
