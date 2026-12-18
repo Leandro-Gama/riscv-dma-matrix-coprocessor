@@ -23,7 +23,26 @@ module accel_top_case #(
 
     accel_top #(.N(N), .DATA_WIDTH(DATA_WIDTH)) dut (
         .clk_i(clk), .rst_ni(rst_n), .mode_i(mode), .load_i(load),
-        .start_i(start), .clr_error_i(clear_error), .status_o(status), .s_axi(axi)
+        .start_i(start), .clr_error_i(clear_error), .status_o(status),
+        .s_axi_awaddr(axi.awaddr),
+        .s_axi_awprot(axi.awprot),
+        .s_axi_awvalid(axi.awvalid),
+        .s_axi_awready(axi.awready),
+        .s_axi_wdata(axi.wdata),
+        .s_axi_wstrb(axi.wstrb),
+        .s_axi_wvalid(axi.wvalid),
+        .s_axi_wready(axi.wready),
+        .s_axi_bresp(axi.bresp),
+        .s_axi_bvalid(axi.bvalid),
+        .s_axi_bready(axi.bready),
+        .s_axi_araddr(axi.araddr),
+        .s_axi_arprot(axi.arprot),
+        .s_axi_arvalid(axi.arvalid),
+        .s_axi_arready(axi.arready),
+        .s_axi_rdata(axi.rdata),
+        .s_axi_rresp(axi.rresp),
+        .s_axi_rvalid(axi.rvalid),
+        .s_axi_rready(axi.rready)
     );
 
     task automatic check(input bit condition, input string message);

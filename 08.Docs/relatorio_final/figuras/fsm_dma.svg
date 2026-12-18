@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="790" viewBox="0 0 1520 790" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+<style>.st{font-size:15px;font-weight:700;fill:#1b2a4a;font-family:Consolas,monospace}.d{font-size:11.5px;fill:#444}
+.c{font-size:12px;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.h{font-size:19px;font-weight:700;fill:#1b2a4a}.e{stroke:#333;stroke-width:1.8;fill:none}</style></defs>
+<rect width="1520" height="790" fill="#fff"/>
+<text x="30" y="34" class="h">Máquina de estados do DMA (dma_ctrl.sv)</text>
+<text x="30" y="58" class="d" font-size="13">Blocos percorridos com n por fora, k no meio e m por dentro. Cada estado roxo ou azul faz uma transação AXI4-Lite e espera a resposta antes de seguir.</text>
+<rect x="30" y="90" width="160" height="52" rx="10" fill="#f3f3f3" stroke="#555" stroke-width="2"/>
+<text x="110.0" y="112" text-anchor="middle" class="st">IDLE</text>
+<text x="110.0" y="130" text-anchor="middle" class="d">espera START</text>
+<rect x="240" y="90" width="160" height="52" rx="10" fill="#f3f3f3" stroke="#555" stroke-width="2"/>
+<text x="320.0" y="112" text-anchor="middle" class="st">INIT</text>
+<text x="320.0" y="130" text-anchor="middle" class="d">zera contadores</text>
+<rect x="460" y="90" width="160" height="52" rx="10" fill="#f1e8f8" stroke="#6b3fa0" stroke-width="2"/>
+<text x="540.0" y="112" text-anchor="middle" class="st">CLEAR</text>
+<text x="540.0" y="130" text-anchor="middle" class="d">CTRL = 0x8</text>
+<rect x="460" y="250" width="160" height="52" rx="10" fill="#f3f3f3" stroke="#555" stroke-width="2"/>
+<text x="540.0" y="272" text-anchor="middle" class="st">SETUP_B</text>
+<text x="540.0" y="290" text-anchor="middle" class="d">bloco B(k,n)</text>
+<rect x="460" y="400" width="160" height="52" rx="10" fill="#f3f3f3" stroke="#555" stroke-width="2"/>
+<text x="540.0" y="422" text-anchor="middle" class="st">SETUP_A</text>
+<text x="540.0" y="440" text-anchor="middle" class="d">bloco A(m,k)</text>
+<rect x="690" y="325" width="160" height="52" rx="10" fill="#e8eef8" stroke="#34548c" stroke-width="2"/>
+<text x="770.0" y="347" text-anchor="middle" class="st">GATHER</text>
+<text x="770.0" y="365" text-anchor="middle" class="d">lê 1 elemento</text>
+<rect x="920" y="325" width="160" height="52" rx="10" fill="#f1e8f8" stroke="#6b3fa0" stroke-width="2"/>
+<text x="1000.0" y="347" text-anchor="middle" class="st">IN_WRITE</text>
+<text x="1000.0" y="365" text-anchor="middle" class="d">escreve DATA_IN</text>
+<rect x="1140" y="250" width="160" height="52" rx="10" fill="#f1e8f8" stroke="#6b3fa0" stroke-width="2"/>
+<text x="1220.0" y="272" text-anchor="middle" class="st">LOAD</text>
+<text x="1220.0" y="290" text-anchor="middle" class="d">CTRL = 0x2</text>
+<rect x="1140" y="400" width="160" height="52" rx="10" fill="#f1e8f8" stroke="#6b3fa0" stroke-width="2"/>
+<text x="1220.0" y="422" text-anchor="middle" class="st">START</text>
+<text x="1220.0" y="440" text-anchor="middle" class="d">CTRL = 0x5</text>
+<rect x="1330" y="325" width="160" height="52" rx="10" fill="#f1e8f8" stroke="#6b3fa0" stroke-width="2"/>
+<text x="1410.0" y="347" text-anchor="middle" class="st">POLL</text>
+<text x="1410.0" y="365" text-anchor="middle" class="d">lê STATUS</text>
+<rect x="1330" y="560" width="160" height="52" rx="10" fill="#f3f3f3" stroke="#555" stroke-width="2"/>
+<text x="1410.0" y="582" text-anchor="middle" class="st">SETUP_C</text>
+<text x="1410.0" y="600" text-anchor="middle" class="d">bloco C(m,n)</text>
+<rect x="1140" y="560" width="160" height="52" rx="10" fill="#f1e8f8" stroke="#6b3fa0" stroke-width="2"/>
+<text x="1220.0" y="582" text-anchor="middle" class="st">OUT_READ</text>
+<text x="1220.0" y="600" text-anchor="middle" class="d">lê DATA_OUT</text>
+<rect x="920" y="560" width="160" height="52" rx="10" fill="#e8eef8" stroke="#34548c" stroke-width="2"/>
+<text x="1000.0" y="582" text-anchor="middle" class="st">C_WRITE</text>
+<text x="1000.0" y="600" text-anchor="middle" class="d">grava C</text>
+<rect x="1030" y="680" width="160" height="52" rx="10" fill="#e8eef8" stroke="#34548c" stroke-width="2"/>
+<text x="1110.0" y="702" text-anchor="middle" class="st">C_READ</text>
+<text x="1110.0" y="720" text-anchor="middle" class="d">lê C parcial</text>
+<rect x="690" y="560" width="160" height="52" rx="10" fill="#f3f3f3" stroke="#555" stroke-width="2"/>
+<text x="770.0" y="582" text-anchor="middle" class="st">NEXT_TILE</text>
+<text x="770.0" y="600" text-anchor="middle" class="d">avança m, k, n</text>
+<rect x="460" y="660" width="160" height="52" rx="10" fill="#e6f4ea" stroke="#2e7d4a" stroke-width="2"/>
+<text x="540.0" y="682" text-anchor="middle" class="st">FINISH</text>
+<text x="540.0" y="700" text-anchor="middle" class="d">DONE</text>
+<rect x="30" y="660" width="160" height="52" rx="10" fill="#e6f4ea" stroke="#2e7d4a" stroke-width="2"/>
+<text x="110.0" y="682" text-anchor="middle" class="st">FAIL</text>
+<text x="110.0" y="700" text-anchor="middle" class="d">DONE + ERROR</text>
+<path d="M190 116 H238" class="e" marker-end="url(#ar)"/>
+<text x="214" y="108" text-anchor="middle" class="c">START</text>
+<path d="M400 116 H458" class="e" marker-end="url(#ar)"/>
+<text x="429" y="108" text-anchor="middle" class="c">dims ≠ 0</text>
+<path d="M540 142 V248" class="e" marker-end="url(#ar)"/>
+<path d="M300 142 V200 H110 V658" class="e" marker-end="url(#ar)"/>
+<text x="116" y="420" text-anchor="start" class="c">dimensão 0</text>
+<path d="M620 276 H655 V340 H688" class="e" marker-end="url(#ar)"/>
+<path d="M620 426 H655 V362 H688" class="e" marker-end="url(#ar)"/>
+<path d="M850 351 H918" class="e" marker-end="url(#ar)"/>
+<text x="884" y="344" text-anchor="middle" class="c">palavra cheia</text>
+<path d="M1000 325 V300 H800 V323" class="e" marker-end="url(#ar)"/>
+<text x="900" y="294" text-anchor="middle" class="c">mais elementos</text>
+<path d="M720 325 V300 H760 V323" class="e" marker-end="url(#ar)"/>
+<text x="716" y="294" text-anchor="middle" class="c">mesma palavra</text>
+<path d="M1080 340 H1110 V276 H1138" class="e" marker-end="url(#ar)"/>
+<text x="1112" y="240" text-anchor="middle" class="c">último elemento, fonte B</text>
+<path d="M1080 362 H1110 V426 H1138" class="e" marker-end="url(#ar)"/>
+<text x="1112" y="470" text-anchor="middle" class="c">último elemento, fonte A</text>
+<path d="M1300 276 H1315 V340 H1328" class="e" marker-end="url(#ar)"/>
+<path d="M1300 426 H1315 V362 H1328" class="e" marker-end="url(#ar)"/>
+<path d="M1490 340 H1510 V300 H1410 V323" class="e" marker-end="url(#ar)"/>
+<text x="1460" y="294" text-anchor="middle" class="c">não DONE</text>
+<path d="M1370 377 V490 H500 V454" class="e" marker-end="url(#ar)"/>
+<text x="930" y="484" text-anchor="middle" class="c">DONE, fonte B (pesos carregados)</text>
+<path d="M1450 377 V558" class="e" marker-end="url(#ar)"/>
+<text x="1444" y="470" text-anchor="end" class="c">DONE, fonte A</text>
+<path d="M1330 586 H1302" class="e" marker-end="url(#ar)"/>
+<path d="M1140 586 H1082" class="e" marker-end="url(#ar)"/>
+<text x="1111" y="578" text-anchor="middle" class="c">1º bloco de K</text>
+<path d="M1240 612 V706 H1192" class="e" marker-end="url(#ar)"/>
+<text x="1246" y="660" text-anchor="start" class="c">demais K</text>
+<path d="M1030 706 H1000 V614" class="e" marker-end="url(#ar)"/>
+<text x="994" y="694" text-anchor="end" class="c">soma em W bits</text>
+<path d="M1000 560 V535 H1200 V558" class="e" marker-end="url(#ar)"/>
+<text x="1110" y="528" text-anchor="middle" class="c">mais elementos</text>
+<path d="M1230 560 V535 H1270 V558" class="e" marker-end="url(#ar)"/>
+<text x="1304" y="528" text-anchor="middle" class="c">fora de C: pula</text>
+<path d="M1170 612 V640 H800 V614" class="e" marker-end="url(#ar)"/>
+<text x="900" y="656" text-anchor="middle" class="c">último elemento fora de C (borda)</text>
+<path d="M920 586 H852" class="e" marker-end="url(#ar)"/>
+<text x="886" y="578" text-anchor="middle" class="c">fim do bloco</text>
+<path d="M720 560 V520 H580 V454" class="e" marker-end="url(#ar)"/>
+<text x="586" y="512" text-anchor="start" class="c">m < último</text>
+<path d="M690 586 H430 V276 H458" class="e" marker-end="url(#ar)"/>
+<text x="560" y="604" text-anchor="middle" class="c">k ou n < último</text>
+<path d="M770 612 V686 H622" class="e" marker-end="url(#ar)"/>
+<text x="700" y="700" text-anchor="middle" class="c">tudo feito</text>
+<path d="M540 712 V750 H15 V116 H28" class="e" marker-end="url(#ar)"/>
+<path d="M30 686 H15" class="e"/>
+<text x="22" y="770" class="d">FINISH e FAIL voltam a IDLE</text>
+<rect x="700" y="98" width="16" height="16" rx="3" fill="#f1e8f8" stroke="#6b3fa0"/><text x="724" y="111" class="d" font-size="12.5">transação com o acelerador (CTRL, STATUS, buffers)</text>
+<rect x="700" y="122" width="16" height="16" rx="3" fill="#e8eef8" stroke="#34548c"/><text x="724" y="135" class="d" font-size="12.5">transação com a memória de dados (A, B, C)</text>
+<rect x="700" y="146" width="16" height="16" rx="3" fill="#f3f3f3" stroke="#555"/><text x="724" y="159" class="d" font-size="12.5">sem barramento</text>
+<rect x="700" y="170" width="16" height="16" rx="3" fill="#e6f4ea" stroke="#2e7d4a"/><text x="724" y="183" class="d" font-size="12.5">fim: atualiza STATUS e irq_o</text>
+<text x="700" y="214" class="d" font-size="12.5">Vão a FAIL: dimensão 0; SLVERR ou DECERR em qualquer transação; ERROR no STATUS do acelerador.</text>
+</svg>

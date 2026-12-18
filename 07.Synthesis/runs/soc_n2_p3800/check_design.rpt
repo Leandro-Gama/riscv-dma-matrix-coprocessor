@@ -1,0 +1,11 @@
+
+ 	 Check Design Report (c)
+	 ------------------- 
+
+  Unresolved References & Empty Modules
+  ------------------------------------- 
+No unresolved references in design 'soc_syn_top_ARRAY_SIZE2_DATA_WIDTH8_DMEM_BYTES256_IMEM_BYTES256'
+
+No empty modules in design 'soc_syn_top_ARRAY_SIZE2_DATA_WIDTH8_DMEM_BYTES256_IMEM_BYTES256'
+
+  Done Checking the design.

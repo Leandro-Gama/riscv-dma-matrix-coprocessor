@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#333333"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2f5597"/></marker><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6a3d9a"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2e7d46"/></marker></defs>
+<text x="560" y="34" font-family="'Segoe UI', Arial, sans-serif" font-size="17" text-anchor="middle" fill="#1f2a44" font-weight="600">Um bloco 2 × 2:  A = [1 2; 3 4],  B = [5 6; 7 8],  C = [19 22; 43 50]</text>
+<text x="535.0" y="88" font-family="Consolas, 'Courier New', monospace" font-size="15" text-anchor="middle" fill="#333333">0</text>
+<line x1="535.0" y1="96" x2="535.0" y2="126" stroke="#2f5597" stroke-width="2" marker-end="url(#b)"/>
+<text x="745.0" y="88" font-family="Consolas, 'Courier New', monospace" font-size="15" text-anchor="middle" fill="#333333">0</text>
+<line x1="745.0" y1="96" x2="745.0" y2="126" stroke="#2f5597" stroke-width="2" marker-end="url(#b)"/>
+<rect x="470" y="130" width="130" height="92" rx="6" fill="#f1e8f8" stroke="#6a3d9a" stroke-width="2"/>
+<text x="535.0" y="158" font-family="Consolas, 'Courier New', monospace" font-size="16" text-anchor="middle" fill="#1f2a44" font-weight="600">peso = 5</text>
+<text x="535.0" y="184" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#333333">soma que desce</text>
+<text x="535.0" y="202" font-family="Consolas, 'Courier New', monospace" font-size="13" text-anchor="middle" fill="#333333">+ peso × a</text>
+<line x1="600" y1="176.0" x2="676" y2="176.0" stroke="#333333" stroke-width="2" marker-end="url(#k)"/>
+<line x1="535.0" y1="222" x2="535.0" y2="291" stroke="#2f5597" stroke-width="2" marker-end="url(#b)"/>
+<rect x="680" y="130" width="130" height="92" rx="6" fill="#f1e8f8" stroke="#6a3d9a" stroke-width="2"/>
+<text x="745.0" y="158" font-family="Consolas, 'Courier New', monospace" font-size="16" text-anchor="middle" fill="#1f2a44" font-weight="600">peso = 6</text>
+<text x="745.0" y="184" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#333333">soma que desce</text>
+<text x="745.0" y="202" font-family="Consolas, 'Courier New', monospace" font-size="13" text-anchor="middle" fill="#333333">+ peso × a</text>
+<line x1="810" y1="176.0" x2="850" y2="176.0" stroke="#aaa" stroke-width="2" stroke-dasharray="4 4"/>
+<line x1="745.0" y1="222" x2="745.0" y2="291" stroke="#2f5597" stroke-width="2" marker-end="url(#b)"/>
+<rect x="470" y="295" width="130" height="92" rx="6" fill="#f1e8f8" stroke="#6a3d9a" stroke-width="2"/>
+<text x="535.0" y="323" font-family="Consolas, 'Courier New', monospace" font-size="16" text-anchor="middle" fill="#1f2a44" font-weight="600">peso = 7</text>
+<text x="535.0" y="349" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#333333">soma que desce</text>
+<text x="535.0" y="367" font-family="Consolas, 'Courier New', monospace" font-size="13" text-anchor="middle" fill="#333333">+ peso × a</text>
+<line x1="600" y1="341.0" x2="676" y2="341.0" stroke="#333333" stroke-width="2" marker-end="url(#k)"/>
+<line x1="535.0" y1="387" x2="535.0" y2="421" stroke="#2f5597" stroke-width="2" marker-end="url(#b)"/>
+<rect x="680" y="295" width="130" height="92" rx="6" fill="#f1e8f8" stroke="#6a3d9a" stroke-width="2"/>
+<text x="745.0" y="323" font-family="Consolas, 'Courier New', monospace" font-size="16" text-anchor="middle" fill="#1f2a44" font-weight="600">peso = 8</text>
+<text x="745.0" y="349" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#333333">soma que desce</text>
+<text x="745.0" y="367" font-family="Consolas, 'Courier New', monospace" font-size="13" text-anchor="middle" fill="#333333">+ peso × a</text>
+<line x1="810" y1="341.0" x2="850" y2="341.0" stroke="#aaa" stroke-width="2" stroke-dasharray="4 4"/>
+<line x1="745.0" y1="387" x2="745.0" y2="421" stroke="#2f5597" stroke-width="2" marker-end="url(#b)"/>
+<line x1="410" y1="176.0" x2="466" y2="176.0" stroke="#333333" stroke-width="2" marker-end="url(#k)"/>
+<rect x="330" y="152.0" width="64" height="48" rx="6" fill="#f3f3f3" stroke="#555555" stroke-width="1.5"/>
+<text x="362" y="171.0" font-family="Consolas, 'Courier New', monospace" font-size="17" text-anchor="middle" fill="#1f2a44" font-weight="600">1</text>
+<text x="362" y="191.0" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#333333">ciclo 0</text>
+<rect x="248" y="152.0" width="64" height="48" rx="6" fill="#f3f3f3" stroke="#555555" stroke-width="1.5"/>
+<text x="280" y="171.0" font-family="Consolas, 'Courier New', monospace" font-size="17" text-anchor="middle" fill="#1f2a44" font-weight="600">3</text>
+<text x="280" y="191.0" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#333333">ciclo 1</text>
+<text x="145" y="172.0" font-family="'Segoe UI', Arial, sans-serif" font-size="14" text-anchor="middle" fill="#1f2a44" font-weight="600">coluna 0 de A</text>
+<text x="145" y="191.0" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#333333">entra na hora</text>
+<line x1="410" y1="341.0" x2="466" y2="341.0" stroke="#333333" stroke-width="2" marker-end="url(#k)"/>
+<rect x="330" y="317.0" width="64" height="48" rx="6" fill="#f3f3f3" stroke="#555555" stroke-width="1.5"/>
+<text x="362" y="336.0" font-family="Consolas, 'Courier New', monospace" font-size="17" text-anchor="middle" fill="#1f2a44" font-weight="600">2</text>
+<text x="362" y="356.0" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#333333">ciclo 1</text>
+<rect x="248" y="317.0" width="64" height="48" rx="6" fill="#f3f3f3" stroke="#555555" stroke-width="1.5"/>
+<text x="280" y="336.0" font-family="Consolas, 'Courier New', monospace" font-size="17" text-anchor="middle" fill="#1f2a44" font-weight="600">4</text>
+<text x="280" y="356.0" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#333333">ciclo 2</text>
+<text x="145" y="337.0" font-family="'Segoe UI', Arial, sans-serif" font-size="14" text-anchor="middle" fill="#1f2a44" font-weight="600">coluna 1 de A</text>
+<text x="145" y="356.0" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" text-anchor="middle" fill="#333333">entra 1 ciclo depois</text>
+<rect x="453.0" y="429" width="164" height="40" rx="6" fill="#e7eef8" stroke="#2f5597" stroke-width="1.5"/>
+<text x="535.0" y="447" font-family="Consolas, 'Courier New', monospace" font-size="14" text-anchor="middle" fill="#1f2a44" font-weight="600">C[0][0] = 19</text>
+<text x="535.0" y="463" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#333333">ciclo 1</text>
+<rect x="453.0" y="475" width="164" height="40" rx="6" fill="#e7eef8" stroke="#2f5597" stroke-width="1.5"/>
+<text x="535.0" y="493" font-family="Consolas, 'Courier New', monospace" font-size="14" text-anchor="middle" fill="#1f2a44" font-weight="600">C[1][0] = 43</text>
+<text x="535.0" y="509" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#333333">ciclo 2</text>
+<rect x="663.0" y="429" width="164" height="40" rx="6" fill="#e7eef8" stroke="#2f5597" stroke-width="1.5"/>
+<text x="745.0" y="447" font-family="Consolas, 'Courier New', monospace" font-size="14" text-anchor="middle" fill="#1f2a44" font-weight="600">C[0][1] = 22</text>
+<text x="745.0" y="463" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#333333">ciclo 2</text>
+<rect x="663.0" y="475" width="164" height="40" rx="6" fill="#e7eef8" stroke="#2f5597" stroke-width="1.5"/>
+<text x="745.0" y="493" font-family="Consolas, 'Courier New', monospace" font-size="14" text-anchor="middle" fill="#1f2a44" font-weight="600">C[1][1] = 50</text>
+<text x="745.0" y="509" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" text-anchor="middle" fill="#333333">ciclo 3</text>
+<line x1="856" y1="112" x2="890" y2="112" stroke="#6a3d9a" stroke-width="3"/>
+<text x="898" y="117" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" text-anchor="start" fill="#333333">peso: um elemento de B, parado</text>
+<line x1="856" y1="138" x2="890" y2="138" stroke="#333333" stroke-width="3"/>
+<text x="898" y="143" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" text-anchor="start" fill="#333333">elemento de A: anda para a direita</text>
+<line x1="856" y1="164" x2="890" y2="164" stroke="#2f5597" stroke-width="3"/>
+<text x="898" y="169" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" text-anchor="start" fill="#333333">soma parcial: desce pela coluna</text>
+</svg>

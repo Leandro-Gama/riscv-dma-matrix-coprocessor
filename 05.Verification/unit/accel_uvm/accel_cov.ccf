@@ -1,0 +1,24 @@
+# Xcelium coverage configuration for the accelerator UVM environment.
+# Code coverage (block, expression, FSM, toggle) only inside the DUT hierarchy;
+# the testbench, interfaces and UVM classes stay out of the code metrics.
+select_coverage -block -expression -fsm -toggle -instance tb_accel_uvm.dut...
+deselect_coverage -all -module tb_accel_uvm axil_if accel_ctrl_if
+
+# Functional coverage: covergroups of accel_coverage (and any SVA cover/assert).
+select_functional
+
+# Covergroups: keep per-instance data (in addition to the type) and readable instance names.
+set_covergroup -per_instance_default_one
+set_covergroup -new_instance_reporting
+
+# Expressions: score all logical/bitwise operators, also in assignments, not only in conditions.
+set_expr_scoring -control
+set_expr_coverable_operators -all
+set_expr_coverable_statements -all
+
+# FSM: also score the "stay in state" transitions.
+set_fsm_scoring -hold_transition
+
+# Toggle: include packed multi-dimensional arrays (buffers, PE outputs) and enums (FSM state).
+set_toggle_scoring -sv_mda 16
+set_toggle_scoring -sv_enum enable_mda
