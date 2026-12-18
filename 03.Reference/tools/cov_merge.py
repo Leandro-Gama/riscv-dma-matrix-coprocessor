@@ -168,7 +168,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(text, encoding="utf-8")
-    return 1 if mismatches else 0
+    return 1 if mismatches or not runs else 0
 
 
 if __name__ == "__main__":

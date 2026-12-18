@@ -14,7 +14,7 @@ O DUT (o circuito sob teste) é o `soc_top`. Dentro dele:
 
 Por fora, o `soc_top` só tem clock, reset e `irq_o`. Por isso o ambiente põe A, B e a descrição da operação direto na memória de dados (por backdoor, sem passar pelo barramento) e lê C da mesma forma. Quem programa o DMA é sempre o firmware, pela CPU: o ambiente não escreve em registrador nenhum e não usa `force`.
 
-Enquanto o core da CPU não é entregue, quem faz o papel dela é um modelo comportamental RV32I com as mesmas portas do contrato de interfaces (`05.Verification/models/cpu_model.sv`). Quando o core chegar, ele entra no lugar do modelo trocando uma linha da filelist `sim/soc.f`, e os testes continuam os mesmos.
+A CPU é o core real, de `04.RTL/cpu/`. Existe também um modelo comportamental RV32I com as mesmas portas (`05.Verification/models/cpu_model.sv`), usado nos testes unitários. Quem escolhe qual dos dois entra no topo é a filelist `sim/soc.f`, e os testes são os mesmos.
 
 O mesmo ambiente roda também sem CPU (harness `subsys`). Nesse caso um driver de barramento faz, pelo barramento, o mesmo que o firmware faz. Serve para depurar o DMA e o acelerador sem depender da CPU.
 
@@ -35,6 +35,8 @@ Tudo roda na WSL `cademics-cepedi`, a partir da raiz do repositório, com a lice
 | Injetar uma falha | `make uvm TEST=mm_fault_test FAULT=fw_dim_k EXPECT=fail` |
 | Rodar com um RTL mutante | `make uvm TEST=mm_smoke_test BUG=mem_strobe EXPECT=fail` |
 | Rodar a regressão | `make regress` (tabela em `build/regress/regress.md`) |
+| Rodar tudo, inclusive os testes dos blocos | `make all` (resumo no fim da tela e em `build/all/`) |
+| Ver uma multiplicação com as cinco fases marcadas | `make demo-wave` |
 | Somar a cobertura da regressão | `make cov-merge` (tabela em `build/regress/coverage.md`) |
 
 O padrão é `TB=soc`, `ARRAY_SIZE=4`, `DATA_WIDTH=8` e `SEED=1`. Cada combinação de harness, malha e largura compila em `build/uvm/<harness>_s<malha>_w<largura>/`, e o log do teste fica lá com o nome `<teste>_s<seed>.log`.
@@ -55,7 +57,8 @@ Com `EXPECT=fail`, o comando passa só se o teste falhou pela própria checagem,
 | `FAULT=c_flip` | um bit de C é invertido na memória depois do fim da operação |
 | `FAULT=hang` | o firmware nunca avisa o fim: a operação estoura o tempo |
 | `BUG=<mutante>` | compila uma cópia modificada de um arquivo de RTL (lista abaixo) |
-| `+CPU_TRACE=1` | o modelo de CPU imprime cada instrução executada |
+| `+CPU_TRACE=1` | a CPU imprime cada instrução executada |
+| `+PERF_M=<n> +PERF_K=<n> +PERF_N=<n>` | dimensões do `mm_perf_test` (padrão 8 × 8 × 8) |
 | `+VECTORS=<arquivo>` | outro arquivo de vetores do golden model (padrão: o da malha e da largura, gerado pelo `make uvm`) |
 | `+MM_FW=<arquivo>` | outra imagem de firmware (o `make uvm` já passa a de `firmware/mm_fw.hex`) |
 
@@ -111,6 +114,8 @@ Como não há IMC na máquina de simulação, cada operação também gera uma l
 | `mm_reset_midop_test` | reset durante a programação e no meio da conta; o sistema volta limpo | PASS |
 | `mm_rand_test` | `NUM_OPS` operações aleatórias (20 por padrão), um terço com endereços realocados | PASS |
 | `mm_latency_test` | os tamanhos da tabela de ciclos do DMA, mais 8 × 8 × 8; o log traz a latência de cada um | PASS |
+| `mm_demo_test` | uma 4 × 4 com A de 1 a 16 e B = 2 × identidade, para C ser o dobro de A; é a da demonstração | PASS |
+| `mm_perf_test` | uma operação do tamanho escolhido, para medir ciclos (fora da regressão) | PASS |
 | `mm_fault_test` | operações aleatórias com a falha de `FAULT=` | FAIL |
 | `mm_timeout_test` | o firmware nunca avisa o fim; o driver desiste, acusa e reseta | FAIL, sem travar |
 
@@ -124,7 +129,9 @@ Como não há IMC na máquina de simulação, cada operação também gera uma l
 | `dma_row_step` | o DMA anda uma palavra a mais no fim de cada linha de um bloco | scoreboard |
 | `dma_k_sum` | o DMA troca a soma parcial de C em vez de somar (precisa de K maior que a malha) | scoreboard, no `mm_limits_test` |
 
-A regressão (`sim/tests.list`) roda cada teste nas três malhas, com as seeds da lista. Também roda smoke, vetores e aleatório com 16 e 32 bits na malha 4, as três falhas e os cinco mutantes.
+A regressão (`sim/tests.list`) roda cada teste nas três malhas, com as seeds da lista, e as três falhas. Também roda smoke, vetores e aleatório com 16 e 32 bits nas três malhas, e os cinco mutantes na malha 4. São 89 execuções: 75 que têm de passar e 14 que têm de ser reprovadas. O resultado da última regressão completa está em [evidencias/](evidencias/).
+
+**Ciclos por fase.** Ao fim de cada operação, uma sonda que só observa (`probes/phase_probe.sv`) imprime no log quantos ciclos o DMA passou buscando B, buscando A, dando comandos, lendo o resultado da malha e gravando C (linha `[MM_PHASES]`). É de lá que sai a análise de desempenho.
 
 ## Os arquivos
 
@@ -152,10 +159,12 @@ A regressão (`sim/tests.list`) roda cada teste nas três malhas, com as seeds d
 | `tests/mm_tests.svh`, `tests/mm_test_pkg.sv` | o catálogo de testes e o pacote |
 | `top/tb_soc.sv` | harness do topo: clock, DUT, interfaces, `run_test()` e veredito |
 | `sva/soc_sva.sv`, `sva/soc_sva_bind.sv` | asserções de sistema, ligadas ao subsistema por `bind` |
+| `probes/phase_probe.sv`, `probes/phase_probe_bind.sv` | sonda dos ciclos por fase, ligada ao subsistema por `bind` |
 | `firmware/mm_fw.S`, `firmware/mm_fw.hex` | firmware de teste e imagem; `make fw` remonta e `make fw-check` confere que estão em dia |
 | `sim/soc.f` | filelist do topo |
 | `sim/tests.list` | lista da regressão |
-| `sim/waves.tcl`, `sim/sv_view.tcl` | gravação das ondas e janela do SimVision |
+| `sim/waves.tcl`, `sim/sv_view.tcl`, `sim/demo_view.tcl` | gravação das ondas, janela geral do SimVision e janela da demonstração |
+| `evidencias/` | tabelas e logs da última regressão completa, ciclos medidos e cobertura |
 
 Fora desta pasta:
 
@@ -171,24 +180,23 @@ Fora desta pasta:
 
 ## Demonstração
 
-O roteiro segue os seis passos pedidos, na malha 4:
+A demonstração do ambiente tem seis passos, na malha 4. Cada um é um comando:
 
-1. **Compilação limpa:** `make clean && make uvm-elab TB=soc`.
-2. **Teste dirigido:** `make uvm TEST=mm_smoke_test`. O log mostra a topologia impressa pelo UVM, as mensagens do scoreboard e o veredito.
-3. **Teste aleatório com a seed do professor:** `make uvm TEST=mm_rand_test SEED=<seed>`.
-4. **Cobertura:** `make uvm TEST=mm_tiling_test COV=1`, e depois o `make cov-merge` da regressão. Os bins descobertos aparecem listados.
-5. **Uma operação no SimVision:** `make uvm TEST=mm_smoke_test WAVES=1` e `make uvm-gui`. A janela mostra:
-   - a CPU escrevendo os registradores do DMA e o START;
-   - o DMA lendo A e B e escrevendo nos buffers;
-   - os comandos de carga e de cálculo do acelerador;
-   - a escrita de C;
-   - a subida de `irq`.
-6. **O ambiente achando um erro:** `make uvm TEST=mm_fault_test FAULT=fw_dim_k EXPECT=fail`. O scoreboard aponta cada elemento divergente e o teste termina em `TEST FAIL`.
+| Passo | Comando | O que mostra |
+|---|---|---|
+| 1 | `make demo-uvm STEP=1` | o ambiente compila do zero |
+| 2 | `make demo-uvm STEP=2` | um teste dirigido, com as mensagens do scoreboard e o veredito |
+| 3 | `make demo-uvm STEP=3 SEED=<seed>` | um teste aleatório com a seed que a plateia escolher |
+| 4 | `make demo-uvm STEP=4` | a cobertura das 64 combinações de blocos |
+| 5 | `make demo-uvm STEP=5` | uma multiplicação no SimVision, com as cinco fases marcadas |
+| 6 | `make demo-uvm STEP=6` | uma falha injetada no firmware e o ambiente apontando cada elemento errado |
+
+Os seis passos compilam e rodam em `build/demo/`, à parte dos logs da regressão. `make demo-wave` abre direto a janela do passo 5. `make demo-wave-tiling` abre a mesma multiplicação na malha 2, dividida em blocos. O roteiro, com o que olhar em cada fase, está em [08.Docs/demo/](../../08.Docs/demo/README.md).
 
 ## Limitações conhecidas
 
-- **CPU:** a CPU ainda é o modelo comportamental. O firmware usa só oito instruções (`lui`, `addi`, `andi`, `lw`, `sw`, `beq`, `bne`, `jal`) com acesso de palavra, para que o core real o rode sem mudança.
-- **Largura de C:** o ambiente segue o RTL, com C da largura dos elementos e volta, como a decisão 0002 propõe. A especificação ainda diz que C tem 32 bits; isso se resolve quando a decisão 0002 for aceita. Se ela mudar a largura, o ambiente acompanha com `+C_WIDTH`, mas o DMA também precisa mudar.
-- **Ligação do acelerador:** a ligação ao barramento segue a proposta da decisão 0003, com o decodificador local atrás da porta do acelerador.
+- **Interrupção:** o core da CPU não trata interrupção, então o firmware espera o fim lendo o STATUS. O fio `irq_o` é conferido na saída do sistema, mas nenhum teste exercita uma rotina de interrupção.
+- **Largura de C:** C tem a largura dos elementos e dá a volta, como a [decisão 0002](../../02.Architecture/decisions/0002-acumulacao-de-parciais-no-dma.md) registra.
+- **Firmware:** usa só oito instruções (`lui`, `addi`, `andi`, `lw`, `sw`, `beq`, `bne`, `jal`), com acesso de palavra. As outras instruções da CPU não são exercitadas aqui.
 - **Endereços:** o ambiente só gera endereços de A, B e C múltiplos do tamanho do elemento.
 - **Cobertura de código:** não há medida, porque a máquina de simulação não tem IMC.

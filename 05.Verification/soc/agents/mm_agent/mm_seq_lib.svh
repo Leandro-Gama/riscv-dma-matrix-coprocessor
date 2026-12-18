@@ -375,3 +375,49 @@ class mm_latency_seq extends mm_base_seq;
   endtask
 
 endclass
+
+// One operation of the size given by +PERF_M, +PERF_K and +PERF_N (8 x 8 x 8 by default).
+class mm_perf_seq extends mm_base_seq;
+  `uvm_object_utils(mm_perf_seq)
+
+  function new(string name = "mm_perf_seq");
+    super.new(name);
+  endfunction
+
+  task body();
+    int unsigned dm = 8, dk = 8, dn = 8;
+    void'($value$plusargs("PERF_M=%d", dm));
+    void'($value$plusargs("PERF_K=%d", dk));
+    void'($value$plusargs("PERF_N=%d", dn));
+    send_dims("perf", dm, dk, dn);
+  endtask
+
+endclass
+
+/* The operation of the live demonstration, with values anyone can check on the screen: A holds
+   1 to 16 and B is twice the identity, so C is 2 to 32, always even. */
+class mm_demo_seq extends mm_base_seq;
+  `uvm_object_utils(mm_demo_seq)
+
+  function new(string name = "mm_demo_seq");
+    super.new(name);
+  endfunction
+
+  task body();
+    mm_item it = new_item("demo");
+    allow(it, 4, 4, 4);
+    start_item(it);
+    if (!it.randomize() with {
+          m == 4;
+          k == 4;
+          n == 4;
+          irq_en == 1'b1;
+          foreach (a[i]) a[i] == i + 1;
+          foreach (b[i]) b[i] == ((i % 5 == 0) ? 2 : 0);
+        }) begin
+      `uvm_fatal("MM_SEQ", "demo item did not randomize")
+    end
+    finish_item(it);
+  endtask
+
+endclass

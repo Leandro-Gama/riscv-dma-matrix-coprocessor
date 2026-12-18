@@ -75,7 +75,7 @@ bash 05.Verification/common/scripts/run_dma.sh                 # Xcelium (WSL do
 SIM=verilator bash 05.Verification/common/scripts/run_dma.sh   # Verilator 5
 ```
 
-Resultado esperado: `RESUMO: 15372 OK, 0 ERRO` e `SIM PASS`.
+Resultado esperado: `RESUMO: 12178 OK, 0 ERRO` e `SIM PASS`.
 
 Ciclos de START até a interrupção, com `DATA_WIDTH` = 8 e S = `ARRAY_SIZE`:
 
@@ -90,5 +90,5 @@ A maior parte do tempo vai no barramento: um elemento por transação e 3 a 4 ci
 ## Pendências
 
 - **Memória, decodificador e CSR do acelerador** (`04.RTL/soc/`) foram feitos para fechar a E3 e são do bloco Sistema. Na E4 o decodificador vira a interconexão com dois mestres e árbitro.
-- Formato de C (`DATA_WIDTH` bits) muda a seção 4 da especificação: precisa da aprovação do ADR 0002.
-- Síntese no Genus (área e fmax) ainda não rodada.
+- Formato de C: `DATA_WIDTH` bits, como registra o ADR 0002.
+- Síntese: a área do DMA e a frequência do sistema estão em [07.Synthesis/resultados.md](../../07.Synthesis/resultados.md).

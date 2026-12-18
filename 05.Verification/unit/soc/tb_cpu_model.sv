@@ -1,9 +1,20 @@
-/* CPU model against the Python RV32I reference model. The first program uses every instruction the
+/* A CPU against the Python RV32I reference model: the behavioural model by default, or the RTL core
+   with +define+RTL_CPU (unit_cpu.f). The first program uses every instruction the
    reference model runs, and the registers and data memory at the end must match what the model
    computed (cpu_selftest.py writes the expected file). The second program checks byte and
    half-word accesses by itself. The data memory is the real one of the system, at address 0 as in
    the reference model, so the bus handshake and the byte strobes are exercised too.
    Inputs: +ISS_HEX= +ISS_EXPECTED= +BYTES_HEX= (defaults in the build directory). */
+`ifdef RTL_CPU
+`define CPU_RETIRED u_cpu.u_core.retired_q
+`define CPU_HALTED (u_cpu.u_core.state_q.name() == "HALT")
+`define CPU_REGS u_cpu.u_core.u_regfile.regs
+`else
+`define CPU_RETIRED u_cpu.retired
+`define CPU_HALTED u_cpu.halted
+`define CPU_REGS u_cpu.regs
+`endif
+
 module tb_cpu_model
   import soc_pkg::*;
 ();
@@ -97,7 +108,7 @@ module tb_cpu_model
     repeat (3) @(posedge clk);
     rst_n = 1'b1;
     cycles = 0;
-    while (!(imem_rdata == SELF_JUMP && u_cpu.retired > 0) && cycles < MAX_CYCLES) begin
+    while (!(imem_rdata == SELF_JUMP && `CPU_RETIRED > 0) && cycles < MAX_CYCLES) begin
       @(posedge clk);
       cycles++;
     end
@@ -122,7 +133,7 @@ module tb_cpu_model
 
     run_program(iss_hex, cycles);
     check($sformatf("programa 1 termina em menos de %0d ciclos", MAX_CYCLES), cycles < MAX_CYCLES);
-    check("programa 1 sem parada por erro", !u_cpu.halted);
+    check("programa 1 sem parada por erro", !`CPU_HALTED);
     fd = $fopen(iss_expected, "r");
     if (fd == 0) $fatal(1, "tb_cpu_model: cannot open %s", iss_expected);
     while (!$feof(fd)) begin
@@ -133,7 +144,7 @@ module tb_cpu_model
       end else if (kind == "R") begin
         void'($fscanf(fd, "%d %h", index, value));
         check($sformatf("x%0d = %08h (modelo de referencia), cpu = %08h", index, value,
-                        u_cpu.regs[index]), u_cpu.regs[index] === value);
+                        `CPU_REGS[index]), `CPU_REGS[index] === value);
       end else if (kind == "M") begin
         void'($fscanf(fd, "%h %h", addr, value));
         expected_mem[addr>>2] = value;
@@ -152,13 +163,13 @@ module tb_cpu_model
     end
     check($sformatf("memoria inteira igual a do modelo de referencia (%0d palavras com valor)",
                     expected_mem.size()), bad_words == 0 && expected_mem.size() > 0);
-    $display("programa 1: %0d instrucoes em %0d ciclos", u_cpu.retired, cycles);
+    $display("programa 1: %0d instrucoes em %0d ciclos", `CPU_RETIRED, cycles);
 
     run_program(bytes_hex, cycles);
-    check("programa 2 sem parada por erro", !u_cpu.halted);
+    check("programa 2 sem parada por erro", !`CPU_HALTED);
     check($sformatf("byte e meia palavra: resultado %08h (600d = ok, senao o numero do teste)",
                     u_dmem.mem[RESULT_ADDR>>2]), u_dmem.mem[RESULT_ADDR>>2] === 32'h600D);
-    $display("programa 2: %0d instrucoes em %0d ciclos", u_cpu.retired, cycles);
+    $display("programa 2: %0d instrucoes em %0d ciclos", `CPU_RETIRED, cycles);
 
     $display("RESUMO: %0d OK, %0d ERRO", n_ok, n_err);
     $finish;

@@ -11,6 +11,7 @@ out="$3"
 shift 3
 meshes=("$@")
 [[ ${#meshes[@]} -eq 0 ]] && meshes=(2 4 8)
+[[ -r "$list" ]] || { echo "REGRESS: cannot read $list"; exit 1; }
 
 mkdir -p "$out"
 log="$out/regress.log"
@@ -87,4 +88,4 @@ summary="REGRESS: $runs run(s), $((runs - bad)) as expected, $bad unexpected, ${
 echo "$summary" | tee -a "$log"
 echo "" >> "$table"
 echo "$summary" >> "$table"
-[[ $bad -eq 0 ]]
+[[ $bad -eq 0 && $runs -gt 0 ]]

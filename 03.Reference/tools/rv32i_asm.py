@@ -355,7 +355,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             return 1
         print(f"FW OK: {args.output} matches {args.source} ({len(image)} words)")
         return 0
-    args.output.write_text(text, encoding="ascii", newline="\n")
+    args.output.write_bytes(text.encode("ascii"))
     print(f"FW OK: {args.output} ({len(image)} words)")
     return 0
 

@@ -29,5 +29,9 @@ case "$SIM" in
 esac
 
 grep -E '^(OK|ERRO)' "$LOG" | tail -n 5
-grep -q '^RESUMO: [0-9]* OK, 0 ERRO$' "$LOG" && ! grep -q 'SVA:' "$LOG"
-echo "SIM PASS: build/dma/$LOG"
+if grep -q '^RESUMO: [0-9]* OK, 0 ERRO$' "$LOG" && ! grep -qE '^ERRO|SVA:' "$LOG"; then
+    echo "SIM PASS: build/dma/$LOG"
+else
+    echo "SIM FAIL: build/dma/$LOG"
+    exit 1
+fi

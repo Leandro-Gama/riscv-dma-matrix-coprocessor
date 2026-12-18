@@ -44,12 +44,12 @@ Todo `sim-accel` grava cobertura de código e funcional em `build/cov_work/accel
 
 ```bash
 make regress-accel SEEDS="1 2"   # ou alguns sim-accel
-make cov-report                  # merge (union) de todos os runs + relatórios
-make cov-gui                     # abre o merge no IMC (WSLg)
-make cov-gui RUN=build/cov_work/accel_n4_w16/accel_rand_test_s1   # um run isolado
+make cov-accel-report                  # merge (union) de todos os runs + relatórios
+make cov-accel-gui                     # abre o merge no IMC (WSLg)
+make cov-accel-gui RUN=build/cov_work/accel_n4_w16/accel_rand_test_s1   # um run isolado
 ```
 
-`cov-merge` junta as 9 configurações com `-initial_model union_all`, já que cada `N × DW` elabora um modelo diferente. `cov-report` gera:
+`cov-accel-merge` junta as 9 configurações com `-initial_model union_all`, já que cada `N × DW` elabora um modelo diferente. `cov-accel-report` gera:
 
 | Arquivo | Conteúdo |
 |---|---|

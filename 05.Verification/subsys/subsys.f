@@ -34,6 +34,8 @@
 ../soc/sva/soc_sva.sv
 ../soc/sva/soc_sva_bind.sv
 ../soc/sva/soc_axil_checker_bind.sv
+../soc/probes/phase_probe.sv
+../soc/probes/phase_probe_bind.sv
 ../common/vip/axil_agent/axil_bfm_if.sv
 ../common/vip/axil_agent/axil_tap_if.sv
 ../common/vip/axil_agent/axil_agent_pkg.sv

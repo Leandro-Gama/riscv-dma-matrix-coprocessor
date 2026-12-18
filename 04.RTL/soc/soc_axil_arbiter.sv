@@ -64,9 +64,9 @@ module soc_axil_arbiter
         win[MST_CPU] = 1'b1;
       end
     end else begin
-      /* Fixed priority to the data mover: the status polling of the CPU never takes bandwidth
-         from a transfer, and the CPU is only ever delayed, because the transfers of the DMA have
-         gaps while the accelerator works and the operation ends. */
+      /* Fixed priority to the data mover when both ask in the same cycle. The CPU is never starved:
+         the DMA spends one cycle without a request between two transactions, and the status
+         polling of the CPU gets in there, at the cost of one cycle to the next transfer. */
       if (req_i[MST_DMA]) begin
         win[MST_DMA] = 1'b1;
       end else if (req_i[MST_CPU]) begin

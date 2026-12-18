@@ -1,3 +1,15 @@
+# Regressão do sistema completo, com a CPU real
+
+São 89 execuções: 75 têm de passar e passaram; 14 levam um defeito colocado de propósito, têm de ser reprovadas e foram. Nas 75 que passam, 1086 multiplicações tiveram a matriz C comparada elemento a elemento com o modelo de referência, sem diferença, e 18 pedidos inválidos terminaram em erro, como têm de terminar.
+
+Última linha do log:
+
+```
+REGRESS: 89 run(s), 89 as expected, 0 unexpected, 813s, harness soc, meshes 2 4 8
+```
+
+Para repetir: `make regress REGRESS_TB=soc`. A coluna "Esperado" diz o veredito que a execução tem de dar, e "Resultado" diz o que deu. A lista dos testes está em `05.Verification/soc/sim/tests.list`.
+
 | Teste | Malha | Largura | Seed | Esperado | Resultado | UVM_ERROR | Operacoes | Cobertura | Log |
 |---|---|---|---|---|---|---|---|---|---|
 | mm_smoke_test  | 2 | 8 | 1 | pass | ok (PASS) | 0 | 1 | 29.76% | build/uvm/soc_s2_w8/mm_smoke_test_s1.log |
@@ -54,6 +66,9 @@
 | mm_latency_test  | 2 | 8 | 1 | pass | ok (PASS) | 0 | 5 | 58.21% | build/uvm/soc_s2_w8/mm_latency_test_s1.log |
 | mm_latency_test  | 4 | 8 | 1 | pass | ok (PASS) | 0 | 5 | 56.82% | build/uvm/soc_s4_w8/mm_latency_test_s1.log |
 | mm_latency_test  | 8 | 8 | 1 | pass | ok (PASS) | 0 | 5 | 48.35% | build/uvm/soc_s8_w8/mm_latency_test_s1.log |
+| mm_demo_test  | 2 | 8 | 1 | pass | ok (PASS) | 0 | 1 | 29.76% | build/uvm/soc_s2_w8/mm_demo_test_s1.log |
+| mm_demo_test  | 4 | 8 | 1 | pass | ok (PASS) | 0 | 1 | 29.76% | build/uvm/soc_s4_w8/mm_demo_test_s1.log |
+| mm_demo_test  | 8 | 8 | 1 | pass | ok (PASS) | 0 | 1 | 29.76% | build/uvm/soc_s8_w8/mm_demo_test_s1.log |
 | mm_fault_test FAULT=fw_dim_k | 2 | 8 | 1 | fail | ok (FAIL) | 22 | 3 | 49.33% | build/uvm/soc_s2_w8/mm_fault_test_s1.log |
 | mm_fault_test FAULT=fw_dim_k | 4 | 8 | 1 | fail | ok (FAIL) | 30 | 3 | 56.55% | build/uvm/soc_s4_w8/mm_fault_test_s1.log |
 | mm_fault_test FAULT=fw_dim_k | 8 | 8 | 1 | fail | ok (FAIL) | 30 | 3 | 51.69% | build/uvm/soc_s8_w8/mm_fault_test_s1.log |
@@ -63,16 +78,26 @@
 | mm_timeout_test  | 2 | 8 | 1 | fail | ok (FAIL) | 1 | 0 | 0.00% | build/uvm/soc_s2_w8/mm_timeout_test_s1.log |
 | mm_timeout_test  | 4 | 8 | 1 | fail | ok (FAIL) | 1 | 0 | 0.00% | build/uvm/soc_s4_w8/mm_timeout_test_s1.log |
 | mm_timeout_test  | 8 | 8 | 1 | fail | ok (FAIL) | 1 | 0 | 0.00% | build/uvm/soc_s8_w8/mm_timeout_test_s1.log |
+| mm_smoke_test DATA_WIDTH=16 | 2 | 16 | 1 | pass | ok (PASS) | 0 | 1 | 29.76% | build/uvm/soc_s2_w16/mm_smoke_test_s1.log |
 | mm_smoke_test DATA_WIDTH=16 | 4 | 16 | 1 | pass | ok (PASS) | 0 | 1 | 29.76% | build/uvm/soc_s4_w16/mm_smoke_test_s1.log |
+| mm_smoke_test DATA_WIDTH=16 | 8 | 16 | 1 | pass | ok (PASS) | 0 | 1 | 29.76% | build/uvm/soc_s8_w16/mm_smoke_test_s1.log |
+| mm_vectors_test DATA_WIDTH=16 | 2 | 16 | 1 | pass | ok (PASS) | 0 | 11 | 68.71% | build/uvm/soc_s2_w16/mm_vectors_test_s1.log |
 | mm_vectors_test DATA_WIDTH=16 | 4 | 16 | 1 | pass | ok (PASS) | 0 | 11 | 68.71% | build/uvm/soc_s4_w16/mm_vectors_test_s1.log |
+| mm_vectors_test DATA_WIDTH=16 | 8 | 16 | 1 | pass | ok (PASS) | 0 | 11 | 70.10% | build/uvm/soc_s8_w16/mm_vectors_test_s1.log |
+| mm_rand_test DATA_WIDTH=16 | 2 | 16 | 1 | pass | ok (PASS) | 0 | 20 | 81.85% | build/uvm/soc_s2_w16/mm_rand_test_s1.log |
 | mm_rand_test DATA_WIDTH=16 | 4 | 16 | 1 | pass | ok (PASS) | 0 | 20 | 76.86% | build/uvm/soc_s4_w16/mm_rand_test_s1.log |
+| mm_rand_test DATA_WIDTH=16 | 8 | 16 | 1 | pass | ok (PASS) | 0 | 20 | 66.31% | build/uvm/soc_s8_w16/mm_rand_test_s1.log |
+| mm_smoke_test DATA_WIDTH=32 | 2 | 32 | 1 | pass | ok (PASS) | 0 | 1 | 29.76% | build/uvm/soc_s2_w32/mm_smoke_test_s1.log |
 | mm_smoke_test DATA_WIDTH=32 | 4 | 32 | 1 | pass | ok (PASS) | 0 | 1 | 29.76% | build/uvm/soc_s4_w32/mm_smoke_test_s1.log |
+| mm_smoke_test DATA_WIDTH=32 | 8 | 32 | 1 | pass | ok (PASS) | 0 | 1 | 29.76% | build/uvm/soc_s8_w32/mm_smoke_test_s1.log |
+| mm_vectors_test DATA_WIDTH=32 | 2 | 32 | 1 | pass | ok (PASS) | 0 | 11 | 68.84% | build/uvm/soc_s2_w32/mm_vectors_test_s1.log |
 | mm_vectors_test DATA_WIDTH=32 | 4 | 32 | 1 | pass | ok (PASS) | 0 | 11 | 66.76% | build/uvm/soc_s4_w32/mm_vectors_test_s1.log |
+| mm_vectors_test DATA_WIDTH=32 | 8 | 32 | 1 | pass | ok (PASS) | 0 | 11 | 66.76% | build/uvm/soc_s8_w32/mm_vectors_test_s1.log |
+| mm_rand_test DATA_WIDTH=32 | 2 | 32 | 1 | pass | ok (PASS) | 0 | 20 | 81.85% | build/uvm/soc_s2_w32/mm_rand_test_s1.log |
 | mm_rand_test DATA_WIDTH=32 | 4 | 32 | 1 | pass | ok (PASS) | 0 | 20 | 76.86% | build/uvm/soc_s4_w32/mm_rand_test_s1.log |
+| mm_rand_test DATA_WIDTH=32 | 8 | 32 | 1 | pass | ok (PASS) | 0 | 20 | 66.31% | build/uvm/soc_s8_w32/mm_rand_test_s1.log |
 | mm_smoke_test BUG=accel_mac_sign | 4 | 8 | 1 | fail | ok (FAIL) | 9 | 1 | 29.76% | build/uvm/soc_s4_w8_bug_accel_mac_sign/mm_smoke_test_s1.log |
 | mm_smoke_test BUG=mem_strobe | 4 | 8 | 1 | fail | ok (FAIL) | 9 | 1 | 29.76% | build/uvm/soc_s4_w8_bug_mem_strobe/mm_smoke_test_s1.log |
 | mm_smoke_test BUG=adapter_level | 4 | 8 | 1 | fail | ok (FAIL) | 40 | 1 | 13.89% | build/uvm/soc_s4_w8_bug_adapter_level/mm_smoke_test_s1.log |
 | mm_smoke_test BUG=dma_row_step | 4 | 8 | 1 | fail | ok (FAIL) | 10 | 1 | 29.76% | build/uvm/soc_s4_w8_bug_dma_row_step/mm_smoke_test_s1.log |
 | mm_limits_test BUG=dma_k_sum | 4 | 8 | 1 | fail | ok (FAIL) | 36 | 10 | 72.72% | build/uvm/soc_s4_w8_bug_dma_k_sum/mm_limits_test_s1.log |
-
-REGRESS: 74 run(s), 74 as expected, 0 unexpected, 647s, harness soc, meshes 2 4 8

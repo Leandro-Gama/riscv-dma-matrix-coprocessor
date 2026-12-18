@@ -23,6 +23,9 @@ mdv.log
 
 # Genus working files (logs and raw reports under 07.Synthesis/runs/ are deliverables and stay tracked)
 fv/
+.rs_*.tstamp
+/genus.log*
+/genus.cmd*
 07.Synthesis/lib/
 
 # Python
@@ -45,4 +48,4 @@ Thumbs.db
 08.Docs/**/*.fls
 08.Docs/**/*.fdb_latexmk
 08.Docs/**/*.synctex.gz
-08.Docs/**/plano_de_verificacao.log
+08.Docs/**/*.log

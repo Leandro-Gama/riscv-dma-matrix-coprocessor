@@ -1,0 +1,15 @@
++define+RTL_CPU
+../../../04.RTL/common/soc_pkg.sv
+../../../04.RTL/common/axil_slave_port_ctrl.sv
+../../../04.RTL/common/axil_slave_port_dp.sv
+../../../04.RTL/common/axil_slave_port.sv
+../../../04.RTL/common/mem_data.sv
+../../../04.RTL/common/mem_instr.sv
+../../../04.RTL/cpu/cpu_alu.sv
+../../../04.RTL/cpu/cpu_immediate_generator.sv
+../../../04.RTL/cpu/cpu_register_file.sv
+../../../04.RTL/cpu/cpu_control_unit.sv
+../../../04.RTL/cpu/cpu_core.sv
+../../../04.RTL/cpu/cpu_axi_master.sv
+../../../04.RTL/cpu/cpu_top.sv
+tb_cpu_model.sv

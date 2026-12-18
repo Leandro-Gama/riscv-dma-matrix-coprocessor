@@ -144,6 +144,38 @@ class mm_latency_test extends mm_base_test;
 
 endclass
 
+// Cycle count of one operation of any size, for the performance table of the report.
+class mm_perf_test extends mm_base_test;
+  `uvm_component_utils(mm_perf_test)
+
+  function new(string name, uvm_component parent);
+    super.new(name, parent);
+  endfunction
+
+  function void configure(mm_env_cfg c);
+    c.agent_cfg.op_timeout_cycles = 1_000_000;
+  endfunction
+
+  function mm_base_seq make_sequence();
+    return mm_perf_seq::type_id::create("seq");
+  endfunction
+
+endclass
+
+// The operation shown live: 4 x 4 x 4 with values that can be checked by eye.
+class mm_demo_test extends mm_base_test;
+  `uvm_component_utils(mm_demo_test)
+
+  function new(string name, uvm_component parent);
+    super.new(name, parent);
+  endfunction
+
+  function mm_base_seq make_sequence();
+    return mm_demo_seq::type_id::create("seq");
+  endfunction
+
+endclass
+
 /* Must FAIL: random operations with the fault given by +FAULT (fw_dim_k, c_flip). It proves the
    checking catches a wrong result; a run without +FAULT is refused. */
 class mm_fault_test extends mm_base_test;

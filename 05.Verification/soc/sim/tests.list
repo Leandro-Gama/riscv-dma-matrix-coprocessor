@@ -13,17 +13,18 @@ mm_error_test        1           pass
 mm_reset_midop_test  1 2         pass
 mm_rand_test         1 2 3 4 5   pass
 mm_latency_test      1           pass
+mm_demo_test         1           pass
 mm_fault_test        1           fail    FAULT=fw_dim_k
 mm_fault_test        2           fail    FAULT=c_flip
 mm_timeout_test      1           fail
 
-# Wider elements on the middle mesh.
-mm_smoke_test        1           pass    DATA_WIDTH=16 MESH=4
-mm_vectors_test      1           pass    DATA_WIDTH=16 MESH=4
-mm_rand_test         1           pass    DATA_WIDTH=16 MESH=4
-mm_smoke_test        1           pass    DATA_WIDTH=32 MESH=4
-mm_vectors_test      1           pass    DATA_WIDTH=32 MESH=4
-mm_rand_test         1           pass    DATA_WIDTH=32 MESH=4
+# Wider elements: 16 and 32 bits.
+mm_smoke_test        1           pass    DATA_WIDTH=16
+mm_vectors_test      1           pass    DATA_WIDTH=16
+mm_rand_test         1           pass    DATA_WIDTH=16
+mm_smoke_test        1           pass    DATA_WIDTH=32
+mm_vectors_test      1           pass    DATA_WIDTH=32
+mm_rand_test         1           pass    DATA_WIDTH=32
 
 # RTL mutants (make_mutant.py), each must be caught. Built from copies in build/, never the RTL.
 mm_smoke_test        1           fail    BUG=accel_mac_sign MESH=4
