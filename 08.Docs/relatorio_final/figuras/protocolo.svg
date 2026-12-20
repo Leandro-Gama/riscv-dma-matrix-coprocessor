@@ -1,70 +1,70 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1010" viewBox="0 0 1120 1010"><rect width="100%" height="100%" fill="#fff"/><defs><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#333333"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2f5597"/></marker><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6a3d9a"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2e7d46"/></marker></defs>
 <rect x="25" y="16" width="210" height="54" rx="6" fill="#f3f3f3" stroke="#555555" stroke-width="2"/>
 <text x="130" y="39" font-family="'Segoe UI', Arial, sans-serif" font-size="17" text-anchor="middle" fill="#1f2a44" font-weight="600">CPU</text>
-<text x="130" y="59" font-family="'Segoe UI', Arial, sans-serif" font-size="13" text-anchor="middle" fill="#333333">firmware</text>
+<text x="130" y="59" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="middle" fill="#333333">firmware</text>
 <line x1="130" y1="70" x2="130" y2="985" stroke="#999" stroke-width="1.5" stroke-dasharray="5 5"/>
 <rect x="325" y="16" width="210" height="54" rx="6" fill="#e7eef8" stroke="#2f5597" stroke-width="2"/>
 <text x="430" y="39" font-family="'Segoe UI', Arial, sans-serif" font-size="17" text-anchor="middle" fill="#1f2a44" font-weight="600">DMA</text>
-<text x="430" y="59" font-family="'Segoe UI', Arial, sans-serif" font-size="13" text-anchor="middle" fill="#333333">registradores e FSM</text>
+<text x="430" y="59" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="middle" fill="#333333">registradores e FSM</text>
 <line x1="430" y1="70" x2="430" y2="985" stroke="#999" stroke-width="1.5" stroke-dasharray="5 5"/>
 <rect x="625" y="16" width="210" height="54" rx="6" fill="#f3f3f3" stroke="#555555" stroke-width="2"/>
 <text x="730" y="39" font-family="'Segoe UI', Arial, sans-serif" font-size="17" text-anchor="middle" fill="#1f2a44" font-weight="600">Memória de dados</text>
-<text x="730" y="59" font-family="'Segoe UI', Arial, sans-serif" font-size="13" text-anchor="middle" fill="#333333">A, B e C</text>
+<text x="730" y="59" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="middle" fill="#333333">A, B e C</text>
 <line x1="730" y1="70" x2="730" y2="985" stroke="#999" stroke-width="1.5" stroke-dasharray="5 5"/>
 <rect x="905" y="16" width="210" height="54" rx="6" fill="#f1e8f8" stroke="#6a3d9a" stroke-width="2"/>
 <text x="1010" y="39" font-family="'Segoe UI', Arial, sans-serif" font-size="17" text-anchor="middle" fill="#1f2a44" font-weight="600">Acelerador</text>
-<text x="1010" y="59" font-family="'Segoe UI', Arial, sans-serif" font-size="13" text-anchor="middle" fill="#333333">adaptador, buffers e malha</text>
+<text x="1010" y="59" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="middle" fill="#333333">CSR, buffers e malha</text>
 <line x1="1010" y1="70" x2="1010" y2="985" stroke="#999" stroke-width="1.5" stroke-dasharray="5 5"/>
 <rect x="423" y="178" width="14" height="737" rx="2" fill="#e7eef8" stroke="#2f5597" stroke-width="1.5"/>
 <line x1="130" y1="110" x2="421" y2="110" stroke="#333333" stroke-width="2" marker-end="url(#k)"/>
-<text x="280.0" y="102" font-family="'Segoe UI', Arial, sans-serif" font-size="14" text-anchor="middle" fill="#333333" paint-order="stroke" stroke="#fff" stroke-width="5">escreve ADDR_A, ADDR_B, ADDR_C</text>
+<text x="280.0" y="102" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="middle" fill="#333333" paint-order="stroke" stroke="#fff" stroke-width="5">escreve ADDR_A, ADDR_B, ADDR_C</text>
 <line x1="130" y1="140" x2="421" y2="140" stroke="#333333" stroke-width="2" marker-end="url(#k)"/>
-<text x="280.0" y="132" font-family="'Segoe UI', Arial, sans-serif" font-size="14" text-anchor="middle" fill="#333333" paint-order="stroke" stroke="#fff" stroke-width="5">escreve DIM_M, DIM_K, DIM_N</text>
+<text x="280.0" y="132" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="middle" fill="#333333" paint-order="stroke" stroke="#fff" stroke-width="5">escreve DIM_M, DIM_K, DIM_N</text>
 <line x1="130" y1="178" x2="421" y2="178" stroke="#1f2a44" stroke-width="2" marker-end="url(#k)"/>
-<text x="280.0" y="170" font-family="'Segoe UI', Arial, sans-serif" font-size="14" text-anchor="middle" fill="#1f2a44" paint-order="stroke" stroke="#fff" stroke-width="5">escreve CONTROL.START</text>
-<text x="446" y="183" font-family="'Segoe UI', Arial, sans-serif" font-size="13" text-anchor="start" fill="#2f5597" font-weight="600">BUSY = 1</text>
+<text x="280.0" y="170" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="middle" fill="#1f2a44" paint-order="stroke" stroke="#fff" stroke-width="5">escreve CONTROL.START</text>
+<text x="446" y="183" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="start" fill="#2f5597" font-weight="600">BUSY = 1</text>
 <line x1="130" y1="250" x2="421" y2="250" stroke="#555555" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#k)"/>
-<text x="280.0" y="242" font-family="'Segoe UI', Arial, sans-serif" font-size="14" text-anchor="middle" fill="#555555" paint-order="stroke" stroke="#fff" stroke-width="5">lê STATUS em laço</text>
-<text x="280.0" y="267" font-family="'Segoe UI', Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555" paint-order="stroke" stroke="#fff" stroke-width="5">até ver DONE</text>
-<rect x="352" y="208" width="748" height="682" rx="4" fill="none" stroke="#2f5597" stroke-width="1.5" stroke-dasharray="8 4"/>
+<text x="280.0" y="242" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="middle" fill="#555555" paint-order="stroke" stroke="#fff" stroke-width="5">lê STATUS (polling)</text>
+<text x="280.0" y="267" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="middle" fill="#555555" paint-order="stroke" stroke="#fff" stroke-width="5">até ver DONE</text>
+<rect x="352" y="208" width="758" height="682" rx="4" fill="none" stroke="#2f5597" stroke-width="1.5" stroke-dasharray="8 4"/>
 <rect x="352" y="208" width="200" height="26" rx="4" fill="#e7eef8" stroke="#2f5597" stroke-width="1.5"/>
-<text x="452" y="226" font-family="'Segoe UI', Arial, sans-serif" font-size="14" text-anchor="middle" fill="#2f5597" font-weight="600">para cada bloco de B</text>
+<text x="452" y="226" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="middle" fill="#2f5597" font-weight="600">para cada bloco de B</text>
 <line x1="439" y1="272" x2="730" y2="272" stroke="#333333" stroke-width="2" marker-end="url(#k)"/>
-<text x="580.0" y="264" font-family="'Segoe UI', Arial, sans-serif" font-size="14" text-anchor="middle" fill="#333333" paint-order="stroke" stroke="#fff" stroke-width="5">lê os elementos de B</text>
+<text x="580.0" y="264" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="middle" fill="#333333" paint-order="stroke" stroke="#fff" stroke-width="5">lê os elementos de B</text>
 <line x1="439" y1="306" x2="1010" y2="306" stroke="#6a3d9a" stroke-width="2" marker-end="url(#p)"/>
-<text x="720.0" y="298" font-family="'Segoe UI', Arial, sans-serif" font-size="14" text-anchor="middle" fill="#6a3d9a" paint-order="stroke" stroke="#fff" stroke-width="5">escreve DATA_IN</text>
+<text x="720.0" y="298" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="middle" fill="#6a3d9a" paint-order="stroke" stroke="#fff" stroke-width="5">escreve DATA_IN</text>
 <line x1="439" y1="340" x2="1010" y2="340" stroke="#6a3d9a" stroke-width="2" marker-end="url(#p)"/>
-<text x="720.0" y="332" font-family="'Segoe UI', Arial, sans-serif" font-size="14" text-anchor="middle" fill="#6a3d9a" paint-order="stroke" stroke="#fff" stroke-width="5">CTRL.LOAD  →  load_i  (requisição)</text>
+<text x="720.0" y="332" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="middle" fill="#6a3d9a" paint-order="stroke" stroke="#fff" stroke-width="5">CTRL.LOAD  →  load_i  (requisição)</text>
 <rect x="1002" y="340" width="16" height="48" rx="2" fill="#f1e8f8" stroke="#6a3d9a" stroke-width="1.5"/>
-<text x="1026" y="362" font-family="'Segoe UI', Arial, sans-serif" font-size="13" text-anchor="start" fill="#6a3d9a" font-weight="600">ocupado</text>
-<text x="1026" y="379" font-family="'Segoe UI', Arial, sans-serif" font-size="12" text-anchor="start" fill="#333333">S ciclos</text>
+<text x="1026" y="362" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="start" fill="#6a3d9a" font-weight="600">ocupado</text>
+<text x="1026" y="379" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="start" fill="#333333">S ciclos</text>
 <line x1="439" y1="402" x2="1010" y2="402" stroke="#6a3d9a" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#p)"/>
-<text x="720.0" y="394" font-family="'Segoe UI', Arial, sans-serif" font-size="14" text-anchor="middle" fill="#6a3d9a" paint-order="stroke" stroke="#fff" stroke-width="5">lê STATUS até DONE  (conclusão)</text>
-<rect x="376" y="428" width="709" height="446" rx="4" fill="none" stroke="#6a3d9a" stroke-width="1.5" stroke-dasharray="8 4"/>
+<text x="720.0" y="394" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="middle" fill="#6a3d9a" paint-order="stroke" stroke="#fff" stroke-width="5">lê STATUS até DONE  (conclusão)</text>
+<rect x="376" y="428" width="720" height="446" rx="4" fill="none" stroke="#6a3d9a" stroke-width="1.5" stroke-dasharray="8 4"/>
 <rect x="376" y="428" width="300" height="26" rx="4" fill="#f1e8f8" stroke="#6a3d9a" stroke-width="1.5"/>
-<text x="526" y="446" font-family="'Segoe UI', Arial, sans-serif" font-size="14" text-anchor="middle" fill="#6a3d9a" font-weight="600">para cada bloco de A que usa esse B</text>
+<text x="526" y="446" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="middle" fill="#6a3d9a" font-weight="600">para cada bloco de A associado</text>
 <line x1="439" y1="492" x2="730" y2="492" stroke="#333333" stroke-width="2" marker-end="url(#k)"/>
-<text x="580.0" y="484" font-family="'Segoe UI', Arial, sans-serif" font-size="14" text-anchor="middle" fill="#333333" paint-order="stroke" stroke="#fff" stroke-width="5">lê os elementos de A</text>
+<text x="580.0" y="484" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="middle" fill="#333333" paint-order="stroke" stroke="#fff" stroke-width="5">lê os elementos de A</text>
 <line x1="439" y1="526" x2="1010" y2="526" stroke="#6a3d9a" stroke-width="2" marker-end="url(#p)"/>
-<text x="720.0" y="518" font-family="'Segoe UI', Arial, sans-serif" font-size="14" text-anchor="middle" fill="#6a3d9a" paint-order="stroke" stroke="#fff" stroke-width="5">escreve DATA_IN</text>
+<text x="720.0" y="518" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="middle" fill="#6a3d9a" paint-order="stroke" stroke="#fff" stroke-width="5">escreve DATA_IN</text>
 <line x1="439" y1="560" x2="1010" y2="560" stroke="#6a3d9a" stroke-width="2" marker-end="url(#p)"/>
-<text x="720.0" y="552" font-family="'Segoe UI', Arial, sans-serif" font-size="14" text-anchor="middle" fill="#6a3d9a" paint-order="stroke" stroke="#fff" stroke-width="5">CTRL.START  →  start_i  (requisição)</text>
+<text x="720.0" y="552" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="middle" fill="#6a3d9a" paint-order="stroke" stroke="#fff" stroke-width="5">CTRL.START  →  start_i  (requisição)</text>
 <rect x="1002" y="560" width="16" height="62" rx="2" fill="#f1e8f8" stroke="#6a3d9a" stroke-width="1.5"/>
-<text x="1026" y="588" font-family="'Segoe UI', Arial, sans-serif" font-size="13" text-anchor="start" fill="#6a3d9a" font-weight="600">ocupado</text>
-<text x="1026" y="605" font-family="'Segoe UI', Arial, sans-serif" font-size="12" text-anchor="start" fill="#333333">3S − 2</text>
-<text x="1026" y="620" font-family="'Segoe UI', Arial, sans-serif" font-size="12" text-anchor="start" fill="#333333">ciclos</text>
+<text x="1026" y="588" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="start" fill="#6a3d9a" font-weight="600">ocupado</text>
+<text x="1026" y="605" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="start" fill="#333333">3S − 2</text>
+<text x="1026" y="620" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="start" fill="#333333">ciclos</text>
 <line x1="439" y1="640" x2="1010" y2="640" stroke="#6a3d9a" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#p)"/>
-<text x="720.0" y="632" font-family="'Segoe UI', Arial, sans-serif" font-size="14" text-anchor="middle" fill="#6a3d9a" paint-order="stroke" stroke="#fff" stroke-width="5">lê STATUS até DONE  (conclusão)</text>
+<text x="720.0" y="632" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="middle" fill="#6a3d9a" paint-order="stroke" stroke="#fff" stroke-width="5">lê STATUS até DONE  (conclusão)</text>
 <line x1="439" y1="684" x2="1010" y2="684" stroke="#6a3d9a" stroke-width="2" marker-end="url(#p)"/>
-<text x="720.0" y="676" font-family="'Segoe UI', Arial, sans-serif" font-size="14" text-anchor="middle" fill="#6a3d9a" paint-order="stroke" stroke="#fff" stroke-width="5">lê DATA_OUT</text>
+<text x="720.0" y="676" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="middle" fill="#6a3d9a" paint-order="stroke" stroke="#fff" stroke-width="5">lê DATA_OUT</text>
 <line x1="439" y1="728" x2="730" y2="728" stroke="#555555" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#k)"/>
-<text x="580.0" y="720" font-family="'Segoe UI', Arial, sans-serif" font-size="14" text-anchor="middle" fill="#555555" paint-order="stroke" stroke="#fff" stroke-width="5">lê o C parcial e soma</text>
-<text x="580.0" y="745" font-family="'Segoe UI', Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555" paint-order="stroke" stroke="#fff" stroke-width="5">só a partir do segundo bloco de K</text>
+<text x="580.0" y="720" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="middle" fill="#555555" paint-order="stroke" stroke="#fff" stroke-width="5">lê C parcial e acumula</text>
+<text x="580.0" y="745" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="middle" fill="#555555" paint-order="stroke" stroke="#fff" stroke-width="5">a partir do segundo bloco de K</text>
 <line x1="439" y1="784" x2="730" y2="784" stroke="#333333" stroke-width="2" marker-end="url(#k)"/>
-<text x="580.0" y="776" font-family="'Segoe UI', Arial, sans-serif" font-size="14" text-anchor="middle" fill="#333333" paint-order="stroke" stroke="#fff" stroke-width="5">grava os elementos de C</text>
-<text x="448" y="826" font-family="'Segoe UI', Arial, sans-serif" font-size="12" text-anchor="start" fill="#555555" paint-order="stroke" stroke="#fff" stroke-width="5">As três últimas mensagens se repetem,</text>
-<text x="448" y="843" font-family="'Segoe UI', Arial, sans-serif" font-size="12" text-anchor="start" fill="#555555" paint-order="stroke" stroke="#fff" stroke-width="5">uma vez por elemento de C do bloco.</text>
-<text x="446" y="912" font-family="'Segoe UI', Arial, sans-serif" font-size="13" text-anchor="start" fill="#2f5597" font-weight="600">DONE = 1, BUSY = 0; irq_o sobe se IRQ_EN = 1</text>
+<text x="580.0" y="776" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="middle" fill="#333333" paint-order="stroke" stroke="#fff" stroke-width="5">escreve os elementos de C</text>
+<text x="448" y="826" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="start" fill="#555555" paint-order="stroke" stroke="#fff" stroke-width="5">As três últimas mensagens se repetem</text>
+<text x="448" y="843" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="start" fill="#555555" paint-order="stroke" stroke="#fff" stroke-width="5">uma vez por elemento de C do bloco.</text>
+<text x="446" y="912" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="start" fill="#2f5597" font-weight="600">DONE = 1, BUSY = 0; irq_o = 1 se IRQ_EN = 1</text>
 <line x1="130" y1="950" x2="421" y2="950" stroke="#2e7d46" stroke-width="2" marker-end="url(#g)"/>
-<text x="280.0" y="942" font-family="'Segoe UI', Arial, sans-serif" font-size="14" text-anchor="middle" fill="#2e7d46" paint-order="stroke" stroke="#fff" stroke-width="5">lê STATUS = DONE</text>
+<text x="280.0" y="942" font-family="'Segoe UI', Arial, sans-serif" font-size="15" text-anchor="middle" fill="#2e7d46" paint-order="stroke" stroke="#fff" stroke-width="5">lê STATUS = DONE</text>
 </svg>

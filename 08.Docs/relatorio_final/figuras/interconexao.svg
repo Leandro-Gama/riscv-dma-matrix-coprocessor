@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1806" height="722" viewBox="-2 -2 1810 726"><defs><marker id="c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#33508F"/></marker><marker id="m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C2385A"/></marker><marker id="n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#333333"/></marker><marker id="r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B03030"/></marker><pattern id="hach" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#FFF4D6"/><line x1="0" y1="0" x2="0" y2="14" stroke="#B7791F" stroke-width="3" stroke-opacity=".45"/></pattern></defs>
+<text x="150" y="34" font-family="Calibri" font-size="25" fill="#555555" font-weight="400" text-anchor="middle">Mestres</text>
+<text x="1623" y="34" font-family="Calibri" font-size="25" fill="#555555" font-weight="400" text-anchor="middle">Escravos</text>
+<rect x="0" y="130" width="300" height="130" rx="10" fill="#FDF0E2" stroke="#B8681E" stroke-width="2"/>
+<text x="150.0" y="189.96" font-family="Calibri" font-size="28" fill="#1B2A4A" font-weight="700" text-anchor="middle">CPU</text>
+<text x="150.0" y="217.96" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">configura e lê o status</text>
+<rect x="0" y="400" width="300" height="130" rx="10" fill="#E6F4EA" stroke="#2E7D4A" stroke-width="2"/>
+<text x="150.0" y="459.96" font-family="Calibri" font-size="28" fill="#1B2A4A" font-weight="700" text-anchor="middle">DMA</text>
+<text x="150.0" y="487.96" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">lê e escreve as matrizes</text>
+<rect x="404" y="56" width="934" height="548" rx="18" fill="#FAFAFA" stroke="#33508F" stroke-width="2"/>
+<text x="430" y="98" font-family="Calibri" font-size="27" fill="#1B2A4A" font-weight="700" text-anchor="start">Barramento AXI4-Lite</text>
+<rect x="440" y="124" width="410" height="448" rx="10" fill="#E6ECF7" stroke="#33508F" stroke-width="2"/>
+<circle cx="480" cy="166" r="22" fill="#33508F"/>
+<text x="480" y="174" font-family="Calibri" font-size="25" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="516" y="175" font-family="Calibri" font-size="30" fill="#1B2A4A" font-weight="700" text-anchor="start">Árbitro</text>
+<text x="645" y="222" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">prioridade fixa ao DMA</text>
+<rect x="466" y="250" width="358" height="92" rx="46" fill="#FFFFFF" stroke="#33508F" stroke-width="1.5"/>
+<text x="645" y="290" font-family="Calibri" font-size="27" fill="#1B2A4A" font-weight="700" text-anchor="middle">Livre</text>
+<text x="645" y="321" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">aguarda requisição</text>
+<rect x="466" y="456" width="358" height="92" rx="46" fill="#FFFFFF" stroke="#33508F" stroke-width="1.5"/>
+<text x="645" y="496" font-family="Calibri" font-size="27" fill="#1B2A4A" font-weight="700" text-anchor="middle">Ocupado</text>
+<text x="645" y="527" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">cedido a um único mestre</text>
+<path d="M560 346 L560 448" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<text x="576" y="388" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="400" text-anchor="start">início</text>
+<text x="576" y="414" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="400" text-anchor="start">do acesso</text>
+<path d="M716 452 L716 350" fill="none" stroke="#C2385A" stroke-width="3" stroke-linejoin="round" marker-end="url(#m)"/>
+<text x="732" y="388" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="400" text-anchor="start">fim da</text>
+<text x="732" y="414" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="400" text-anchor="start">resposta</text>
+<rect x="944" y="124" width="358" height="448" rx="10" fill="#E6ECF7" stroke="#33508F" stroke-width="2"/>
+<circle cx="984" cy="166" r="22" fill="#33508F"/>
+<text x="984" y="174" font-family="Calibri" font-size="25" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="1020" y="175" font-family="Calibri" font-size="30" fill="#1B2A4A" font-weight="700" text-anchor="start">Decodificador</text>
+<text x="1123" y="222" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">seleção pelo endereço</text>
+<rect x="1440" y="56" width="366" height="122" rx="10" fill="#E6ECF7" stroke="#33508F" stroke-width="2"/>
+<text x="1623.0" y="110.96" font-family="Calibri" font-size="28" fill="#1B2A4A" font-weight="700" text-anchor="middle">Memória de dados</text>
+<text x="1623.0" y="140.95999999999998" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">parâmetros, A, B e C</text>
+<rect x="970" y="254" width="306" height="62" rx="8" fill="#FFFFFF" stroke="#33508F" stroke-width="1.5"/>
+<text x="1123" y="293" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="400" text-anchor="middle">0x1000_0000</text>
+<path d="M1276 285 L1356 285 L1356 117 L1432 117" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<rect x="1440" y="198" width="366" height="122" rx="10" fill="#E6F4EA" stroke="#2E7D4A" stroke-width="2"/>
+<text x="1623.0" y="252.96" font-family="Calibri" font-size="28" fill="#1B2A4A" font-weight="700" text-anchor="middle">Registradores do DMA</text>
+<text x="1623.0" y="282.96000000000004" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">configuração e status</text>
+<rect x="970" y="332" width="306" height="62" rx="8" fill="#FFFFFF" stroke="#33508F" stroke-width="1.5"/>
+<text x="1123" y="371" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="400" text-anchor="middle">0x2000_0000</text>
+<path d="M1276 363 L1376 363 L1376 259 L1432 259" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<rect x="1440" y="340" width="366" height="122" rx="10" fill="#F1E8F7" stroke="#6A3FA0" stroke-width="2"/>
+<text x="1623.0" y="394.96" font-family="Calibri" font-size="28" fill="#1B2A4A" font-weight="700" text-anchor="middle">Acelerador</text>
+<text x="1623.0" y="424.96" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="400" text-anchor="middle">comandos e dados da malha</text>
+<rect x="970" y="410" width="306" height="62" rx="8" fill="#FFFFFF" stroke="#33508F" stroke-width="1.5"/>
+<text x="1123" y="449" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="400" text-anchor="middle">0x4000_0000</text>
+<path d="M1276 441 L1396 441 L1396 401 L1432 401" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<rect x="1440" y="482" width="366" height="122" rx="10" fill="#FFF4D6" stroke="#B7791F" stroke-width="2" stroke-dasharray="9 7"/>
+<text x="1623.0" y="536.96" font-family="Calibri" font-size="28" fill="#1B2A4A" font-weight="700" text-anchor="middle">Escravo de erro</text>
+<text x="1623.0" y="566.96" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">endereço não mapeado</text>
+<rect x="970" y="488" width="306" height="62" rx="8" fill="#FFFFFF" stroke="#33508F" stroke-width="1.5"/>
+<text x="1123" y="527" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="400" text-anchor="middle">demais endereços</text>
+<path d="M1276 519 L1396 519 L1396 543 L1432 543" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M300 195 L352 195 L352 290 L432 290" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M300 465 L352 465 L352 390 L432 390" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M850 348 L936 348" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M1806 690 L4 690" fill="none" stroke="#C2385A" stroke-width="3" stroke-linejoin="round" marker-end="url(#m)"/>
+<rect x="430" y="664" width="884" height="52" rx="0" fill="#FFFFFF"/>
+<circle cx="468" cy="690" r="25" fill="#C2385A"/>
+<text x="468" y="698" font-family="Calibri" font-size="25" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="898" y="699" font-family="Calibri" font-size="27" fill="#1B2A4A" font-weight="700" text-anchor="middle">A resposta retorna ao mestre, e o barramento é liberado</text>
+</svg>

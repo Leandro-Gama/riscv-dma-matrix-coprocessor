@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1806" height="740" viewBox="-2 -2 1810 744"><defs><marker id="c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#33508F"/></marker><marker id="m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C2385A"/></marker><marker id="n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#333333"/></marker><marker id="r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B03030"/></marker><pattern id="hach" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#FFF4D6"/><line x1="0" y1="0" x2="0" y2="14" stroke="#B7791F" stroke-width="3" stroke-opacity=".45"/></pattern></defs>
+<text x="0" y="34" font-family="Calibri" font-size="27" fill="#1B2A4A" font-weight="700" text-anchor="start">Canais entre mestre e escravo</text>
+<rect x="0" y="62" width="190" height="610" rx="10" fill="#FDF0E2" stroke="#B8681E" stroke-width="2"/>
+<text x="95.0" y="361.6" font-family="Calibri" font-size="30" fill="#1B2A4A" font-weight="700" text-anchor="middle">Mestre</text>
+<text x="95.0" y="391.6" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">CPU ou DMA</text>
+<rect x="930" y="62" width="190" height="610" rx="10" fill="#E6ECF7" stroke="#33508F" stroke-width="2"/>
+<text x="1025.0" y="346.6" font-family="Calibri" font-size="30" fill="#1B2A4A" font-weight="700" text-anchor="middle">Escravo</text>
+<text x="1025.0" y="376.6" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">selecionado</text>
+<text x="1025.0" y="406.6" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">pelo endereço</text>
+<rect x="216" y="62" width="688" height="360" rx="12" fill="none" stroke="#888888" stroke-width="2" stroke-dasharray="9 7"/>
+<text x="240" y="100" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="700" text-anchor="start">Escrita: três canais</text>
+<rect x="216" y="442" width="688" height="230" rx="12" fill="none" stroke="#888888" stroke-width="2" stroke-dasharray="9 7"/>
+<text x="240" y="480" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="700" text-anchor="start">Leitura: dois canais</text>
+<text x="560" y="172" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="400" text-anchor="middle">endereço</text>
+<rect x="240" y="146" width="62" height="40" rx="8" fill="#F4F5F7" stroke="#5B6472" stroke-width="2"/>
+<text x="271" y="174" font-family="Calibri" font-size="24" fill="#555555" font-weight="700" text-anchor="middle">AW</text>
+<path d="M194 198 L922 198" fill="none" stroke="#33508F" stroke-width="3" stroke-linejoin="round" marker-end="url(#c)"/>
+<text x="560" y="262" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="400" text-anchor="middle">dado e habilitação de bytes</text>
+<rect x="240" y="236" width="62" height="40" rx="8" fill="#F4F5F7" stroke="#5B6472" stroke-width="2"/>
+<text x="271" y="264" font-family="Calibri" font-size="24" fill="#555555" font-weight="700" text-anchor="middle">W</text>
+<path d="M194 288 L922 288" fill="none" stroke="#33508F" stroke-width="3" stroke-linejoin="round" marker-end="url(#c)"/>
+<text x="560" y="352" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="400" text-anchor="middle">resposta</text>
+<rect x="240" y="326" width="62" height="40" rx="8" fill="#F4F5F7" stroke="#5B6472" stroke-width="2"/>
+<text x="271" y="354" font-family="Calibri" font-size="24" fill="#555555" font-weight="700" text-anchor="middle">B</text>
+<path d="M926 378 L198 378" fill="none" stroke="#C2385A" stroke-width="3" stroke-linejoin="round" marker-end="url(#m)"/>
+<text x="560" y="542" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="400" text-anchor="middle">endereço</text>
+<rect x="240" y="516" width="62" height="40" rx="8" fill="#F4F5F7" stroke="#5B6472" stroke-width="2"/>
+<text x="271" y="544" font-family="Calibri" font-size="24" fill="#555555" font-weight="700" text-anchor="middle">AR</text>
+<path d="M194 568 L922 568" fill="none" stroke="#33508F" stroke-width="3" stroke-linejoin="round" marker-end="url(#c)"/>
+<text x="560" y="622" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="400" text-anchor="middle">dado e resposta</text>
+<rect x="240" y="596" width="62" height="40" rx="8" fill="#F4F5F7" stroke="#5B6472" stroke-width="2"/>
+<text x="271" y="624" font-family="Calibri" font-size="24" fill="#555555" font-weight="700" text-anchor="middle">R</text>
+<path d="M926 648 L198 648" fill="none" stroke="#C2385A" stroke-width="3" stroke-linejoin="round" marker-end="url(#m)"/>
+<text x="1206" y="34" font-family="Calibri" font-size="27" fill="#1B2A4A" font-weight="700" text-anchor="start">Handshake de cada canal</text>
+<rect x="1206" y="62" width="600" height="610" rx="14" fill="#FAFAFA" stroke="#5B6472" stroke-width="2"/>
+<rect x="1546" y="86" width="76" height="330" rx="6" fill="#FFF4D6" stroke="#B7791F" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1298" y="138" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="700" text-anchor="end">clock</text>
+<text x="1298" y="248" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="700" text-anchor="end">VALID</text>
+<text x="1298" y="358" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="700" text-anchor="end">READY</text>
+<path d="M1318 146 V106 H1356.0 V146 H1394 V106 H1432.0 V146 H1470 V106 H1508.0 V146 H1546 V106 H1584.0 V146 H1622 V106 H1660.0 V146 H1698 V106 H1736.0 V146 H1774" fill="none" stroke="#5B6472" stroke-width="4" stroke-linejoin="round"/>
+<path d="M1318 256 H1394 V216 H1622 V256 H1774" fill="none" stroke="#33508F" stroke-width="4" stroke-linejoin="round"/>
+<path d="M1318 366 H1546 V326 H1622 V366 H1774" fill="none" stroke="#C2385A" stroke-width="4" stroke-linejoin="round"/>
+<path d="M1584.0 466 L1584.0 424" fill="none" stroke="#333333" stroke-width="2.8" stroke-linejoin="round" marker-end="url(#n)"/>
+<text x="1584.0" y="496" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="700" text-anchor="middle">VALID = READY = 1: transferência</text>
+<rect x="1240" y="536" width="8" height="34" rx="3" fill="#33508F"/>
+<text x="1264" y="560" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="700" text-anchor="start">VALID</text>
+<text x="1340" y="560" font-family="Calibri" font-size="25" fill="#555555" font-weight="400" text-anchor="start">informação disponível</text>
+<rect x="1240" y="592" width="8" height="34" rx="3" fill="#C2385A"/>
+<text x="1264" y="616" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="700" text-anchor="start">READY</text>
+<text x="1340" y="616" font-family="Calibri" font-size="25" fill="#555555" font-weight="400" text-anchor="start">receptor apto a aceitar</text>
+<text x="0" y="724" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="start">Sem rajadas: cada transação transporta um endereço e uma palavra de 32 bits.</text>
+</svg>

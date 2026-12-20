@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1805" height="648" viewBox="0 0 1805 648"><defs><marker id="c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#33508F"/></marker><marker id="m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C2385A"/></marker><marker id="n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#333333"/></marker><marker id="r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B03030"/></marker><pattern id="hach" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#FFF4D6"/><line x1="0" y1="0" x2="0" y2="14" stroke="#B7791F" stroke-width="3" stroke-opacity=".45"/></pattern></defs>
+<rect x="1" y="1" width="1803" height="646" rx="10" fill="#FAFAFA" stroke="#C9CED6" stroke-width="2"/>
+<line x1="386.6" y1="92" x2="386.6" y2="626" stroke="#888888" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="874.3" y1="92" x2="874.3" y2="626" stroke="#888888" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="921.1" y1="92" x2="921.1" y2="626" stroke="#888888" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="1115.0" y1="92" x2="1115.0" y2="626" stroke="#888888" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="1175.2" y1="92" x2="1175.2" y2="626" stroke="#888888" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="1375.5" y1="92" x2="1375.5" y2="626" stroke="#888888" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="1461.9" y1="92" x2="1461.9" y2="626" stroke="#888888" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="1709.6" y1="92" x2="1709.6" y2="626" stroke="#888888" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="388.5" y="31" width="483.9" height="55" rx="5" fill="#FDF0E2" stroke="#B8681E" stroke-width="2"/>
+<text x="630.5" y="66" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">configuração pela CPU</text>
+<rect x="923.0" y="31" width="190.1" height="55" rx="5" fill="#E6F4EA" stroke="#2E7D4A" stroke-width="2"/>
+<text x="1018.0" y="66" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">leitura de B</text>
+<rect x="1116.9" y="31" width="56.3" height="55" rx="5" fill="#F1E8F7" stroke="#6A3FA0" stroke-width="2"/>
+<text x="1145.1" y="65" font-family="Calibri" font-size="21" fill="#1B2A4A" font-weight="700" text-anchor="middle">LOAD</text>
+<rect x="1177.1" y="31" width="196.5" height="55" rx="5" fill="#E6F4EA" stroke="#2E7D4A" stroke-width="2"/>
+<text x="1275.3" y="66" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">leitura de A</text>
+<rect x="1377.4" y="31" width="82.6" height="55" rx="5" fill="#F1E8F7" stroke="#6A3FA0" stroke-width="2"/>
+<text x="1418.7" y="65" font-family="Calibri" font-size="23" fill="#1B2A4A" font-weight="700" text-anchor="middle">START</text>
+<rect x="1463.8" y="31" width="243.9" height="55" rx="5" fill="#E6F4EA" stroke="#2E7D4A" stroke-width="2"/>
+<text x="1585.8" y="66" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">escrita de C</text>
+<text x="24" y="137" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="start">CPU → registradores</text>
+<text x="24" y="218" font-family="Consolas" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="start">STATUS.BUSY</text>
+<text x="24" y="300" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="start">estado da FSM</text>
+<text x="24" y="381" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="start">leituras do DMA</text>
+<text x="24" y="463" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="start">escritas do DMA</text>
+<text x="24" y="544" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="start">acelerador</text>
+<text x="24" y="613" font-family="Consolas" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="start">irq_o</text>
+<path d="M359.7 150 H387.2 V110 H393.6 V150 H460.9 V110 H466.6 V150 H534.5 V110 H540.2 V150 H608.1 V110 H613.8 V150 H734.8 V110 H740.6 V150 H808.4 V110 H814.2 V150 H868.6 V110 H874.3 V150 H1784.5" fill="none" stroke="#B8681E" stroke-width="3" stroke-linejoin="round"/>
+<path d="M359.7 231 H881.4 V191 H1716.7 V231 H1784.5" fill="none" stroke="#2E7D4A" stroke-width="3" stroke-linejoin="round"/>
+<path d="M359.7 394 H934.5 V354 H941.5 V394 H967.8 V354 H981.9 V394 H1008.1 V354 H1022.2 V394 H1047.8 V354 H1061.9 V394 H1148.3 V354 H1162.4 V394 H1188.6 V354 H1202.1 V394 H1228.3 V354 H1242.4 V394 H1268.6 V354 H1282.7 V394 H1308.3 V354 H1322.4 V394 H1408.8 V354 H1422.9 V394 H1442.1 V354 H1449.8 V394 H1475.4 V354 H1483.0 V394 H1529.1 V354 H1543.2 V394 H1589.3 V354 H1603.4 V394 H1649.5 V354 H1663.5 V394 H1784.5" fill="none" stroke="#33508F" stroke-width="3" stroke-linejoin="round"/>
+<path d="M359.7 476 H901.2 V436 H908.3 V476 H1088.1 V436 H1102.2 V476 H1121.4 V436 H1129.1 V476 H1348.6 V436 H1362.7 V476 H1381.9 V436 H1389.6 V476 H1495.8 V436 H1502.9 V476 H1556.0 V436 H1563.1 V476 H1616.2 V436 H1623.2 V476 H1675.7 V436 H1683.4 V476 H1784.5" fill="none" stroke="#C2385A" stroke-width="3" stroke-linejoin="round"/>
+<path d="M359.7 621 H1716.0 V587 H1783.2 H1784.5" fill="none" stroke="#B03030" stroke-width="3" stroke-linejoin="round"/>
+<text x="1502.2" y="422" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">19</text>
+<text x="1561.8" y="422" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">22</text>
+<text x="1621.9" y="422" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">43</text>
+<text x="1682.1" y="422" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">50</text>
+<path d="M359.7 292 L366.7 268 H880.1 L887.1 292 L880.1 316 H366.7 Z" fill="#F4F5F7" stroke="#5B6472" stroke-width="1.6"/>
+<text x="623.4" y="298" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">IDLE</text>
+<path d="M887.1 292 L890.3 268 H891.6 L894.8 292 L891.6 316 H890.3 Z" fill="#E6F4EA" stroke="#2E7D4A" stroke-width="1.6"/>
+<path d="M894.8 292 L901.8 268 H913.4 L920.4 292 L913.4 316 H901.8 Z" fill="#E6F4EA" stroke="#2E7D4A" stroke-width="1.6"/>
+<path d="M920.4 292 L923.6 268 H924.9 L928.1 292 L924.9 316 H923.6 Z" fill="#E6F4EA" stroke="#2E7D4A" stroke-width="1.6"/>
+<path d="M928.1 292 L935.1 268 H1074.7 L1081.7 292 L1074.7 316 H935.1 Z" fill="#E6F4EA" stroke="#2E7D4A" stroke-width="1.6"/>
+<text x="1004.9000000000001" y="298" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">GATHER</text>
+<path d="M1081.7 292 L1088.7 268 H1107.4 L1114.4 292 L1107.4 316 H1088.7 Z" fill="#E6F4EA" stroke="#2E7D4A" stroke-width="1.6"/>
+<path d="M1114.4 292 L1121.4 268 H1134.9 L1141.9 292 L1134.9 316 H1121.4 Z" fill="#C9B2E6" stroke="#6A3FA0" stroke-width="1.6"/>
+<path d="M1141.9 292 L1148.9 268 H1167.5 L1174.5 292 L1167.5 316 H1148.9 Z" fill="#E6F4EA" stroke="#2E7D4A" stroke-width="1.6"/>
+<path d="M1174.5 292 L1177.7 268 H1179.0 L1182.2 292 L1179.0 316 H1177.7 Z" fill="#E6F4EA" stroke="#2E7D4A" stroke-width="1.6"/>
+<path d="M1182.2 292 L1189.2 268 H1335.2 L1342.2 292 L1335.2 316 H1189.2 Z" fill="#E6F4EA" stroke="#2E7D4A" stroke-width="1.6"/>
+<text x="1262.2" y="298" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">GATHER</text>
+<path d="M1342.2 292 L1349.2 268 H1367.9 L1374.9 292 L1367.9 316 H1349.2 Z" fill="#E6F4EA" stroke="#2E7D4A" stroke-width="1.6"/>
+<path d="M1374.9 292 L1381.9 268 H1395.4 L1402.4 292 L1395.4 316 H1381.9 Z" fill="#C9B2E6" stroke="#6A3FA0" stroke-width="1.6"/>
+<path d="M1402.4 292 L1409.4 268 H1454.9 L1461.9 292 L1454.9 316 H1409.4 Z" fill="#E6F4EA" stroke="#2E7D4A" stroke-width="1.6"/>
+<text x="1432.15" y="298" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">POLL</text>
+<path d="M1461.9 292 L1465.1 268 H1466.4 L1469.6 292 L1466.4 316 H1465.1 Z" fill="#E6F4EA" stroke="#2E7D4A" stroke-width="1.6"/>
+<path d="M1469.6 292 L1476.6 268 H1694.9 L1701.9 292 L1694.9 316 H1476.6 Z" fill="#E6F4EA" stroke="#2E7D4A" stroke-width="1.6"/>
+<text x="1585.75" y="298" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">OUT_READ / C_WRITE</text>
+<path d="M1701.9 292 L1704.8 268 H1706.1 L1709.0 292 L1706.1 316 H1704.8 Z" fill="#E6F4EA" stroke="#2E7D4A" stroke-width="1.6"/>
+<path d="M1709.0 292 L1712.2 268 H1713.5 L1716.7 292 L1713.5 316 H1712.2 Z" fill="#E6F4EA" stroke="#2E7D4A" stroke-width="1.6"/>
+<path d="M1716.7 292 L1723.7 268 H1769.2 L1776.2 292 L1769.2 316 H1723.7 Z" fill="#F4F5F7" stroke="#5B6472" stroke-width="1.6"/>
+<text x="1746.45" y="298" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">IDLE</text>
+<path d="M359.7 537 L366.7 513 H1134.2 L1141.2 537 L1134.2 561 H366.7 Z" fill="#F4F5F7" stroke="#5B6472" stroke-width="1.6"/>
+<text x="750.45" y="543" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">ocioso</text>
+<path d="M1141.2 537 L1147.1 513 H1149.4 L1155.3 537 L1149.4 561 H1147.1 Z" fill="#C9B2E6" stroke="#6A3FA0" stroke-width="1.6"/>
+<path d="M1155.3 537 L1162.3 513 H1394.8 L1401.8 537 L1394.8 561 H1162.3 Z" fill="#F4F5F7" stroke="#5B6472" stroke-width="1.6"/>
+<text x="1278.55" y="543" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">ocioso</text>
+<path d="M1401.8 537 L1408.8 513 H1421.6 L1428.6 537 L1421.6 561 H1408.8 Z" fill="#C9B2E6" stroke="#6A3FA0" stroke-width="1.6"/>
+<path d="M1428.6 537 L1435.6 513 H1769.2 L1776.2 537 L1769.2 561 H1435.6 Z" fill="#F4F5F7" stroke="#5B6472" stroke-width="1.6"/>
+<text x="1602.4" y="543" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">ocioso</text>
+<text x="1154.0" y="582" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">LOADING</text>
+<text x="1428.0" y="582" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">PROCESSING</text>
+</svg>

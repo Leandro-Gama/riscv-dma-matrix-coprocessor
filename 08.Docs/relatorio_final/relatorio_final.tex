@@ -1,10 +1,11 @@
-% Relatório técnico final — riscv-dma-matrix-coprocessor
+% Relatório técnico final
 % Compilar: make pdf (rascunho) ou make final (recusa se faltar número)
-\documentclass[10pt,a4paper]{article}
+\documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
 \usepackage{lmodern}
-\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage[a4paper,margin=2.4cm,headheight=14pt]{geometry}
 \usepackage{microtype}
 \usepackage{amsmath}
 \usepackage{booktabs,longtable,array}
@@ -13,30 +14,24 @@
 \usepackage{caption}
 \usepackage{enumitem}
 \usepackage{graphicx}
-\usepackage{float}
+\usepackage{flafter} % figura e tabela nunca antes da citação
 \usepackage{listings}
-\newcommand{\myrag}{\rightskip=0pt plus 2em \spaceskip=.3333em \xspaceskip=.5em\relax}
+\usepackage{indentfirst}
 \usepackage[hidelinks]{hyperref}
+\usepackage[alf,bibjustif]{abntex2cite}
 
-% Nomes em português (babel-pt não está instalado em todas as máquinas do curso)
-\renewcommand{\contentsname}{Sumário}
-\renewcommand{\figurename}{Figura}
-\renewcommand{\tablename}{Tabela}
-\renewcommand{\appendixname}{Apêndice}
-\hyphenation{ve-ri-fi-ca-ção co-pro-ces-sa-dor ace-le-ra-dor re-gis-tra-do-res re-gis-tra-dor
-  con-fi-gu-ra-ção trans-fe-rên-cia trans-fe-rên-cias in-ter-rup-ção sub-sis-te-ma
-  pa-ra-me-tri-zá-vel pa-ra-me-tri-za-ção me-mó-ria com-par-ti-lha-da de-co-di-fi-ca-dor
-  en-de-re-ça-men-to au-to-no-mia bar-ra-men-to re-gres-são co-ber-tu-ra score-board
-  in-ter-co-ne-xão adap-ta-dor mul-ti-pli-ca-ção fre-quên-cia ele-men-tos pro-ces-sa-men-to}
-
+\newcommand{\myrag}{\rightskip=0pt plus 2em \spaceskip=.3333em \xspaceskip=.5em\relax}
 \newcolumntype{L}[1]{>{\myrag\arraybackslash}p{#1}}
 \setlength{\emergencystretch}{2em}
 \captionsetup{labelfont=bf,font=small,skip=5pt}
-\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\setlist[itemize]{leftmargin=1.8em,itemsep=2pt,topsep=3pt}
 \setlist[enumerate]{itemsep=2pt,topsep=3pt}
-\definecolor{grp}{gray}{0.93}
 \definecolor{aviso}{RGB}{190,30,30}
-\graphicspath{{figuras/}{../../07.Synthesis/figuras/}{../../02.Architecture/diagrams/}{../demo/figuras/}}
+\graphicspath{{figuras/}{../demo/figuras/}}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.8}
 % \code aceita sublinhado sem escape; não usar em títulos de seção nem em legendas
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
 \newcommand{\falta}[2]{\textcolor{aviso}{\textbf{[falta: #1]}}}
@@ -48,12 +43,14 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small Relatório técnico final --- riscv-dma-matrix-coprocessor}
-\fancyhead[R]{\small CEPEDI --- CI Digital}
+\fancyhead[L]{\footnotesize RISC-V com Coprocessador de Multiplicação Matricial e Controlador DMA}
+\fancyhead[R]{\footnotesize CEPEDI --- CI Digital}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
-\hypersetup{pdftitle={Relatório técnico final — riscv-dma-matrix-coprocessor},
+\hypersetup{pdftitle={RISC-V com Coprocessador de Multiplicação Matricial e Controlador DMA},
+  pdfsubject={Projeto de front-end RTL em Verilog/SystemVerilog e síntese lógica},
+  pdfkeywords={RISC-V, systolic array, DMA, AXI4-Lite, UVM, síntese lógica},
   pdfauthor={Carolina Correia, Gustavo Santiago, Leandro Gama, Valério Gabriel}}
 
 \begin{document}
@@ -61,458 +58,604 @@
 % ------------------------------------------------------------------ capa
 \begin{titlepage}
 \centering
-\vspace*{3.4cm}
-{\LARGE\bfseries Multiplicação de matrizes com RISC-V,\par\vspace{0.2cm} DMA e \emph{systolic array}\par}
-\vspace{0.9cm}
-{\Large Relatório técnico final\par}
-\vspace{0.5cm}
-{Sistema \code{riscv-dma-matrix-coprocessor}\par}
-\vspace{2.0cm}
-{Carolina Correia $\cdot$ Gustavo Santiago $\cdot$ Leandro Gama $\cdot$ Valério Gabriel\par}
-\vspace{1.0cm}
-{CEPEDI --- CI Digital\par}
-\vspace{0.2cm}
+{\large CEPEDI --- CI Digital\par}
+\vspace{0.15cm}
 {Programa de Desenvolvimento de Competências em Sistemas Digitais\par}
-\vspace{0.2cm}
-{Dezembro de 2026\par}
+\vspace{4.6cm}
+{\LARGE\bfseries RISC-V com Coprocessador de\par\vspace{0.2cm} Multiplicação Matricial e Controlador DMA\par}
+\vspace{0.8cm}
+{\large Projeto de front-end RTL em Verilog/SystemVerilog e síntese lógica\par}
+\vspace{1.6cm}
+{\large Relatório técnico final\par}
+\vspace{2.2cm}
+{Carolina Correia\par\vspace{0.12cm} Gustavo Santiago\par\vspace{0.12cm} Leandro Gama\par\vspace{0.12cm}
+Valério Gabriel\par}
 \vfill
-\begin{tabular}{@{}L{3.4cm}L{11.4cm}@{}}
-\toprule
-Bloco & Responsável\\
-\midrule
-CPU RISC-V & Carolina Correia\\
-DMA & Valério Gabriel\\
-Acelerador & Gustavo Santiago\\
-Sistema e integração & Leandro Gama\\
-\bottomrule
-\end{tabular}
+{Dezembro de 2026\par}
 \end{titlepage}
 
 % ------------------------------------------------------------------ resumo
 \section*{Resumo}
 
-O sistema calcula $C = A \times B$ em hardware. Uma CPU RISC-V de 32 bits escreve os endereços e as
-dimensões das matrizes em registradores e dá a partida. Um controlador de DMA busca os dados na
-memória, alimenta uma malha sistólica e grava o resultado, sem ajuda da CPU. O lado da malha é um
-parâmetro: 2, 4 ou 8.
+Este relatório descreve o projeto, a verificação e a síntese lógica de um sistema digital que executa a
+multiplicação matricial $C = A \times B$ em hardware. O sistema é composto por um processador RISC-V de 32
+bits, um controlador de acesso direto à memória (DMA) e um coprocessador baseado em arranjo sistólico
+(\emph{systolic array}) com dimensão parametrizável em $2 \times 2$, $4 \times 4$ ou $8 \times 8$. O
+processador configura e inicia a operação, e o controlador DMA realiza de forma autônoma a leitura dos
+operandos, o acionamento do coprocessador e a escrita do resultado. A verificação funcional empregou a
+metodologia UVM, com \nExecTopo{} execuções do sistema completo e \nExecSem{} do subsistema sem o processador,
+em nove combinações de dimensão da malha e largura dos elementos. Todas apresentaram o resultado esperado, e
+\nOps{} multiplicações foram comparadas elemento a elemento com um modelo de referência, sem divergências. Na
+síntese com biblioteca de 45\,nm, no canto lento, as três configurações atingiram frequência máxima de
+\fmaxOito{}\,MHz, com áreas de \areaDois{}, \areaQuatro{} e \areaOito{}\,$\mu$m$^2$, excluídas as memórias. A
+multiplicação de matrizes $8 \times 8$ consumiu \ciclosDois{}, \ciclosQuatro{} e \ciclosOito{} ciclos,
+respectivamente. A configuração $8 \times 8$, com 16 vezes mais elementos de processamento que a $2 \times 2$,
+foi \ganhoOito{} vezes mais rápida, o que indica que o desempenho é limitado pela transferência de dados entre a
+memória e o coprocessador.
 
-O sistema completo foi verificado em simulação com UVM e sintetizado nas três malhas.
-\begin{itemize}
-\item \textbf{Corretude:} \nExecTopo{} execuções com a CPU real e \nExecSem{} sem a CPU, em nove
-combinações de malha e largura de dados. Todas terminaram como esperado: \nPassa{} tinham de passar e
-passaram; \nFalha{} levam um defeito colocado de propósito e foram reprovadas pelo ambiente.
-\item \textbf{Desempenho:} a mesma multiplicação $8 \times 8$ por $8 \times 8$ leva \ciclosDois{}
-ciclos na malha 2, \ciclosQuatro{} na malha 4 e \ciclosOito{} na malha 8.
-\item \textbf{Síntese} (biblioteca de 45\,nm, canto lento): frequência máxima de \fmaxDois{},
-\fmaxQuatro{} e \fmaxOito{}\,MHz, com área de \areaDois{}, \areaQuatro{} e \areaOito{}\,$\mu$m$^2$
-fora as memórias.
-\item \textbf{O que limita:} a malha 8 tem 16 vezes mais elementos que a malha 2 e é \ganhoOito{}
-vezes mais rápida. Ela calcula por 30 dos \ciclosOito{} ciclos; o resto é movimento de dados pelo
-barramento. Para ir mais rápido, o próximo investimento é no transporte, e não em mais
-multiplicadores.
-\end{itemize}
+\vspace{0.4cm}
+\noindent\textbf{Palavras-chave:} RISC-V. Arranjo sistólico. Multiplicação matricial. Acesso direto à memória.
+AXI4-Lite. UVM. Síntese lógica.
 
 \clearpage
-\tableofcontents
+{\small\setlength{\parskip}{-0.6pt}\tableofcontents}
 \clearpage
 
 % ------------------------------------------------------------------ 1
 \section{Introdução}
 
-Multiplicar matrizes é repetir muitas vezes a mesma conta: multiplicar dois números e somar ao total.
-Para duas matrizes $8 \times 8$ são 512 multiplicações e somas. Num processador comum elas saem uma
-de cada vez, e cada uma ainda custa instruções para buscar os operandos e guardar o resultado.
+A multiplicação matricial é uma operação central em processamento de sinais, computação científica e
+aprendizado de máquina. Seu custo computacional é elevado: o produto de duas matrizes $8 \times 8$ exige 512
+operações de multiplicação e acumulação (\emph{multiply-accumulate}, MAC), executadas sequencialmente em um
+processador escalar, com instruções adicionais para o acesso aos operandos e o armazenamento dos resultados.
 
-Uma malha sistólica (\emph{systolic array}) faz essas contas em paralelo. Ela é uma grade de
-elementos de processamento, cada um com um multiplicador e um somador. Os dados entram pela borda e
-passam de um elemento para o vizinho a cada ciclo, e cada número lido da memória é usado por vários
-elementos.
+Os arranjos sistólicos constituem uma alternativa consolidada para essa classe de problema. Neles, uma malha de
+elementos de processamento executa operações MAC de forma concorrente, e os operandos são propagados entre
+elementos vizinhos, de modo que cada dado lido da memória participa de várias operações \cite{kung1982}. O
+aproveitamento desse paralelismo depende, contudo, do fornecimento de operandos em ritmo compatível com a
+capacidade da malha, motivo pelo qual o acelerador costuma ser associado a um controlador de acesso direto à
+memória (\emph{direct memory access}, DMA).
 
-A malha só rende se os dados chegarem a ela. Esse é o papel do DMA (acesso direto à memória): um
-bloco que copia dados sozinho, sem que a CPU execute uma instrução por elemento. A CPU configura a
-operação e espera o fim.
+Este trabalho apresenta um sistema digital descrito em SystemVerilog que integra três blocos principais: um
+processador RISC-V RV32I, um controlador DMA e um coprocessador sistólico parametrizável. O processador
+configura os endereços e as dimensões das matrizes e inicia a operação; em seguida, o controlador DMA executa as
+transferências e aciona o coprocessador sem intervenção do programa. A comunicação entre os blocos ocorre por
+uma interconexão AXI4-Lite, e os dados residem em uma memória compartilhada.
 
-O projeto construiu esse conjunto em SystemVerilog:
-\begin{itemize}
-\item uma CPU RV32I, que executa o firmware;
-\item um DMA com máquina de estados própria, que percorre as matrizes em blocos;
-\item um acelerador com malha de $2 \times 2$, $4 \times 4$ ou $8 \times 8$, escolhida por parâmetro;
-\item uma memória de dados compartilhada e uma interconexão AXI4-Lite, que ligam tudo.
-\end{itemize}
+Os objetivos do trabalho são: (i) descrever a arquitetura e o protocolo de comunicação entre os blocos; (ii)
+verificar o sistema integrado por comparação automática com um modelo de referência; (iii) sintetizar três
+configurações da malha; e (iv) analisar a relação entre paralelismo, área e desempenho.
 
-\paragraph{Notação.} $A$ tem $M$ linhas e $K$ colunas, $B$ tem $K$ linhas e $N$ colunas, e $C$ tem $M$
-linhas e $N$ colunas. $S$ é o lado da malha (\code{ARRAY_SIZE}) e $W$ é a largura de cada elemento em
-bits (\code{DATA_WIDTH}).
+O restante do texto está organizado da seguinte forma. A seção~\ref{sec:teoria} apresenta os fundamentos
+teóricos. As seções~\ref{sec:arq} a~\ref{sec:blocos} descrevem a arquitetura, o protocolo e os blocos do sistema.
+A seção~\ref{sec:verif} trata da verificação funcional. As seções~\ref{sec:sintese} e~\ref{sec:desemp} apresentam
+os resultados de síntese e a análise de desempenho, seguidas das conclusões e das limitações do trabalho.
+
+\paragraph{Notação.} A matriz $A$ tem dimensão $M \times K$; $B$, dimensão $K \times N$; e $C$, dimensão
+$M \times N$. O símbolo $S$ representa o lado da malha (parâmetro \code{ARRAY_SIZE}), e $W$, a largura de cada
+elemento em bits (parâmetro \code{DATA_WIDTH}).
 
 % ------------------------------------------------------------------ 2
+\section{Fundamentação teórica}
+\label{sec:teoria}
+
+\subsection{Multiplicação matricial e particionamento em blocos}
+
+Cada elemento da matriz $C = A \times B$ é o produto interno entre uma linha de $A$ e uma coluna de $B$:
+\begin{equation}
+c_{ij} = \sum_{k=0}^{K-1} a_{ik}\, b_{kj}, \qquad 0 \le i < M,\; 0 \le j < N.
+\label{eq:matmul}
+\end{equation}
+O cálculo direto requer $M \cdot K \cdot N$ operações MAC, enquanto o volume de dados de entrada e saída é de
+$MK + KN + MN$ elementos. Como o número de operações cresce mais rapidamente que o de dados, cada elemento pode
+ser reutilizado várias vezes depois de lido da memória.
+
+Os algoritmos por blocos exploram essa propriedade: em vez de operar sobre linhas ou colunas inteiras, processam
+submatrizes, de forma que os dados carregados nos níveis mais rápidos da hierarquia de memória sejam
+reutilizados antes de substituídos \cite{lam1991}. Com as matrizes divididas em blocos de lado $S$, a
+equação~\eqref{eq:matmul} assume a forma
+\begin{equation}
+C_{IJ} = \sum_{L=0}^{\lceil K/S \rceil - 1} A_{IL}\, B_{LJ},
+\label{eq:blocos}
+\end{equation}
+em que cada termo é um produto de blocos $S \times S$. Em aceleradores de dimensão fixa, essa técnica,
+denominada \emph{tiling}, permite processar matrizes maiores que a malha física, ao custo de acumular os
+produtos parciais ao longo do índice $L$.
+
+\subsection{Arquiteturas sistólicas e fluxo de dados}
+
+O conceito de sistema sistólico foi introduzido por \citeonline{kung1978} para designar uma rede de processadores
+que computa e transfere dados de forma rítmica e regular. Segundo \citeonline{kung1982}, a principal vantagem
+dessa organização é elevar a vazão de operações sem aumento proporcional da largura de banda de memória, pois
+cada dado, uma vez lido, é utilizado em todos os elementos que percorre. O mesmo autor ressalta que a abordagem
+se aplica a problemas limitados por computação, entre os quais a multiplicação matricial, e que a aceleração
+obtida é restringida pela banda de entrada e saída disponível.
+
+Os aceleradores dessa família diferem quanto ao dado mantido fixo em cada elemento de processamento (PE, do
+inglês \emph{processing element}). \citeonline{sze2017} classificam essas organizações pelo fluxo de dados
+(\emph{dataflow}). No esquema com pesos estacionários (\emph{weight-stationary}), um dos operandos permanece
+armazenado no PE, enquanto o outro operando e as somas parciais são deslocados pela malha, o que maximiza a
+reutilização do operando fixo. No esquema com saídas estacionárias (\emph{output-stationary}), a acumulação
+ocorre em uma posição fixa, e ambos os operandos são deslocados.
+
+Implementações recentes confirmam a relevância do modelo. A Tensor Processing Unit (TPU), descrita por
+\citeonline{jouppi2017}, emprega uma matriz sistólica na qual os pesos são carregados previamente e as entradas
+são introduzidas pela lateral; os autores relatam que quatro das seis aplicações avaliadas têm o desempenho
+limitado pela banda de memória. O Gemmini, apresentado por \citeonline{genc2021}, é um gerador de aceleradores
+sistólicos integrado a processadores RISC-V, com memória local, controlador DMA e acumulador de largura superior
+à dos operandos. O sistema descrito neste relatório adota a mesma divisão de funções entre processador, controlador
+DMA e malha, em escala reduzida.
+
+\subsection{Processador RISC-V e acesso a periféricos}
+
+O RISC-V é uma arquitetura de conjunto de instruções aberta e modular, cuja base inteira de 32 bits, RV32I,
+compreende 40 instruções \cite{riscv2019}. Entre as possíveis organizações do processador, a monociclo conclui
+cada instrução em um único ciclo de clock. Nesse caso, o período mínimo é determinado pela instrução com o maior
+atraso combinacional, limitação que motiva a divisão da execução em estágios (\emph{pipeline})
+\cite{patterson2020}.
+
+A comunicação com periféricos pode ser realizada por entrada e saída mapeada em memória, técnica na qual
+registradores de dispositivos ocupam faixas do espaço de endereçamento e são acessados por instruções comuns de
+leitura e escrita. O término de uma operação pode ser identificado por consulta periódica a um registrador de
+status (\emph{polling}) ou por interrupção. A consulta é mais simples, mas consome tempo do processador e
+ocupa o barramento; a interrupção dispensa essa atividade, desde que o processador disponha de mecanismos para
+desviar a execução. Em transferências volumosas, o controlador DMA movimenta os dados diretamente entre a memória
+e o dispositivo e notifica o processador apenas ao final \cite{patterson2020}.
+
+\subsection{Protocolo AXI4-Lite}
+
+O AXI4-Lite é um subconjunto da especificação AMBA AXI destinado a interfaces simples, como as de registradores de
+controle \cite{arm2021}. Como mostra a Figura~\ref{fig:canais}, a comunicação ocorre por cinco canais
+independentes: endereço, dado e resposta de escrita; e endereço e dado de leitura. Em cada canal, a transferência
+é concluída apenas na borda de clock em que os sinais \code{VALID}, acionado pela origem, e \code{READY},
+acionado pelo destino, estão simultaneamente ativos, procedimento denominado \emph{handshake}. Diferentemente do
+AXI4 completo, o AXI4-Lite não admite rajadas: cada transação transporta uma única palavra. A simplicidade do
+protocolo implica, portanto, um custo de endereçamento e resposta para cada palavra transferida.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{canais.png}
+\caption{Canais do protocolo AXI4-Lite entre mestre e escravo e temporização do \emph{handshake}.}
+\label{fig:canais}
+\end{figure}
+
+\subsection{Custo da movimentação de dados}
+
+A diferença entre a velocidade de processamento e a de acesso à memória é reconhecida há décadas como limitante de
+desempenho. \citeonline{wulf1995} observaram que a taxa de evolução dos processadores superava a das memórias e
+que o tempo médio de acesso tenderia a dominar o tempo de execução. O modelo Roofline, proposto por
+\citeonline{williams2009}, formaliza essa relação ao expressar o desempenho atingível $P$ como
+\begin{equation}
+P = \min\left(P_{\text{pico}},\; \beta \cdot I\right),
+\label{eq:roofline}
+\end{equation}
+em que $P_{\text{pico}}$ é a taxa máxima de operações da unidade de cálculo, $\beta$ é a banda de memória e $I$ é
+a intensidade operacional, ou seja, o número de operações realizadas por unidade de dado transferida. Quando
+$\beta \cdot I < P_{\text{pico}}$, a ampliação do paralelismo não eleva o desempenho, a menos que seja acompanhada de
+maior banda ou de maior reutilização dos dados. Esse modelo fundamenta a discussão da seção~\ref{sec:desemp}.
+
+\subsection{Verificação funcional com UVM}
+
+A \emph{Universal Verification Methodology} (UVM), padronizada pela norma IEEE 1800.2 \cite{ieee2020}, define uma
+biblioteca de classes em SystemVerilog para a construção de ambientes de verificação reutilizáveis. O ambiente é
+organizado em componentes com funções distintas: sequências produzem estímulos em nível de transação,
+\emph{drivers} convertem as transações em sinais, monitores observam as interfaces e o \emph{scoreboard} compara o
+comportamento observado com o esperado. A cobertura funcional complementa essa estrutura ao registrar quais
+situações previstas no plano de verificação foram efetivamente exercitadas.
+
+% ------------------------------------------------------------------ 3
 \section{Arquitetura do sistema}
+\label{sec:arq}
 
 \subsection{Visão geral}
 
-\begin{figure}[H]
+A Figura~\ref{fig:topo} apresenta a organização do sistema. A interconexão AXI4-Lite atende a dois mestres, o
+processador (CPU) e o controlador DMA, e a três escravos: a memória de dados, os registradores do DMA e o
+acelerador. A região do acelerador é subdividida em um bloco de registradores de controle e status (CSR, do
+inglês \emph{control and status registers}) e nos \emph{buffers} de entrada e de saída da malha.
+
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{top_level.png}
-\caption{O sistema como construído. Os mestres do barramento são a CPU e o DMA; os escravos são a
-memória de dados, os registradores do DMA e o acelerador.}
+\includegraphics[width=\linewidth]{topo_csr.png}
+\caption{Arquitetura de topo do sistema. As setas contínuas partem do bloco que inicia o acesso; a linha
+tracejada em vermelho representa a interrupção.}
 \label{fig:topo}
 \end{figure}
 
-A Figura~\ref{fig:topo} mostra os blocos. Uma operação acontece assim:
+A execução de uma multiplicação compreende as seguintes etapas:
 \begin{enumerate}
-\item A CPU escreve nos registradores do DMA os endereços de $A$, $B$ e $C$ e as dimensões $M$, $K$ e
-$N$, e depois o bit de início.
-\item O DMA lê um bloco de $B$ da memória de dados, escreve no buffer de entrada do acelerador e manda
-carregar os pesos.
-\item O DMA lê um bloco de $A$, escreve no mesmo buffer e manda calcular.
-\item O DMA lê o buffer de saída e grava os resultados em $C$. Os passos 2 a 4 se repetem até cobrir
-as matrizes.
-\item O DMA liga o bit \code{DONE} no registrador de status e, se habilitada, a saída de interrupção.
+\item a CPU escreve nos registradores do DMA os endereços de $A$, $B$ e $C$, as dimensões $M$, $K$ e $N$ e, por
+último, o bit de início;
+\item o DMA lê um bloco de $B$ da memória de dados, transfere-o para o \emph{buffer} de entrada do acelerador e
+comanda o carregamento dos pesos;
+\item o DMA lê um bloco de $A$, transfere-o para o mesmo \emph{buffer} e comanda o cálculo;
+\item o DMA lê o \emph{buffer} de saída e escreve os resultados em $C$. As etapas 2 a 4 são repetidas até que
+todos os blocos sejam processados;
+\item o DMA ativa o bit \code{DONE} do registrador de status e, se habilitada, a saída de interrupção.
 \end{enumerate}
 
-Durante os passos 2 a 5, a CPU só lê o registrador de status do DMA. Ela não lê nem escreve nenhum
-elemento das matrizes. Um verificador automático confere isso em todas as simulações.
+Durante as etapas 2 a 5, a CPU acessa apenas o registrador de status do DMA. Nenhum elemento das matrizes é
+lido ou escrito por software, condição conferida automaticamente em todas as simulações do sistema completo.
 
 \subsection{Parâmetros do sistema}
 
-Os parâmetros ficam expostos no topo (\code{soc_top}) e chegam a todos os blocos. Trocar de malha não
-muda nenhuma linha de código.
+Os parâmetros são definidos no módulo de topo (\code{soc_top}) e propagados aos demais blocos, de modo que a troca
+de configuração não exige alteração do código. A Tabela~\ref{tab:param} relaciona os valores admitidos.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
-\caption{Parâmetros do topo.}
-\begin{tabular}{@{}lL{3.2cm}L{8.6cm}@{}}
+\caption{Parâmetros do módulo de topo.}
+\label{tab:param}
+\begin{tabular}{@{}lL{4.0cm}L{8.0cm}@{}}
 \toprule
-Parâmetro & Valores & O que define\\
+Parâmetro & Valores & Função\\
 \midrule
-\code{ARRAY_SIZE} & 2, 4 ou 8 & lado da malha e tamanho dos blocos que o DMA percorre\\
-\code{DATA_WIDTH} & 8, 16 ou 32 & bits de cada elemento de $A$, $B$ e $C$\\
-\code{DMEM_BYTES} & padrão 16 KiB & memória de dados\\
-\code{IMEM_BYTES} & padrão 4 KiB & memória de instruções\\
-\code{ARB_POLICY} & DMA primeiro ou alternado & quem usa o barramento quando a CPU e o DMA pedem juntos\\
+\code{ARRAY_SIZE} & 2, 4 ou 8 & lado da malha e dimensão dos blocos percorridos pelo DMA\\
+\code{DATA_WIDTH} & 8, 16 ou 32 & largura, em bits, dos elementos de $A$, $B$ e $C$\\
+\code{DMEM_BYTES} & 16 KiB (padrão) & capacidade da memória de dados\\
+\code{IMEM_BYTES} & 4 KiB (padrão) & capacidade da memória de instruções\\
+\code{ARB_POLICY} & prioridade ao DMA (padrão) ou alternância & critério de arbitragem para requisições
+simultâneas da CPU e do DMA\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Mapa de memória}
 
-\begin{table}[H]
+O espaço de endereçamento é dividido em quatro regiões, relacionadas na Tabela~\ref{tab:mapa} e detalhadas na
+Figura~\ref{fig:mapa}. Acessos a endereços não mapeados recebem resposta de erro.
+
+\begin{table}[htbp]
 \centering\small
-\caption{Mapa de memória. Qualquer outro endereço recebe resposta de erro.}
-\begin{tabular}{@{}lL{6.3cm}lL{4.0cm}@{}}
+\caption{Regiões do mapa de memória.}
+\label{tab:mapa}
+\begin{tabular}{@{}lL{6.6cm}lL{3.6cm}@{}}
 \toprule
-Endereço-base & Região & Tamanho & Quem acessa\\
+Endereço-base & Região & Tamanho & Acesso\\
 \midrule
-\code{0x0000_0000} & Memória de instruções & 4 KiB & CPU, por porta própria\\
-\code{0x1000_0000} & Memória de dados ($A$, $B$, $C$ e firmware) & 16 KiB & CPU e DMA\\
+\code{0x0000_0000} & Memória de instruções & 4 KiB & CPU, por porta dedicada\\
+\code{0x1000_0000} & Memória de dados: $A$, $B$, $C$ e parâmetros da operação & 16 KiB & CPU e DMA\\
 \code{0x2000_0000} & Registradores do DMA & 4 KiB & CPU\\
-\code{0x4000_0000} & Acelerador: comandos, status e buffers & 64 KiB & DMA\\
+\code{0x4000_0000} & Acelerador: controle, status e \emph{buffers} & 64 KiB & DMA\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-A memória de instruções fica fora do barramento. A busca de instrução nunca disputa com o DMA, e só os
-acessos de dados passam pela interconexão.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{mapa_memoria.png}
+\caption{Organização interna das regiões do mapa de memória.}
+\label{fig:mapa}
+\end{figure}
 
-\subsection{Decisões de arquitetura e o porquê}
+A memória de instruções é conectada diretamente à CPU, sem passar pela interconexão. Dessa forma, a busca de
+instruções não disputa o barramento com o DMA, e apenas os acessos de dados estão sujeitos à arbitragem.
 
-\paragraph{Um barramento AXI4-Lite para tudo.} AXI4-Lite é um padrão aberto, com regras claras de
-\emph{handshake} (o acordo em que um lado diz ``tenho um dado'' e o outro diz ``aceito''). Todos os
-blocos falam o mesmo protocolo, e um só checador confere todas as portas. O DMA alcança a memória e o
-acelerador por uma porta só. O custo é que cada acesso leva alguns ciclos e nada se sobrepõe, o que
-aparece no desempenho.
+\subsection{Decisões de projeto}
 
-\paragraph{Prioridade para o DMA.} Enquanto a transferência corre, a CPU só lê o status em laço. Se os
-dois pedem o barramento no mesmo ciclo, passa o DMA: atrasar a leitura do status não atrasa a conta,
-e atrasar o DMA atrasa tudo. A leitura ainda assim tem um custo: o DMA passa um ciclo sem pedir nada
-entre duas transações, a CPU entra nele, e a transação seguinte do DMA espera. Na seção de desempenho
-esse custo aparece medido.
+\paragraph{Interconexão única em AXI4-Lite.} Todos os blocos foram conectados por um mesmo protocolo, o que
+permite ao DMA acessar a memória e o acelerador por uma única porta mestre e possibilita a verificação de todas as
+interfaces com o mesmo conjunto de asserções. A escolha do AXI4-Lite, em lugar do AXI4 completo, reduz a
+complexidade dos mestres e escravos. Em contrapartida, a ausência de rajadas e de sobreposição de transações
+impõe um custo fixo por palavra, cujo efeito é quantificado na seção~\ref{sec:desemp}.
 
-\paragraph{Uma transação por vez em cada mestre.} Com isso, a interconexão entrega os cinco canais
-inteiros a um mestre até a resposta chegar. Não é preciso identificar nem reordenar respostas, e o
-árbitro fica com dois estados.
+\paragraph{Prioridade de arbitragem ao DMA.} Durante a operação, a CPU realiza somente leituras do registrador de
+status, cuja postergação não afeta o tempo de execução. Por esse motivo, requisições simultâneas são
+resolvidas em favor do DMA. A prioridade não elimina, porém, a interferência da CPU, que pode ocupar o barramento
+no ciclo entre duas transações consecutivas do DMA. Esse custo é avaliado na seção~\ref{sec:polling}.
 
-\paragraph{Pesos parados na malha.} O acelerador guarda um bloco de $B$ dentro da malha e faz os
-blocos de $A$ passarem por ele (\emph{weight-stationary}). Um bloco de $B$ é carregado uma vez e serve
-a todos os blocos de $A$ que o usam. Por isso o DMA percorre as colunas de $B$ por fora, $K$ no meio e
-as linhas de $A$ por dentro.
+\paragraph{Uma transação pendente por mestre.} Cada mestre aguarda a resposta de uma transação antes de iniciar a
+seguinte. Com essa restrição, a interconexão concede os cinco canais a um único mestre até a chegada da resposta,
+o que dispensa a identificação e a reordenação de respostas e reduz o controle do árbitro a dois estados.
 
-\paragraph{O DMA soma as parciais de $K$.} Quando $K$ é maior que a malha, $C$ é a soma de vários
-blocos. A malha zera as somas a cada início, e quem junta os blocos é o DMA: no primeiro bloco de $K$
-ele grava o resultado; nos seguintes, lê o que está em $C$, soma e grava de volta. O acelerador fica
-simples, ao custo de uma leitura a mais de $C$ por elemento.
+\paragraph{Fluxo com pesos estacionários.} O acelerador mantém um bloco de $B$ armazenado na malha enquanto os
+blocos de $A$ são processados, organização também empregada na TPU \cite{jouppi2017}. Como um bloco de $B$ atende
+a todos os blocos de $A$ associados, o DMA percorre as colunas de $B$ no laço externo, a dimensão $K$ no
+intermediário e as linhas de $A$ no interno.
 
-\subsection{Matrizes maiores que a malha}
+\paragraph{Acumulação das somas parciais no DMA.} Quando $K > S$, cada bloco de $C$ resulta da soma de vários
+produtos parciais, conforme a equação~\eqref{eq:blocos}. Essa soma é realizada pelo DMA: no primeiro bloco de $K$,
+o resultado é escrito diretamente em $C$; nos seguintes, o valor armazenado é lido, somado ao novo resultado e
+reescrito. O Gemmini adota solução distinta, com um acumulador local ao acelerador \cite{genc2021}. A alternativa
+escolhida simplifica o acelerador e dispensa memória adicional, ao custo de uma leitura de $C$ por elemento em cada
+bloco acumulado.
 
-O DMA divide as matrizes em blocos de $S \times S$ (\emph{tiling}). O número de blocos calculados é
-$\lceil M/S \rceil \cdot \lceil K/S \rceil \cdot \lceil N/S \rceil$. Para $8 \times 8 \times 8$, a malha
-2 calcula 64 blocos, a malha 4 calcula 8 e a malha 8 calcula 1.
+\subsection[Particionamento em blocos (tiling)]{Particionamento em blocos (\emph{tiling})}
 
-As dimensões não precisam ser múltiplas da malha. No bloco da borda, o DMA completa com zeros as
-posições que ficam fora da matriz, sem lê-las da memória, e na volta descarta o que sai fora de $C$.
-Sem o zero, um valor deixado pelo bloco anterior entraria na soma.
+As matrizes são divididas em blocos $S \times S$, e o número de produtos de blocos é
+$\lceil M/S \rceil \cdot \lceil K/S \rceil \cdot \lceil N/S \rceil$. Para matrizes $8 \times 8$, são necessários 64
+produtos na configuração $2 \times 2$, 8 na $4 \times 4$ e 1 na $8 \times 8$. A Figura~\ref{fig:blocos} ilustra o
+procedimento para matrizes $4 \times 4$ em uma malha $2 \times 2$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\linewidth]{dma_blocos.png}
+\caption{Particionamento de matrizes $4 \times 4$ em blocos $2 \times 2$. O bloco destacado de $C$ é a soma de dois
+produtos: o dos blocos em azul, escrito inicialmente na memória, e o dos blocos em roxo, acumulado em seguida.}
+\label{fig:blocos}
+\end{figure}
+
+As dimensões das matrizes não precisam ser múltiplas de $S$. Nos blocos de borda, o DMA preenche com zeros as
+posições externas à matriz, sem acessar a memória, e descarta os resultados externos a $C$. O preenchimento
+impede que valores remanescentes do bloco anterior sejam incorporados às somas.
 
 \subsection{Larguras dos operandos, do acumulador e do resultado}
 \label{sec:larguras}
 
-\begin{table}[H]
+A Tabela~\ref{tab:larguras} apresenta as larguras adotadas e as respectivas justificativas.
+
+\begin{table}[htbp]
 \centering\small
-\caption{Larguras e a conta de cada uma.}
-\begin{tabular}{@{}L{3.9cm}lL{8.9cm}@{}}
+\caption{Larguras dos sinais de dados.}
+\label{tab:larguras}
+\begin{tabular}{@{}L{4.0cm}lL{8.4cm}@{}}
 \toprule
-Onde & Largura & Por quê\\
+Sinal & Largura & Justificativa\\
 \midrule
-Elemento de $A$ e de $B$ & $W$ & parâmetro, inteiro com sinal\\
-Produto em cada elemento da malha & $2W$ & o maior produto, $(-2^{W-1})^2 = 2^{2W-2}$, cabe em $2W$
-bits com sinal\\
-Acumulador da malha & $2W + \log_2 S$ & a soma de $S$ produtos chega a $S \cdot 2^{2W-2}$. Com $W = 8$
-e $S = 8$ são 131\,072, um a mais do que cabe em 18 bits com sinal; com 19 bits a soma do bloco é exata\\
-Buffer de saída e $C$ & $W$ & os $W$ bits baixos da soma, no mesmo formato de $A$ e $B$\\
-Barramento e registradores & 32 & largura da CPU; uma palavra leva 4, 2 ou 1 elemento\\
+Elementos de $A$ e $B$ & $W$ & parâmetro de projeto; inteiros com sinal\\
+Produto em cada PE & $2W$ & o maior produto, $(-2^{W-1})^2 = 2^{2W-2}$, é representável em $2W$ bits com
+sinal\\
+Acumulador da malha & $2W + \log_2 S$ & a soma de $S$ produtos atinge $S \cdot 2^{2W-2}$. Para $W = 8$ e $S = 8$,
+o valor é 131.072, superior em uma unidade ao máximo representável em 18 bits com sinal; com 19 bits, a soma do
+bloco é exata\\
+\emph{Buffer} de saída e $C$ & $W$ & os $W$ bits menos significativos da soma, no formato de $A$ e $B$\\
+Barramento e registradores & 32 & largura da CPU; cada palavra comporta 4, 2 ou 1 elemento\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Por que a saída tem $W$ bits e não a soma inteira.} A malha calcula a soma exata, e a saída
-entrega os $W$ bits baixos. Com a soma inteira, cada elemento de $C$ ocuparia quatro vezes a memória de um
-elemento de $A$, e o resultado não poderia entrar em outra multiplicação sem ser convertido. Com $W$ bits,
-$A$, $B$ e $C$ têm o mesmo formato. O acumulador largo fica dentro da malha: quem quiser a soma inteira
-muda só a saída e o DMA.
+Embora a malha calcule a soma exata de cada bloco, a saída fornece apenas os $W$ bits menos significativos. Com
+elementos de 8 bits, a preservação da soma completa exigiria palavras de 32 bits, quadruplicaria a memória ocupada
+por $C$ e impediria o uso direto do resultado como operando de outra multiplicação. Com a largura $W$, as três
+matrizes compartilham o mesmo formato. Como o acumulador mantém a precisão integral, o fornecimento da soma
+completa exigiria alterações apenas na saída do acelerador e no DMA.
 
-\paragraph{O que isso significa para o resultado.} $C$ se comporta como uma variável do mesmo tipo de
-$A$ e $B$. Com elementos de 32 bits, $C$ é idêntico ao que um programa em software calcula com inteiros
-de 32 bits (\code{int32}). Com 8 e 16 bits, $C$ dá a volta como \code{int8} e \code{int16}: em 8 bits,
-$100 + 100$ fica $-56$. As medidas de síntese e de ciclos deste relatório usam $W = 8$. Quem precisa do valor exato com dados pequenos guarda os elementos em 32 bits.
+O resultado segue, portanto, a aritmética modular de uma variável inteira com a largura dos operandos. Para
+$W = 32$, a matriz $C$ é idêntica à calculada em software com inteiros de 32 bits (\code{int32}). Para 8 e 16 bits,
+ocorre transbordamento equivalente ao dos tipos \code{int8} e \code{int16}; em 8 bits, por exemplo, $100 + 100$
+resulta em $-56$. Aplicações que requerem o valor exato podem armazenar os elementos em 32 bits. O truncamento de
+cada bloco antes da acumulação não altera o resultado, pois, em ambos os casos, a soma é realizada em módulo $2^W$.
+Salvo indicação em contrário, os resultados deste relatório correspondem a $W = 8$.
 
-Truncar cada bloco e depois somar dá o mesmo resultado que somar tudo e truncar no fim, porque as duas
-contas são feitas módulo $2^W$. Por isso o DMA pode juntar as parciais em $W$ bits sem mudar o resultado.
-
-% ------------------------------------------------------------------ 3
+% ------------------------------------------------------------------ 4
 \section{Protocolo entre CPU, DMA e acelerador}
+\label{sec:prot}
 
-\begin{figure}[H]
+A comunicação entre os três blocos ocorre por registradores mapeados em memória. A Figura~\ref{fig:protocolo}
+apresenta a sequência completa de uma operação, detalhada nas subseções seguintes.
+
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=0.93\linewidth]{protocolo.png}
-\caption{A sequência de uma operação. Cada seta é um ou mais acessos AXI4-Lite. Tracejado: acesso que
-se repete ou que só acontece em alguns blocos.}
+\includegraphics[width=0.95\linewidth]{protocolo.png}
+\caption{Diagrama de sequência de uma operação. Cada seta corresponde a um ou mais acessos AXI4-Lite; as setas
+tracejadas indicam acessos repetidos ou restritos a parte dos blocos.}
 \label{fig:protocolo}
 \end{figure}
 
-\subsection{CPU e DMA}
+\subsection{Interface entre CPU e DMA}
 
-A CPU fala com o DMA por oito registradores de 32 bits.
+A CPU configura o DMA por meio dos oito registradores de 32 bits relacionados na Tabela~\ref{tab:regdma}.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
-\caption{Registradores do DMA (base \texttt{0x2000\_0000}).}
-\begin{tabular}{@{}llL{8.6cm}@{}}
+\caption{Registradores do DMA (endereço-base \texttt{0x2000\_0000}).}
+\label{tab:regdma}
+\begin{tabular}{@{}llL{6.6cm}@{}}
 \toprule
 Deslocamento & Nome & Conteúdo\\
 \midrule
-\code{0x00}, \code{0x04}, \code{0x08} & \code{ADDR_A}, \code{ADDR_B}, \code{ADDR_C} & endereço inicial
-de cada matriz\\
-\code{0x0C}, \code{0x10}, \code{0x14} & \code{DIM_M}, \code{DIM_K}, \code{DIM_N} & dimensões, de 1 até
-o que cabe na memória\\
-\code{0x18} & \code{CONTROL} & bit 0 \code{START}: dá a partida. Bit 1 \code{IRQ_EN}: habilita a
+\code{0x00}, \code{0x04}, \code{0x08} & \code{ADDR_A}, \code{ADDR_B}, \code{ADDR_C} & endereço inicial de cada
+matriz\\
+\code{0x0C}, \code{0x10}, \code{0x14} & \code{DIM_M}, \code{DIM_K}, \code{DIM_N} & dimensões, a partir de 1 e
+limitadas pela capacidade da memória\\
+\code{0x18} & \code{CONTROL} & bit 0, \code{START}: início da operação; bit 1, \code{IRQ_EN}: habilitação da
 interrupção\\
-\code{0x1C} & \code{STATUS} & bit 0 \code{BUSY}, bit 1 \code{DONE}, bit 2 \code{ERROR}\\
+\code{0x1C} & \code{STATUS} & bit 0, \code{BUSY}; bit 1, \code{DONE}; bit 2, \code{ERROR}\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-As regras que evitam surpresas:
+O comportamento da interface obedece às seguintes regras:
 \begin{itemize}
-\item mudar endereço ou dimensão com o DMA ocupado é recusado com resposta de erro, e o registrador não
-muda;
-\item \code{START} com o DMA ocupado é ignorado;
-\item \code{DONE} só sobe depois da resposta da última escrita de $C$, então quem vê \code{DONE} pode
-ler $C$;
-\item dimensão zero, endereço fora da memória ou erro do acelerador encerram a operação com \code{DONE}
-e \code{ERROR} em 1. O sistema não trava e aceita a operação seguinte.
+\item a escrita em registradores de endereço ou dimensão durante uma operação é recusada com resposta de erro, sem
+alteração do conteúdo;
+\item o comando \code{START} emitido durante uma operação é ignorado;
+\item o bit \code{DONE} é ativado somente após a resposta da última escrita em $C$, o que assegura a integridade
+do resultado a partir desse instante;
+\item dimensão nula, endereço fora da memória ou erro do acelerador encerram a operação com \code{DONE} e
+\code{ERROR} ativos, e o sistema permanece apto a aceitar uma nova operação.
 \end{itemize}
 
-\paragraph{Fim da operação.} O firmware espera lendo \code{STATUS} em laço. A saída de interrupção
-também existe: ela sobe com \code{DONE} quando \code{IRQ_EN} é 1, chega à CPU e sai no topo do
-sistema, e é conferida na verificação. O núcleo da CPU ainda não desvia para uma rotina de interrupção.
+O término é identificado pelo firmware por consulta ao registrador \code{STATUS}. A saída de interrupção também
+foi implementada: quando \code{IRQ_EN} está ativo, ela acompanha o bit \code{DONE}, é conectada à CPU e
+disponibilizada no topo do sistema. O sinal é conferido na verificação, mas o núcleo da CPU ainda não dispõe do
+mecanismo de desvio para uma rotina de tratamento.
 
-\subsection{DMA e acelerador}
+\subsection{Interface entre DMA e acelerador}
 
-O enunciado pede sinais de requisição, de pronto ou ocupado e de conclusão entre o DMA e o
-coprocessador. Eles existem como fios na interface do acelerador. O DMA os aciona e os lê por dois
-registradores, porque o acelerador foi especificado como um bloco do barramento.
+A coordenação entre o DMA e o coprocessador utiliza sinais de requisição, de estado pronto ou ocupado e de
+conclusão. Esses sinais existem fisicamente na interface do acelerador e são acionados e lidos pelo DMA por
+intermédio do bloco CSR, conforme a Tabela~\ref{tab:sinais}. Essa solução decorre da definição do acelerador como
+escravo do barramento, acessível pela mesma porta mestre utilizada para a memória.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering\small
-\caption{A coordenação entre o DMA e o acelerador.}
-\begin{tabular}{@{}L{2.6cm}L{5.0cm}L{7.6cm}@{}}
+\caption{Sinais de coordenação entre o DMA e o acelerador.}
+\label{tab:sinais}
+\begin{tabular}{@{}L{2.8cm}L{5.4cm}L{6.8cm}@{}}
 \toprule
-Sinal pedido & Fio no acelerador & Como o DMA usa\\
+Função & Sinal no acelerador & Acesso pelo DMA\\
 \midrule
-Requisição & \code{load_i} e \code{start_i}, pulsos de um ciclo & escreve 1 em \code{CTRL.LOAD}
-(carregar pesos) ou em \code{CTRL.START} (calcular)\\
-Pronto ou ocupado & \code{status_o[1:0]}: parado, carregando ou calculando & lê \code{STATUS.STATE}
-antes de seguir\\
-Conclusão & \code{status_o[2]} & lê \code{STATUS.DONE}\\
-Erro & \code{status_o[3]} & lê \code{STATUS.ERROR} e encerra com erro\\
+Requisição & \code{load_i} e \code{start_i}, pulsos de um ciclo & escrita em \code{CTRL.LOAD} (carregamento dos
+pesos) ou \code{CTRL.START} (cálculo)\\
+Pronto ou ocupado & \code{status_o[1:0]}: ocioso, carregando ou calculando & leitura de \code{STATUS.STATE}\\
+Conclusão & \code{status_o[2]} & leitura de \code{STATUS.DONE}\\
+Erro & \code{status_o[3]} & leitura de \code{STATUS.ERROR}, com encerramento da operação em caso de erro\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{table}[H]
+O CSR contém os dois registradores descritos na Tabela~\ref{tab:regacc} e converte cada escrita de comando em um
+pulso de um ciclo. O DMA emprega três valores de \code{CTRL}: \code{0x2} para o carregamento dos pesos, \code{0x5}
+para o cálculo, com \code{MODE} e \code{START} na mesma escrita, e \code{0x8} para a remoção de um erro anterior. Um
+comando é aceito apenas com a malha ociosa e no modo correspondente; caso contrário, é ignorado e o bit
+\code{ERROR} é ativado.
+
+\begin{table}[htbp]
 \centering\small
-\caption{Os dois registradores do acelerador (base \texttt{0x4000\_0000}).}
-\begin{tabular}{@{}llL{9.6cm}@{}}
+\caption{Registradores do acelerador (endereço-base \texttt{0x4000\_0000}).}
+\label{tab:regacc}
+\begin{tabular}{@{}llL{9.4cm}@{}}
 \toprule
 Deslocamento & Nome & Conteúdo\\
 \midrule
-\code{0x0000} & \code{CTRL} & bit 0 \code{MODE}: 0 para carregar pesos, 1 para calcular. Bit 1
-\code{LOAD}, bit 2 \code{START} e bit 3 \code{CLR_ERROR}: escrever 1 gera um pulso\\
-\code{0x0004} & \code{STATUS} & bits 1:0 \code{STATE}: 0 parado, 1 carregando, 2 calculando. Bit 2
-\code{DONE}, bit 3 \code{ERROR}\\
+\code{0x0000} & \code{CTRL} & bit 0, \code{MODE}: 0 para carregamento dos pesos e 1 para cálculo; bit 1,
+\code{LOAD}; bit 2, \code{START}; bit 3, \code{CLR_ERROR}. A escrita de 1 nos bits 1 a 3 gera um pulso\\
+\code{0x0004} & \code{STATUS} & bits 1:0, \code{STATE}: 0 ocioso, 1 carregando, 2 calculando; bit 2, \code{DONE};
+bit 3, \code{ERROR}\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-O DMA usa três valores de \code{CTRL}: \code{0x2} carrega os pesos, \code{0x5} calcula (\code{MODE} e
-\code{START} na mesma escrita) e \code{0x8} limpa um erro antigo. Um comando só é aceito com a malha
-parada e no modo certo; fora disso ele é ignorado e \code{ERROR} liga.
+Os dados são transferidos por dois \emph{buffers} do acelerador, com $S^2$ elementos cada. O \emph{buffer} de
+entrada, \code{DATA_IN} (\code{0x4000_1000}), é acessível somente para escrita e recebe o bloco de $B$ e,
+posteriormente, os de $A$. O \emph{buffer} de saída, \code{DATA_OUT} (\code{0x4000_2000}), é acessível somente para
+leitura e armazena o bloco de $C$. Escritas em \code{DATA_IN} com a malha ocupada são recusadas com resposta de
+erro, o que preserva os operandos do cálculo em andamento.
 
-Entre o registrador e o fio fica o adaptador, um bloco pequeno que transforma a escrita em um pulso de
-um ciclo. Os dados passam por dois buffers do acelerador, cada um com $S^2$ elementos:
-\begin{itemize}
-\item \code{DATA_IN} (\code{0x4000_1000}), só de escrita, recebe primeiro o bloco de $B$ e depois os de
-$A$;
-\item \code{DATA_OUT} (\code{0x4000_2000}), só de leitura, guarda o bloco de $C$.
-\end{itemize}
+\subsection{Consistência da sinalização de término}
 
-Escrever em \code{DATA_IN} com a malha ocupada é recusado com resposta de erro, então um bloco não pode
-estragar o que ainda está em cálculo.
+Após comandar o cálculo, o DMA consulta o registrador \code{STATUS} até encontrar o bit \code{DONE} ativo. Se o
+valor referente ao comando anterior ainda estivesse presente, a leitura do resultado ocorreria antes da conclusão
+do cálculo. Para evitar essa condição, o acelerador desativa \code{DONE} no ciclo seguinte ao pulso de comando, e a
+primeira leitura do DMA ocorre somente depois desse instante. A propriedade é verificada por uma asserção em todas
+as simulações.
 
-\subsection{Por que uma leitura de status não vê o fim antigo}
+% ------------------------------------------------------------------ 5
+\section{Microarquitetura do controlador DMA}
+\label{sec:dma}
 
-Depois de mandar calcular, o DMA lê \code{STATUS} até ver \code{DONE}. Se o \code{DONE} do comando
-anterior ainda estivesse ligado, ele leria o resultado antes da conta. O acelerador baixa \code{DONE}
-no ciclo seguinte ao pulso do comando, e a primeira leitura do DMA só chega depois disso. Uma asserção
-confere essa regra em toda simulação.
+O controlador DMA é dividido em quatro módulos. O módulo de registradores (\code{dma_regs}) implementa a interface
+com a CPU. O módulo de controle (\code{dma_ctrl}) contém a máquina de estados finitos (FSM, do inglês \emph{finite
+state machine}). O caminho de dados (\code{dma_dp}) reúne os contadores de blocos, o cálculo de endereços, a
+montagem das palavras e a acumulação das somas parciais de $C$. Por fim, o mestre do barramento
+(\code{dma_axil_master}) converte as requisições do controle em transações AXI4-Lite.
 
-% ------------------------------------------------------------------ 4
-\section{O DMA por dentro}
+A FSM possui 17 estados, representados na Figura~\ref{fig:fsm}. A parte superior do diagrama corresponde à
+transferência dos blocos de $B$ e $A$ e ao comando da malha; a inferior, à leitura dos resultados, à acumulação e à
+escrita de $C$. A Tabela~\ref{tab:fsm} descreve a função de cada estado, o acesso ao barramento e as transições. Em
+qualquer transação, uma resposta de erro conduz ao estado \code{FAIL}.
 
-\textit{Bloco de Valério Gabriel. Descrição feita pela integração do sistema, a partir do RTL em}
-\code{04.RTL/dma}.
-
-O DMA tem quatro partes:
-\begin{itemize}
-\item \textbf{registradores} (\code{dma_regs}): o que a CPU vê;
-\item \textbf{controle} (\code{dma_ctrl}): a máquina de estados da Figura~\ref{fig:fsm};
-\item \textbf{caminho de dados} (\code{dma_dp}): contadores de bloco, cálculo de endereços, montagem das
-palavras e soma das parciais de $C$;
-\item \textbf{mestre do barramento} (\code{dma_axil_master}): transforma cada pedido do controle em uma
-transação AXI4-Lite.
-\end{itemize}
-
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{fsm_dma.png}
-\caption{Máquina de estados do DMA. O laço de cima busca $B$ ou $A$ e comanda a malha; o de baixo
-devolve $C$ à memória.}
+\includegraphics[width=\linewidth]{dma_estados.png}
+\caption{Máquina de estados do controlador DMA. As cores distinguem os estados que acessam a memória de dados, os que
+acessam o acelerador e os que não utilizam o barramento.}
 \label{fig:fsm}
 \end{figure}
 
 \begin{small}
-\begin{longtable}{@{}lL{5.6cm}L{3.4cm}L{3.4cm}@{}}
-\caption{Os estados do DMA. Em qualquer transação, resposta de erro leva a \texttt{FAIL}.}\\
+\begin{longtable}{@{}lL{4.8cm}L{3.1cm}L{4.2cm}@{}}
+\caption{Estados da FSM do controlador DMA.}\label{tab:fsm}\\
 \toprule
-Estado & O que faz & No barramento & Próximo\\
+Estado & Função & Barramento & Próximo estado\\
 \midrule
 \endfirsthead
+\multicolumn{4}{@{}l}{\small\textbf{Tabela~\thetable} (continuação)}\\
 \toprule
-Estado & O que faz & No barramento & Próximo\\
+Estado & Função & Barramento & Próximo estado\\
 \midrule
 \endhead
 \bottomrule
 \endlastfoot
-\code{IDLE} & espera a partida & --- & \code{INIT}\\
-\code{INIT} & zera os contadores de bloco e confere as dimensões & --- & \code{CLEAR}, ou \code{FAIL} se
-alguma é zero\\
-\code{CLEAR} & apaga um erro antigo do acelerador & escreve \code{CTRL} & \code{SETUP_B}\\
-\code{SETUP_B}, \code{SETUP_A} & calcula a base do bloco e quantas linhas e colunas são válidas & --- &
+\code{IDLE} & aguarda o comando de início & --- & \code{INIT}\\
+\code{INIT} & inicializa os contadores de blocos e valida as dimensões & --- & \code{CLEAR}; \code{FAIL} em caso de
+dimensão nula\\
+\code{CLEAR} & remove a indicação de erro anterior do acelerador & escrita em \code{CTRL} & \code{SETUP_B}\\
+\code{SETUP_B}, \code{SETUP_A} & calcula a base do bloco e o número de linhas e colunas válidas & --- &
 \code{GATHER}\\
-\code{GATHER} & lê um elemento e o coloca na sua posição da palavra; fora da matriz, deixa zero & lê a
-memória de dados & \code{GATHER} na mesma palavra; \code{IN_WRITE} quando ela enche\\
-\code{IN_WRITE} & entrega a palavra montada & escreve \code{DATA_IN} & \code{GATHER}; no fim do bloco,
+\code{GATHER} & lê um elemento e o posiciona na palavra; fora da matriz, insere zero & leitura da memória de dados &
+\code{GATHER} na mesma palavra; \code{IN_WRITE} com a palavra completa\\
+\code{IN_WRITE} & transfere a palavra montada & escrita em \code{DATA_IN} & \code{GATHER}; ao final do bloco,
 \code{LOAD} ou \code{START}\\
-\code{LOAD} & manda carregar os pesos & escreve \code{CTRL} & \code{POLL}\\
-\code{START} & manda calcular & escreve \code{CTRL} & \code{POLL}\\
-\code{POLL} & espera a malha terminar & lê \code{STATUS} & \code{POLL} até \code{DONE}; então \code{SETUP_A} depois
-de $B$, \code{SETUP_C} depois de $A$. \code{FAIL} se \code{ERROR}\\
+\code{LOAD} & comanda o carregamento dos pesos & escrita em \code{CTRL} & \code{POLL}\\
+\code{START} & comanda o cálculo & escrita em \code{CTRL} & \code{POLL}\\
+\code{POLL} & aguarda a conclusão da malha & leitura de \code{STATUS} & \code{POLL} até \code{DONE}; \code{SETUP_A}
+após $B$; \code{SETUP_C} após $A$; \code{FAIL} se \code{ERROR}\\
 \code{SETUP_C} & prepara o bloco de $C$ & --- & \code{OUT_READ}\\
-\code{OUT_READ} & lê um resultado; pula, sem ler, a posição que fica fora de $C$ & lê \code{DATA_OUT} &
-\code{C_WRITE}, ou \code{C_READ} a partir do segundo bloco de $K$; \code{NEXT_TILE} se a última posição
-está fora de $C$\\
-\code{C_READ} & lê a soma parcial e soma o resultado novo & lê a memória de dados & \code{C_WRITE}\\
-\code{C_WRITE} & grava o elemento, só nos bytes dele & escreve a memória de dados & \code{OUT_READ}; no
-fim do bloco, \code{NEXT_TILE}\\
-\code{NEXT_TILE} & avança para o próximo bloco & --- & \code{SETUP_A}, \code{SETUP_B} ou \code{FINISH}\\
-\code{FINISH} & liga \code{DONE} & --- & \code{IDLE}\\
-\code{FAIL} & liga \code{DONE} e \code{ERROR} & --- & \code{IDLE}\\
+\code{OUT_READ} & lê um resultado; posições externas a $C$ são omitidas sem leitura & leitura de \code{DATA_OUT} &
+\code{C_WRITE}; \code{C_READ} a partir do segundo bloco de $K$; \code{NEXT_TILE} se a última posição é externa a
+$C$\\
+\code{C_READ} & lê a soma parcial e acumula o novo resultado & leitura da memória de dados & \code{C_WRITE}\\
+\code{C_WRITE} & escreve o elemento, com habilitação por byte & escrita na memória de dados & \code{OUT_READ}; ao
+final do bloco, \code{NEXT_TILE}\\
+\code{NEXT_TILE} & avança para o bloco seguinte & --- & \code{SETUP_A}, \code{SETUP_B} ou \code{FINISH}\\
+\code{FINISH} & ativa \code{DONE} & --- & \code{IDLE}\\
+\code{FAIL} & ativa \code{DONE} e \code{ERROR} & --- & \code{IDLE}\\
 \end{longtable}
 \end{small}
 
-\paragraph{Onde está o custo.} O DMA lê \textbf{um elemento por transação}, mesmo quando a palavra de 32
-bits traz quatro elementos de 8 bits. Na entrega ao acelerador ele já junta os elementos e escreve
-palavras inteiras. Na volta, relê a palavra de \code{DATA_OUT} para cada elemento. É uma escolha que
-simplifica o endereçamento e as bordas, e é ela que domina o tempo das multiplicações.
+O DMA lê um elemento por transação, ainda que a palavra de 32 bits contenha quatro elementos de 8 bits. Na
+transferência para o acelerador, os elementos são agrupados e escritos em palavras completas; no sentido inverso, a
+palavra de \code{DATA_OUT} é relida para cada elemento. Essa decisão simplifica o cálculo de endereços e o
+tratamento das bordas, mas determina a maior parte do tempo de execução, conforme discutido na
+seção~\ref{sec:desemp}.
 
-% ------------------------------------------------------------------ 5
-\section{Os outros blocos}
+% ------------------------------------------------------------------ 6
+\section{Acelerador, processador e infraestrutura}
+\label{sec:blocos}
 
 \subsection{Acelerador}
 
-\textit{Bloco de Gustavo Santiago. Descrição feita pela integração do sistema, a partir do RTL em}
-\code{04.RTL/accel}.
+O acelerador é composto pela malha $S \times S$, pelos \emph{buffers} de entrada e saída e pelo controle que
+sequencia o carregamento e o cálculo. Cada PE armazena um peso, correspondente a um elemento de $B$. A cada ciclo, o
+PE multiplica esse peso pelo elemento de $A$ recebido da esquerda e soma o produto ao valor parcial recebido de
+cima. O elemento de $A$ é então propagado para o PE à direita, o que permite sua reutilização por todos os
+elementos da linha.
 
-\begin{figure}[H]
+A Figura~\ref{fig:malha} exemplifica o processamento de um bloco $2 \times 2$. As linhas de entrada são defasadas
+em um ciclo entre si, para que cada elemento de $A$ encontre a soma parcial correspondente durante a propagação
+vertical.
+
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=0.96\linewidth]{malha.png}
-\caption{A malha $2 \times 2$ calculando um bloco. Cada linha de entrada atrasa um ciclo em relação à de
-cima, para o elemento de $A$ encontrar a soma certa descendo pela coluna.}
+\includegraphics[width=0.84\linewidth]{malha.png}
+\caption{Processamento de um bloco na malha $2 \times 2$ com pesos estacionários. Os ciclos são contados a partir da
+primeira entrada.}
 \label{fig:malha}
 \end{figure}
 
-Cada elemento de processamento guarda um peso (um elemento de $B$) e, a cada ciclo, soma ao valor que
-vem de cima o produto do peso pelo elemento de $A$ que vem da esquerda. O valor de $A$ segue para a
-direita e é reaproveitado por todos os elementos da linha. A Figura~\ref{fig:malha} mostra um exemplo
-completo.
-\begin{itemize}
-\item \textbf{Carregar os pesos} leva $S$ ciclos, uma linha de $B$ por ciclo.
-\item \textbf{Calcular um bloco} leva $3S - 2$ ciclos: 4 na malha 2, 10 na malha 4 e 22 na malha 8. São
-$S$ ciclos de entrada mais o atraso da escada na entrada e na saída.
-\item Comando fora de hora, como calcular com a malha ocupada, liga o bit de erro e é ignorado.
-\end{itemize}
+O carregamento dos pesos consome $S$ ciclos, com uma linha de $B$ por ciclo. O cálculo de um bloco consome
+$3S - 2$ ciclos, o que corresponde a 4, 10 e 22 ciclos nas configurações $2 \times 2$, $4 \times 4$ e $8 \times 8$:
+são $S$ ciclos de entrada, acrescidos das defasagens de entrada e de saída.
 
-\subsection{CPU}
+\subsection{Processador}
 
-\textit{Bloco de Carolina Correia. Descrição feita pela integração do sistema, a partir do RTL em}
-\code{04.RTL/cpu}.
+O núcleo implementa o conjunto de instruções RV32I. As instruções \code{ECALL} e \code{EBREAK}, que
+pressupõem um ambiente de execução inexistente no sistema, são tratadas como ilegais. A organização é monociclo, com
+exceção dos acessos à memória de dados, que dependem da resposta do barramento e ocupam vários ciclos. A
+Figura~\ref{fig:cpu} apresenta os blocos do processador.
 
-O núcleo executa o conjunto RV32I, exceto \code{ECALL} e \code{EBREAK}, que não têm sistema operacional a
-quem chamar e são tratadas como instrução ilegal. Uma instrução de conta ou de desvio leva um ciclo. Os
-acessos à memória de dados passam pelo barramento e levam vários, então a máquina de estados do núcleo
-tem três estados:
-\begin{itemize}
-\item \code{EXEC}: busca, decodifica e executa no mesmo ciclo;
-\item \code{MEM_WAIT}: segura a instrução de leitura ou escrita até a resposta do barramento;
-\item \code{HALT}: para até o reset depois de instrução ilegal, acesso desalinhado ou barramento que não
-responde.
-\end{itemize}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{cpu.png}
+\caption{Organização do processador: núcleo RV32I e ponte para o barramento AXI4-Lite. A ponte atende uma escrita ou
+uma leitura por vez e retorna ao estado \texttt{IDLE}.}
+\label{fig:cpu}
+\end{figure}
 
-Um mestre AXI4-Lite próprio (\code{cpu_axi_master}) faz os acessos de palavra, meia palavra e byte.
+O controle do núcleo é realizado por uma máquina de três estados. Em \code{EXEC}, a instrução é buscada,
+decodificada e executada no mesmo ciclo. Em \code{MEM_WAIT}, uma instrução de leitura ou escrita permanece retida até
+a resposta do barramento. O estado \code{HALT} interrompe a execução até o próximo reset e é alcançado em caso de
+instrução ilegal, acesso desalinhado ou ausência de resposta do barramento. Os acessos de palavra, meia palavra e
+byte são convertidos em transações AXI4-Lite por um módulo específico (\code{cpu_axi_master}).
 
 \subsection{Firmware}
 
-O firmware (\code{05.Verification/soc/firmware/mm_fw.S}) é genérico: lê a operação de um bloco de
-parâmetros no começo da memória de dados, programa o DMA, dá a partida e espera. São 39 palavras de
-programa. Este é o trecho que escreve a última dimensão, dá a partida e espera o fim:
+O firmware, escrito em \emph{assembly} RISC-V, é independente das dimensões das matrizes. O programa, de 39
+palavras, lê os parâmetros da operação em um bloco reservado no início da memória de dados, configura os
+registradores do DMA, emite o comando de início e aguarda a conclusão. O trecho a seguir apresenta a escrita da
+última dimensão, o comando de início, com ou sem interrupção, e o laço de consulta ao status:
 
 \begin{lstlisting}
         sw      t1, DMA_DIM_N(s1)
@@ -530,196 +673,267 @@ poll:
         beq     t5, zero, poll
 \end{lstlisting}
 
-O binário (\code{mm_fw.hex}) é gerado por um montador em Python que está no repositório, então não é
-preciso instalar um compilador RISC-V.
+O código binário é gerado por um montador desenvolvido em Python, o que dispensa a instalação de um compilador
+RISC-V.
 
 \subsection{Memórias e interconexão}
 
-\begin{itemize}
-\item \textbf{Memória de dados} (\code{mem_data}): 16 KiB, com escrita por byte. A leitura leva um ciclo
-interno e o \emph{handshake} absorve essa espera.
-\item \textbf{Memória de instruções} (\code{mem_instr}): 4 KiB, com leitura no mesmo ciclo, ligada só à
-CPU.
-\item \textbf{Interconexão} (\code{soc_axil_xbar}): dois mestres, três escravos, um árbitro e um escravo
-de erro, que responde aos endereços sem dono. Sem ele, um endereço errado deixaria o DMA esperando para sempre.
-\item \textbf{Decodificador local e adaptador}: dentro da região do acelerador, separam os registradores
-de comando dos buffers de dados.
-\end{itemize}
+A memória de dados tem capacidade de 16 KiB e escrita com habilitação por byte. Sua leitura requer um ciclo interno,
+absorvido pelo \emph{handshake} do barramento. A memória de instruções, de 4 KiB, é lida de forma combinacional, no
+mesmo ciclo em que recebe o endereço.
 
-% ------------------------------------------------------------------ 6
-\section{Verificação}
+A interconexão, mostrada na Figura~\ref{fig:xbar}, contém um árbitro, que seleciona o mestre e mantém a concessão até
+o fim da resposta, e um decodificador, que determina o escravo a partir do endereço. Endereços não mapeados são
+encaminhados a um escravo de erro, que responde com \code{DECERR}; sem essa resposta, um endereço incorreto manteria
+o mestre em espera indefinida. Na região do acelerador, um segundo decodificador separa os acessos ao CSR dos
+destinados aos \emph{buffers} de dados.
 
-\subsection{Estratégia}
-
-A verificação foi feita em três níveis, cada um com testes que se conferem sozinhos:
-\begin{enumerate}
-\item \textbf{cada bloco isolado}: memórias, interconexão, adaptador, acelerador e CPU;
-\item \textbf{DMA, memória e acelerador sem CPU}: um programa de teste faz o papel da CPU no barramento;
-\item \textbf{o sistema completo}: a CPU real executa o firmware, o DMA move os dados e a malha calcula.
-\end{enumerate}
-
-\paragraph{Modelo de referência.} O resultado esperado vem de um modelo escrito em Python, independente
-do RTL (\code{03.Reference}). Ele calcula $C$ de forma direta e também em blocos, com o mesmo recorte do
-hardware, e confere uma forma contra a outra. O ambiente UVM tem a sua própria versão em SystemVerilog e,
-antes de usá-la, compara com os casos gerados pelo modelo em Python.
-
-\subsection{O ambiente UVM do sistema}
-
-UVM é a metodologia padrão da indústria para testes de circuitos: separa quem gera os estímulos, quem
-observa o circuito e quem confere o resultado. No nosso ambiente, \textbf{uma transação é uma
-multiplicação inteira}. O ambiente sorteia as dimensões, os endereços e os valores, coloca $A$, $B$ e o
-pedido na memória, e deixa a CPU trabalhar. Nenhum registrador do DMA é escrito pelo ambiente.
-
-A conferência tem quatro camadas independentes:
-\begin{enumerate}
-\item \textbf{Valores}: cada elemento de $C$ e o status são comparados com o modelo de referência.
-\item \textbf{Escritas fora de lugar}: o ambiente guarda uma cópia da memória antes da operação; um byte
-alterado fora de $C$ é erro.
-\item \textbf{Autonomia do DMA}: durante a operação, a CPU não pode tocar em $A$, $B$, $C$ nem no
-acelerador, e o que ela programou tem de ser o que foi pedido.
-\item \textbf{Regras de protocolo}: asserções conferem o AXI4-Lite em todas as portas e as regras entre
-blocos, como ``o resultado só é lido com a malha parada'' e ``a interrupção só sobe com o DMA quieto''.
-\end{enumerate}
-
-\subsection{O que foi testado}
-
-\begin{table}[H]
-\centering\small
-\caption{Os testes do sistema. Cada um roda nas três malhas.}
-\begin{tabular}{@{}L{4.4cm}L{10.8cm}@{}}
-\toprule
-Teste & O que exercita\\
-\midrule
-Casos do modelo de referência & um elemento, um bloco, bordas, soma em $K$, matrizes largas e altas,
-valores extremos\\
-Recorte em blocos & as 64 combinações de $M$, $K$ e $N$ menores, iguais, múltiplos ou maiores com sobra
-em relação à malha\\
-Valores limite & mínimo, máximo, zeros, menos um e identidade\\
-Operações emendadas & várias seguidas, sem reset, com tamanhos e endereços diferentes\\
-Interrupção e status & fim com a interrupção habilitada e fim só pela leitura do status\\
-Erros & dimensão zero e endereços fora da memória, cada um seguido de uma operação que tem de funcionar\\
-Reset no meio & reset durante a programação e durante a conta\\
-Aleatório & 20 operações por execução, com 5 sementes\\
-Larguras & casos do modelo de referência e aleatórios com elementos de 16 e 32 bits\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Resultados}
-
-\begin{table}[H]
-\centering\small
-\caption{Resultado das execuções. ``Como esperado'' inclui as que levam um defeito de propósito e têm de
-ser reprovadas.}
-\begin{tabular}{@{}L{6.4cm}rrL{4.8cm}@{}}
-\toprule
-Conjunto & Execuções & Como esperado & Observação\\
-\midrule
-Sistema completo, com a CPU real & \nExecTopo & \nExecTopo & \nPassa{} passam, \nFalha{} detectam o
-defeito\\
-Sem CPU: DMA, memória e acelerador & \nExecSem & \nExecSem & os mesmos testes\\
-Núcleo da CPU contra o modelo RV32I em Python & 2 & 2 & 36 checagens; 37 instruções diferentes\\
-Acelerador isolado, UVM & \nAccel & \nAccel & 9 combinações de malha e largura\\
-Acelerador isolado, teste dirigido & 9 & 9 & uma por combinação\\
-DMA com memória e acelerador, teste dirigido & 9 & 9 & 12\,178 checagens, 0 erros\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Um comando, \code{make all}, roda todos esses conjuntos. O arquivo \code{make_all.md}, na pasta de
-evidências, traz a linha final de cada um.
-
-Nas \nPassa{} execuções que passam no sistema completo, \nOps{} multiplicações tiveram $C$ comparada elemento a
-elemento, \nElementos{} elementos ao todo, sem nenhuma diferença. Outras \nInvalidas{} operações pedem de propósito
-uma dimensão ou um endereço inválido, e todas terminaram em erro, como têm de terminar.
-
-\paragraph{O ambiente acha defeitos?} Um teste que nunca falha não prova nada. Por isso a regressão inclui
-defeitos colocados de propósito: três falhas (o firmware programa uma dimensão errada, um bit de $C$ é
-invertido na memória, o firmware nunca avisa o fim) e cinco alterações no RTL (a malha subtrai em vez de
-somar, a memória ignora os bytes habilitados, o comando do acelerador fica ligado, o DMA anda uma palavra
-a mais por linha, o DMA não soma as parciais). Todos são detectados.
-
-\paragraph{Cobertura funcional.} Nas três malhas com elementos de 8 bits, a cobertura dos grupos
-definidos no plano de verificação é de \cobertura{}, incluindo as 64 combinações de $M \times K \times N$.
-
-\subsection{Uma operação em forma de onda}
-
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
-\ondaOperacao
-\caption{Uma multiplicação $4 \times 4$ na malha 4, com as cinco fases marcadas: configuração pela CPU,
-busca de $A$ e $B$, cálculo na malha, escrita de $C$ e fim.}
-\label{fig:onda}
+\includegraphics[width=\linewidth]{interconexao.png}
+\caption{Estrutura da interconexão AXI4-Lite: arbitragem entre os mestres, seleção do escravo e retorno da
+resposta.}
+\label{fig:xbar}
 \end{figure}
 
 % ------------------------------------------------------------------ 7
-\section{Síntese das três configurações}
+\section{Verificação}
+\label{sec:verif}
 
-\subsection{Método}
+\subsection{Estratégia}
 
-O sistema completo (CPU, DMA, acelerador, interconexão e memórias) foi sintetizado no Cadence Genus com a
-biblioteca educacional \code{gsclib045}, de 45\,nm, no canto lento (0,9\,V e 125\,\textdegree C), com
-elementos de 8 bits.
+A verificação foi organizada em três níveis de integração, todos com testes autoverificáveis. No primeiro, cada
+bloco foi testado isoladamente: memórias, interconexão, CSR, acelerador e CPU. No segundo, o DMA, a memória e o
+acelerador foram integrados, e o ambiente de teste assumiu o papel da CPU no barramento. No terceiro, o sistema
+completo foi exercitado com a CPU executando o firmware.
 
-\begin{itemize}
-\item \textbf{Frequência máxima.} Para cada malha, o período foi reduzido até a síntese deixar de
-fechar. A frequência máxima é a do menor período com folga maior ou igual a zero. O passo final da busca
-foi de \passoVarredura{}\,ps, e 5\% do período fica reservado como margem de incerteza do clock.
-\item \textbf{Memórias.} Num circuito integrado elas seriam blocos prontos de SRAM, que a biblioteca não
-tem. Feitas de \emph{flip-flops} no tamanho real, esconderiam todo o resto. A síntese usa 256 bytes em
-cada uma, e as tabelas mostram a área com e sem elas. A de instruções é lida no mesmo ciclo, o
-que uma SRAM comum não faz: com ela, a CPU precisaria de um estágio de busca.
-\item \textbf{Fios sem atraso.} A biblioteca não traz um modelo de fio, e não houve leiaute. O período
-conta só as células.
-\item \textbf{Hierarquia preservada.} A ferramenta não mistura os blocos, para a área de cada um poder ser
-medida. Isso custa um pouco de frequência. O esforço de otimização é o médio, o mesmo em todas as corridas.
-\end{itemize}
+Os resultados esperados são fornecidos por um modelo de referência escrito em Python, independente da descrição em
+RTL (\emph{register-transfer level}). O modelo calcula $C$ tanto pela equação~\eqref{eq:matmul} quanto por blocos,
+com o mesmo particionamento do hardware, e confronta os dois resultados. O ambiente UVM possui uma versão própria do
+modelo em SystemVerilog, previamente validada com os casos gerados em Python.
+
+\subsection{Ambiente UVM}
+
+A estrutura do ambiente é apresentada na Figura~\ref{fig:uvm}. Cada transação representa uma multiplicação completa:
+a sequência define dimensões, endereços e valores; o \emph{driver} grava $A$, $B$ e os parâmetros na memória; e a CPU
+executa a operação. No sistema completo, nenhum registrador do DMA é escrito pelo ambiente. No subsistema sem a CPU,
+o \emph{driver} realiza a configuração pelo barramento.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{uvm.png}
+\caption{Ambiente UVM e as duas configurações do projeto sob verificação. A numeração identifica as quatro
+verificações automáticas.}
+\label{fig:uvm}
+\end{figure}
+
+A conferência automática compreende quatro mecanismos, numerados na figura:
+\begin{enumerate}
+\item \textbf{modelo de referência:} fornece o valor esperado de cada elemento de $C$ e o status final da
+operação;
+\item \textbf{\emph{scoreboard}:} compara os valores observados com os esperados e confronta a memória com uma cópia
+anterior à operação, de modo que qualquer byte alterado fora de $C$ é sinalizado como erro;
+\item \textbf{verificador de autonomia:} durante a operação, a CPU não pode acessar $A$, $B$, $C$ ou o acelerador, e
+a configuração programada deve corresponder à solicitada;
+\item \textbf{asserções:} as regras do AXI4-Lite são avaliadas em todas as portas, assim como propriedades entre
+blocos, entre elas a leitura do resultado somente com a malha ociosa e a ativação da interrupção somente com o DMA
+inativo.
+\end{enumerate}
+
+\subsection{Plano de testes}
+
+A Tabela~\ref{tab:testes} resume os testes do sistema. Os que utilizam elementos de 8 bits foram executados nas três
+dimensões de malha; os de 16 e 32 bits correspondem a um subconjunto de três execuções por configuração.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Testes do sistema integrado.}
+\label{tab:testes}
+\begin{tabular}{@{}L{4.4cm}L{10.8cm}@{}}
+\toprule
+Teste & Situações exercitadas\\
+\midrule
+Casos do modelo de referência & elemento único, bloco único, bordas, acumulação em $K$, matrizes largas e altas,
+valores extremos\\
+Particionamento em blocos & as 64 combinações de $M$, $K$ e $N$ menores, iguais, múltiplos ou maiores que $S$ com
+resto\\
+Valores limite & mínimo, máximo, zero, menos um e matriz identidade\\
+Operações consecutivas & execução sem reset intermediário, com dimensões e endereços distintos\\
+Interrupção e status & término com interrupção habilitada e término somente por consulta\\
+Tratamento de erros & dimensão nula e endereços fora da memória, seguidos de uma operação válida\\
+Reset durante a operação & reset na fase de configuração e na fase de cálculo\\
+Aleatório & 20 operações por execução, com cinco sementes\\
+Larguras de dados & casos de referência e aleatórios com elementos de 16 e 32 bits\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Resultados}
 
-\begin{table}[H]
+Os resultados estão consolidados na Tabela~\ref{tab:resverif}. O conjunto inclui execuções com defeitos inseridos
+intencionalmente, cujo resultado esperado é a detecção da falha pelo ambiente.
+
+\begin{table}[htbp]
 \centering\small
-\caption{As três configurações, cada uma na sua frequência máxima.}
-\label{tab:sintese}
-\begin{tabular}{@{}L{6.4cm}rrr@{}}
+\caption{Resultados das execuções de verificação.}
+\label{tab:resverif}
+\begin{tabular}{@{}L{6.0cm}rrL{4.7cm}@{}}
 \toprule
-& Malha 2 & Malha 4 & Malha 8\\
+Conjunto & Execuções & Conformes & Observação\\
+\midrule
+Sistema completo, com a CPU & \nExecTopo & \nExecTopo & \nPassa{} sem falha e \nFalha{} com defeito inserido e
+detectado\\
+Subsistema sem a CPU & \nExecSem & \nExecSem & mesmo conjunto de testes\\
+Núcleo da CPU e modelo RV32I em Python & 2 & 2 & 36 verificações; 37 instruções distintas\\
+Acelerador isolado, UVM & \nAccel & \nAccel & nove combinações de malha e largura\\
+Acelerador isolado, teste dirigido & 9 & 9 & uma execução por combinação\\
+DMA, memória e acelerador, teste dirigido & 9 & 9 & 12.178 verificações sem erro\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Nas \nPassa{} execuções sem defeito do sistema completo, \nOps{} multiplicações tiveram a matriz $C$ comparada com o
+modelo de referência, em um total de \nElementos{} elementos, sem divergência. Outras \nInvalidas{} operações, com
+dimensão ou endereço inválido, foram encerradas com indicação de erro, conforme especificado.
+
+A capacidade de detecção do ambiente foi avaliada por injeção de defeitos. Três falhas foram aplicadas a cada
+dimensão de malha: configuração de uma dimensão incorreta pelo firmware, inversão de um bit de $C$ na memória e
+ausência da indicação de término. Além dessas, cinco alterações foram introduzidas no RTL da configuração
+$4 \times 4$: subtração no lugar da soma nos PEs, desconsideração da habilitação por byte na memória, comando do
+acelerador mantido ativo, passo de linha incorreto no DMA e omissão da acumulação das somas parciais. Todos os
+\nFalha{} casos foram detectados.
+
+Nas três configurações com elementos de 8 bits, a cobertura funcional dos grupos definidos no plano de verificação
+atingiu \cobertura{}, incluídas as 64 combinações de $M$, $K$ e $N$. Para 16 e 32 bits, exercitados por um
+subconjunto dos testes, a cobertura é parcial, entre 79,9\% e 85,4\%.
+
+\subsection{Operação completa em forma de onda}
+
+A Figura~\ref{fig:ondadidatica} apresenta a evolução dos principais sinais em uma multiplicação $2 \times 2$. A CPU
+realiza sete escritas de configuração, após as quais o DMA assume as transferências. O acelerador permanece ativo
+apenas em dois intervalos curtos, correspondentes ao carregamento dos pesos e ao cálculo, e a interrupção é
+ativada depois da última escrita em $C$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{dma_onda.png}
+\caption{Sinais de uma multiplicação $2 \times 2$ na configuração $2 \times 2$, redesenhados a partir da simulação.
+Os valores 19, 22, 43 e 50 são os elementos de $C$.}
+\label{fig:ondadidatica}
+\end{figure}
+
+A Figura~\ref{fig:onda} mostra a captura de tela da simulação de uma multiplicação $4 \times 4$ na configuração
+$4 \times 4$, com marcadores no início de cada fase: configuração pela CPU, leitura de $A$ e $B$, cálculo, escrita de
+$C$ e término. O trabalho do DMA ocupa 409 ciclos, dos quais 14 correspondem à atividade da malha.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{operacao_completa.png}
+\caption{Captura da forma de onda, no simulador, de uma multiplicação $4 \times 4$ na configuração $4 \times 4$.}
+\label{fig:onda}
+\end{figure}
+
+% ------------------------------------------------------------------ 8
+\section{Síntese das três configurações}
+\label{sec:sintese}
+
+\subsection{Método}
+
+O sistema completo, composto por CPU, DMA, acelerador, interconexão e memórias, foi sintetizado com a ferramenta
+Cadence Genus e a biblioteca educacional \code{gsclib045}, de 45\,nm, no canto lento (0,9\,V e
+125\,\textdegree C), com elementos de 8 bits. O esforço de otimização foi mantido em nível médio em todas as
+execuções.
+
+A frequência máxima de cada configuração foi obtida por redução sucessiva do período de clock, com passo final de
+\passoVarredura{}\,ps, e corresponde ao menor período com folga não negativa. Uma margem de 5\% do período foi
+reservada como incerteza do clock.
+
+Em um circuito integrado, as memórias seriam implementadas com macros de SRAM, indisponíveis na biblioteca utilizada.
+A síntese dessas memórias com \emph{flip-flops}, em sua capacidade real, dominaria a área e dificultaria a comparação
+entre as configurações. Por essa razão, adotaram-se memórias reduzidas, de 256 bytes cada, e a área é
+apresentada com e sem elas. Cabe observar que a memória de instruções é lida de forma combinacional, característica
+não oferecida por uma SRAM síncrona convencional; seu emprego exigiria um estágio de busca na CPU.
+
+Como a biblioteca não fornece modelo de interconexões e não foi realizado o projeto físico, o atraso dos fios foi
+considerado nulo, e o período reflete apenas o atraso das células. A hierarquia foi preservada para permitir a
+medição da área de cada bloco, opção que restringe otimizações entre módulos e pode reduzir a frequência obtida.
+
+\subsection{Resultados}
+
+A Tabela~\ref{tab:sintese} reúne os resultados das três configurações, cada uma em sua frequência máxima. A
+distribuição da área por bloco é apresentada na Figura~\ref{fig:area}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Resultados de síntese das três configurações.}
+\label{tab:sintese}
+\begin{tabular}{@{}L{7.2cm}rrr@{}}
+\toprule
+& $2 \times 2$ & $4 \times 4$ & $8 \times 8$\\
 \midrule
 Elementos de processamento & 4 & 16 & 64\\
-Menor período que fecha (ps) & \periodoDois & \periodoQuatro & \periodoOito\\
+Período mínimo (ps) & \periodoDois & \periodoQuatro & \periodoOito\\
 \textbf{Frequência máxima (MHz)} & \textbf{\fmaxDois} & \textbf{\fmaxQuatro} & \textbf{\fmaxOito}\\
 \textbf{Área sem as memórias ($\mu$m$^2$)} & \textbf{\areaDois} & \textbf{\areaQuatro} & \textbf{\areaOito}\\
 \quad Acelerador & \areaAccDois & \areaAccQuatro & \areaAccOito\\
 \quad DMA & \areaDmaDois & \areaDmaQuatro & \areaDmaOito\\
 \quad CPU & \areaCpuDois & \areaCpuQuatro & \areaCpuOito\\
-\quad Interconexão, decodificador e adaptador & \areaBusDois & \areaBusQuatro & \areaBusOito\\
-Área com as memórias de 256 bytes ($\mu$m$^2$) & \areaTotDois & \areaTotQuatro & \areaTotOito\\
-Células (total) & \celDois & \celQuatro & \celOito\\
+\quad Interconexão, decodificador local e CSR & \areaBusDois & \areaBusQuatro & \areaBusOito\\
+Área com memórias de 256 bytes ($\mu$m$^2$) & \areaTotDois & \areaTotQuatro & \areaTotOito\\
+Número de células, com as memórias & \celDois & \celQuatro & \celOito\\
 Potência estimada (mW) & \potDois & \potQuatro & \potOito\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
-\figArea
-\caption{Área por bloco nas três malhas. Só o acelerador cresce.}
+\includegraphics[width=0.86\linewidth]{area_por_bloco.png}
+\caption{Área por bloco nas três configurações, excluídas as memórias.}
 \label{fig:area}
 \end{figure}
 
-\subsection{O que limita a frequência}
+As áreas da CPU, do DMA e da interconexão permanecem praticamente constantes, enquanto a do acelerador cresce com o
+número de PEs e passa de \fracAccDois{} para \fracAccOito{} da área sem memórias. A frequência máxima é a mesma nas
+três configurações. A potência é uma estimativa da ferramenta, sem a atividade de chaveamento de uma operação real,
+e se presta apenas à comparação entre as configurações.
 
-\textoCaminhoCritico
+\subsection{Análise do caminho crítico}
 
-\begin{table}[H]
+No período mínimo, o caminho crítico das três configurações localiza-se na CPU. Em razão da organização
+monociclo, o percurso entre dois registradores compreende a leitura da memória de instruções, a leitura do banco de
+registradores, a comparação na unidade lógica e aritmética (ULA) e a determinação do próximo valor do contador de
+programa (PC, do inglês \emph{program counter}). A Figura~\ref{fig:critico} apresenta a contribuição de cada etapa na
+configuração $8 \times 8$: \ccMem{}\,ns na memória de instruções, \ccReg{}\,ns no banco de registradores,
+\ccUla{}\,ns na ULA, \ccPc{}\,ns no controle e no próximo PC e \ccFf{}\,ns nos \emph{flip-flops} e na
+margem de incerteza.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{caminho_critico.png}
+\caption{Composição do caminho crítico do sistema na configuração $8 \times 8$.}
+\label{fig:critico}
+\end{figure}
+
+No primeiro período em que a síntese não atende às restrições, de 3.750\,ps, os caminhos violados mais longos
+pertencem à CPU, e nenhum caminho interno ao DMA ou ao acelerador apresenta folga negativa. Conclui-se que a ampliação
+da malha, no intervalo avaliado, não reduz a frequência do sistema. O aumento da frequência requer a divisão da
+execução das instruções em estágios, resultado coerente com a limitação das organizações monociclo apontada por
+\citeonline{patterson2020}. Um estágio de busca, em particular, já seria necessário para o uso de SRAM síncrona.
+
+A folga observada no sistema não permite determinar o limite dos demais blocos, pois a ferramenta interrompe a
+otimização de um caminho quando a restrição é atendida. Por esse motivo, o acelerador foi também sintetizado de
+forma isolada, com a mesma biblioteca e as mesmas restrições. Os resultados constam da Tabela~\ref{tab:accel}.
+
+\begin{table}[htbp]
 \centering\small
-\caption{O acelerador sintetizado sozinho, com a mesma biblioteca e as mesmas restrições.}
+\caption{Resultados de síntese do acelerador isolado.}
 \label{tab:accel}
-\begin{tabular}{@{}L{6.4cm}rrr@{}}
+\begin{tabular}{@{}L{7.2cm}rrr@{}}
 \toprule
-& Malha 2 & Malha 4 & Malha 8\\
+& $2 \times 2$ & $4 \times 4$ & $8 \times 8$\\
 \midrule
-Menor período que fecha (ps) & \accPeriodoDois & \accPeriodoQuatro & \accPeriodoOito\\
+Período mínimo (ps) & \accPeriodoDois & \accPeriodoQuatro & \accPeriodoOito\\
 \textbf{Frequência máxima (MHz)} & \textbf{\accFmaxDois} & \textbf{\accFmaxQuatro} & \textbf{\accFmaxOito}\\
 Área ($\mu$m$^2$) & \accAreaDois & \accAreaQuatro & \accAreaOito\\
 \emph{Flip-flops} & \accFlopsDois & \accFlopsQuatro & \accFlopsOito\\
@@ -727,144 +941,186 @@ Menor período que fecha (ps) & \accPeriodoDois & \accPeriodoQuatro & \accPeriod
 \end{tabular}
 \end{table}
 
-\textoAcelerador
+O acelerador isolado admite frequência próxima do dobro da obtida no sistema. Seu caminho crítico corresponde à
+operação MAC de um PE: multiplicação, soma com o valor parcial e armazenamento. A redução de \accFmaxDois{} para
+\accFmaxOito{}\,MHz entre a menor e a maior configuração é atribuída ao alargamento do acumulador e ao maior número
+de cargas nos sinais de controle. O uso de um domínio de clock próprio para a malha teria efeito limitado sobre o
+desempenho, uma vez que ela permanece ociosa em mais de 95\% do tempo, como se discute a seguir.
 
-% ------------------------------------------------------------------ 8
+% ------------------------------------------------------------------ 9
 \section{Desempenho e compromissos}
+\label{sec:desemp}
 
-\subsection{A mesma matriz nas três malhas}
+\subsection{Comparação entre as configurações}
 
-\begin{table}[H]
+O desempenho foi medido em simulação do sistema completo, com a multiplicação de duas matrizes $8 \times 8$ de
+elementos de 8 bits. A contagem abrange o intervalo entre o comando de início e o término da operação. A
+Tabela~\ref{tab:desempenho} apresenta os resultados, e a Figura~\ref{fig:ciclos}, a distribuição dos ciclos por fase.
+
+\begin{table}[htbp]
 \centering\small
-\caption{Multiplicação $8 \times 8$ por $8 \times 8$, elementos de 8 bits, medida no sistema completo do
-comando de início até o fim.}
+\caption{Desempenho na multiplicação de matrizes $8 \times 8$ com elementos de 8 bits.}
 \label{tab:desempenho}
-\begin{tabular}{@{}L{6.4cm}rrr@{}}
+\begin{tabular}{@{}L{7.8cm}rrr@{}}
 \toprule
-& Malha 2 & Malha 4 & Malha 8\\
+& $2 \times 2$ & $4 \times 4$ & $8 \times 8$\\
 \midrule
 Ciclos & \ciclosDois & \ciclosQuatro & \ciclosOito\\
-Ganho em ciclos sobre a malha 2 & 1,0 & \ganhoQuatro & \ganhoOito\\
+Ganho em ciclos, em relação à $2 \times 2$ & 1,0 & \ganhoQuatro & \ganhoOito\\
 Frequência máxima (MHz) & \fmaxDois & \fmaxQuatro & \fmaxOito\\
-\textbf{Tempo ($\mu$s)} & \textbf{\tempoDois} & \textbf{\tempoQuatro} & \textbf{\tempoOito}\\
-Ganho em tempo sobre a malha 2 & 1,0 & \ganhoTQuatro & \ganhoTOito\\
-Área sem as memórias, sobre a malha 2 & 1,0 & \razaoAreaQuatro & \razaoAreaOito\\
-Ciclos em que a malha trabalha (pesos e cálculo) & \meshDois & \meshQuatro & \meshOito\\
-Parte do tempo com a malha trabalhando & \fracDois & \fracQuatro & \fracOito\\
+\textbf{Tempo de execução ($\mu$s)} & \textbf{\tempoDois} & \textbf{\tempoQuatro} & \textbf{\tempoOito}\\
+Ganho em tempo, em relação à $2 \times 2$ & 1,0 & \ganhoTQuatro & \ganhoTOito\\
+Área sem memórias, em relação à $2 \times 2$ & 1,0 & \razaoAreaQuatro & \razaoAreaOito\\
+Ciclos de atividade da malha & \meshDois & \meshQuatro & \meshOito\\
+Fração do tempo com a malha ativa & \fracDois & \fracQuatro & \fracOito\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
-\figCiclos
-\caption{Para onde vão os ciclos da mesma multiplicação. Quase todo o tempo é transporte de dados.}
+\includegraphics[width=0.86\linewidth]{ciclos_por_fase.png}
+\caption{Distribuição dos ciclos da multiplicação $8 \times 8$ por fase da operação.}
 \label{fig:ciclos}
 \end{figure}
 
-\textoDesempenho
+Na configuração $8 \times 8$, as matrizes são processadas em um único bloco: 8 ciclos são destinados ao carregamento
+dos pesos e 22 ao cálculo, totalizando \meshOito{} dos \ciclosOito{} ciclos. Os demais 1.504 ciclos correspondem a
+transferência de dados e controle. O custo das transferências decorre da leitura de um elemento por transação e do
+atendimento de uma transação por vez no barramento. Cada elemento lido da memória consome 6 ciclos, e cada palavra
+escrita no acelerador, 4. No retorno, cada elemento de $C$ requer 4 ciclos para a leitura do \emph{buffer} de saída e
+de 5 a 6 para a escrita na memória.
 
-\subsection{O custo de esperar lendo o status}
+Esse comportamento é consistente com o modelo Roofline, expresso pela equação~\eqref{eq:roofline}. As 512 operações
+MAC em \ciclosOito{} ciclos equivalem a 0,33 operação por ciclo, ante uma capacidade de pico de 64 na malha
+$8 \times 8$. O sistema opera, portanto, na região limitada pela transferência de dados, condição em que o acréscimo
+de multiplicadores não se converte diretamente em desempenho. \citeonline{jouppi2017} relatam limitação da mesma
+natureza em aplicações executadas na TPU, e \citeonline{kung1982} já identificava a banda de entrada e saída como
+restrição à aceleração em arranjos sistólicos.
 
-\textoEspera
+O ganho observado entre as configurações resulta, assim, do aumento da reutilização dos dados. Ao dobrar $S$, o número
+de PEs é quadruplicado, mas o tempo de execução é reduzido aproximadamente à metade. Com blocos maiores, cada
+elemento de $A$ é transferido menos vezes, e há menos somas parciais de $C$ a reler e reescrever; essa economia é
+proporcional a $S$, enquanto o número de PEs cresce com $S^2$. Na configuração $2 \times 2$, cada elemento de $A$ é
+transferido quatro vezes da memória para o acelerador; na $8 \times 8$, uma única vez.
 
-\subsection{Com uma matriz maior}
+\subsection[Custo da espera por consulta ao status (polling)]{Custo da espera por consulta ao status (\emph{polling})}
+\label{sec:polling}
 
-\textoMatrizGrande
+Dos 6 ciclos consumidos em cada leitura da memória, um é atribuído à atividade da CPU. Entre duas transações
+consecutivas, o DMA permanece um ciclo sem requisitar o barramento, intervalo em que a CPU inicia uma leitura do
+registrador de status e posterga a transação seguinte. A prioridade de arbitragem não evita essa ocorrência, pois
+atua somente sobre requisições simultâneas.
 
-\subsection{Com elementos mais largos}
+Para quantificar o efeito, a multiplicação $8 \times 8$ foi repetida com um firmware de teste que não acessa o
+barramento durante a operação. O número de ciclos de trabalho do DMA foi reduzido de \pollDois{} para \semPollDois{}
+na configuração $2 \times 2$, de \pollQuatro{} para \semPollQuatro{} na $4 \times 4$ e de \pollOito{} para
+\semPollOito{} na $8 \times 8$, o que representa de 12\% a 13\% do tempo. Os demais resultados deste relatório foram
+obtidos com o firmware do projeto, que consulta o status continuamente.
 
-\textoLarguras
+\subsection{Efeito da dimensão das matrizes}
 
-\subsection{Área contra desempenho}
+A análise foi repetida com matrizes $32 \times 32$, que excedem a dimensão da malha em todas as configurações. Foram
+medidos \ciclosGrandeDois{}, \ciclosGrandeQuatro{} e \ciclosGrandeOito{} ciclos nas configurações $2 \times 2$,
+$4 \times 4$ e $8 \times 8$, respectivamente. Os ganhos em relação à primeira, de 2,2 e 4,5 vezes, coincidem com os
+obtidos para matrizes $8 \times 8$.
 
-\begin{figure}[H]
+A fração do tempo com a malha ativa foi de \fracGrandeDois{}, \fracGrandeQuatro{} e \fracGrandeOito{}, ligeiramente
+inferior à anterior. Na configuração $8 \times 8$, a diferença é explicada pela necessidade de 64 produtos de blocos,
+com a consequente releitura das somas parciais de $C$, inexistente quando as matrizes cabem inteiramente na malha.
+
+\subsection{Efeito da largura dos elementos}
+
+O aumento da largura dos elementos reduz a quantidade de elementos transportada em cada palavra escrita no acelerador.
+Na configuração $8 \times 8$, a multiplicação de matrizes $8 \times 8$ consome \ciclosOito{} ciclos com elementos de
+8 bits, \ciclosMeia{} com 16 bits e \ciclosPalavra{} com 32 bits, este último valor 25\% superior ao primeiro. Esse
+é o custo em desempenho da opção por 32 bits, com a qual o resultado coincide com o de um programa que utilize
+inteiros dessa largura, conforme a seção~\ref{sec:larguras}. A síntese foi realizada somente para 8 bits.
+
+\subsection{Relação entre área e desempenho}
+
+A Figura~\ref{fig:trade} relaciona o tempo de execução à área de cada configuração. Da menor para a maior, o número de
+PEs é multiplicado por 16, a área do acelerador, por \razaoAccOito{}, e a área do sistema, por \razaoAreaOito{},
+enquanto o tempo de execução é dividido por \ganhoTOito{}.
+
+\begin{figure}[htbp]
 \centering
-\figTrade
-\caption{Tempo da mesma multiplicação contra a área de cada configuração.}
+\includegraphics[width=0.6\linewidth]{tempo_contra_area.png}
+\caption{Tempo de execução da multiplicação $8 \times 8$ em função da área de cada configuração.}
 \label{fig:trade}
 \end{figure}
 
-\textoTrade
+A avaliação desse compromisso depende do escopo considerado. Para o sistema completo, a configuração $8 \times 8$ é a
+mais eficiente: como a CPU, o DMA e a interconexão têm área praticamente constante, seu custo é diluído à medida que a
+malha cresce. O produto entre área e tempo, indicador do silício empregado por multiplicação, é
+\ganhoAreaTempoOito{} vezes menor que o da configuração $2 \times 2$. Para o acelerador considerado
+isoladamente, o retorno é decrescente, pois uma área \razaoAccOito{} vezes maior resulta em desempenho
+\ganhoTOito{} vezes superior, em consequência do fornecimento insuficiente de dados.
 
-% ------------------------------------------------------------------ 9
-\section{Conclusões}
-
-\textoConclusoes
+A configuração $4 \times 4$ representa uma solução intermediária: seu desempenho é \ganhoTQuatro{} vezes superior ao da
+$2 \times 2$, com área equivalente a \razaoAreaQuatro{} vez a desta, o que a torna adequada a aplicações com restrição
+de área.
 
 % ------------------------------------------------------------------ 10
-\section{Limitações e próximos passos}
+\section{Conclusões}
 
+Este trabalho apresentou o projeto, a verificação e a síntese de um sistema que integra um processador RISC-V, um
+controlador DMA e um coprocessador sistólico parametrizável para multiplicação matricial. Os requisitos funcionais
+foram atendidos: após a configuração pela CPU, o DMA executa todas as transferências de forma autônoma, e a matriz
+resultante coincidiu com a do modelo de referência em \nOps{} multiplicações, que abrangem as três dimensões de malha
+e as três larguras de elemento.
+
+A comparação entre as configurações mostra que o aumento do paralelismo proporciona ganhos inferiores ao acréscimo de
+recursos de cálculo. Com 16 vezes mais elementos de processamento, a configuração $8 \times 8$ foi \ganhoTOito{} vezes
+mais rápida que a $2 \times 2$, e sua malha permaneceu ativa em \fracOito{} do tempo. O principal gargalo é a
+transferência de dados, realizada pelo DMA com um elemento por transação em um barramento que atende uma transação por
+vez.
+
+Quanto ao custo em área, o acelerador passou de \fracAccDois{} para \fracAccOito{} da área do sistema sem memórias, e a
+área total foi multiplicada por \razaoAreaOito{}. Não houve redução da frequência máxima, que permaneceu em
+\fmaxOito{}\,MHz por ser determinada pelo caminho crítico da CPU monociclo. O acelerador isolado apresentou queda de
+\accFmaxDois{} para \accFmaxOito{}\,MHz com o crescimento da malha, efeito que se tornaria relevante no sistema apenas
+se a limitação da CPU fosse removida.
+
+Os resultados indicam que o aprimoramento do transporte de dados deve preceder a ampliação da malha. Na configuração
+$8 \times 8$, as \leiturasUma{} leituras de operandos, a 6 ciclos cada, respondem por cerca de metade do tempo total. A
+leitura de palavras completas, com quatro elementos de 8 bits, reduziria esse número a \leiturasQuatro{}, e o tempo de
+execução passaria de \ciclosOito{} para cerca de \ciclosEstimados{} ciclos, um ganho de \ganhoPalavra{} vez. Trata-se de
+uma estimativa calculada a partir das medidas, ainda não confirmada em simulação. Na ausência dessa melhoria, uma
+malha $16 \times 16$ quadruplicaria o número de PEs e permaneceria ociosa por uma fração ainda maior do tempo.
+
+% ------------------------------------------------------------------ 11
+\section{Limitações e trabalhos futuros}
+
+As limitações identificadas e os desdobramentos propostos são os seguintes:
 \begin{itemize}
-\item \textbf{A CPU espera por leitura do status.} O fio de interrupção chega até ela e é verificado, mas
-o núcleo não tem os registradores de controle que o RISC-V usa para desviar para uma rotina de
-interrupção. Com eles, a CPU poderia fazer outro trabalho durante a conta.
-\item \textbf{O firmware lê o status sem pausa.} Ler com menos frequência recupera até 12\% a 13\% dos
-ciclos sem mudar o hardware.
-\item \textbf{O DMA move um elemento por transação.} Ler palavras inteiras, com quatro elementos de 8
-bits, é a melhoria de maior retorno: pela conta, cerca de 1,6 vez mais rápido na malha 8 e 1,4 na malha 4, com a
-mesma malha.
-\item \textbf{Cobertura de código não foi medida}, porque a ferramenta de análise não está instalada no
-ambiente do curso. A cobertura funcional, definida no plano de verificação, foi medida por completo.
-\item \textbf{A síntese é lógica.} Não houve posicionamento nem roteamento, então a frequência é uma
-estimativa e tende a cair no leiaute.
-\item \textbf{As memórias da síntese são rasas.} Para a área e a frequência finais de um chip seria
-preciso um gerador de SRAM da tecnologia, e um estágio de busca na CPU.
+\item \textbf{Tratamento de interrupção na CPU.} O sinal de interrupção é conectado à CPU e verificado, mas o núcleo
+não implementa os registradores de controle necessários ao desvio para uma rotina de tratamento. Sua inclusão
+permitiria a execução de outras tarefas durante a operação do DMA.
+\item \textbf{Consulta contínua ao status.} A redução da frequência de consulta pelo firmware recuperaria até 13\% dos
+ciclos, sem alteração do hardware.
+\item \textbf{Transferência de um elemento por transação.} A leitura de palavras completas é a melhoria de maior
+impacto esperado, com ganho estimado de 1,6 vez na configuração $8 \times 8$ e de 1,4 vez na $4 \times 4$ para
+elementos de 8 bits.
+\item \textbf{Cobertura de código.} Essa métrica não foi medida, pois a ferramenta de análise não está disponível no
+ambiente utilizado. A avaliação baseou-se na cobertura funcional definida no plano de verificação.
+\item \textbf{Ausência de projeto físico.} Sem posicionamento e roteamento, a frequência obtida é uma estimativa e
+tende a ser menor após a inclusão do atraso das interconexões.
+\item \textbf{Modelagem das memórias.} A avaliação definitiva de área e frequência requer macros de SRAM da tecnologia
+e a adaptação da CPU à leitura síncrona de instruções.
 \end{itemize}
 
-\appendix
-% ------------------------------------------------------------------ A
-\section{Como reproduzir}
+\section*{Disponibilidade do código}
+\addcontentsline{toc}{section}{Disponibilidade do código}
 
-Tudo roda a partir da raiz do repositório, no ambiente do curso (Xcelium 24.09, Genus 25.13 e Python 3.9).
+O código-fonte RTL, o firmware, o modelo de referência, o ambiente de verificação, os relatórios brutos de síntese e as
+instruções de execução estão disponíveis no repositório do projeto:
+\begin{center}
+\href{https://github.com/Leandro-Gama/riscv-dma-matrix-coprocessor}{\texttt{https://github.com/Leandro-Gama/riscv-dma-matrix-coprocessor}}
+\end{center}
 
-\begin{table}[H]
-\centering\small
-\caption{Comandos e a linha que cada um tem de mostrar.}
-\begin{tabular}{@{}L{5.3cm}L{4.9cm}L{5.0cm}@{}}
-\toprule
-Comando & O que faz & Resultado esperado\\
-\midrule
-\code{make all} & todas as checagens e simulações, com resumo no fim & \code{ALL:} com 0 falhas\\
-\code{make check} & testes em Python, \emph{lint} e elaboração, sem licença & \code{LINT OK} e
-\code{ELAB OK}\\
-\code{make sim-cpu} & o núcleo da CPU contra o modelo em Python & \code{36 OK, 0 ERRO}\\
-\code{make uvm TEST=mm_smoke_test} & um teste do sistema completo & \code{SIM PASS}\\
-\code{make regress} & a regressão completa, com a CPU & \code{0 unexpected}\\
-\code{make regress REGRESS_TB=subsys} & a mesma, sem a CPU & \code{0 unexpected}\\
-\code{make demo-wave} & uma multiplicação aberta no SimVision & as cinco fases na tela\\
-\code{make syn-soc ARRAY_SIZE=8 SYN_PERIOD=<ns>} & síntese de uma malha em um período & \code{SYN OK}\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-% ------------------------------------------------------------------ B
-\section{Onde está cada entregável}
-
-\begin{table}[H]
-\centering\small
-\caption{Do que o enunciado pede ao arquivo do repositório.}
-\begin{tabular}{@{}L{6.3cm}L{9.0cm}@{}}
-\toprule
-Entregável & Onde\\
-\midrule
-RTL da CPU, do DMA e do acelerador & \code{04.RTL/cpu}, \code{04.RTL/dma}, \code{04.RTL/accel}\\
-RTL da integração e parâmetro da malha & \code{04.RTL/soc/soc_top.sv}, \code{04.RTL/common}\\
-Firmware, fonte e binário & \code{05.Verification/soc/firmware}\\
-Modelo de referência & \code{03.Reference}\\
-Ambiente UVM do sistema & \code{05.Verification/soc}\\
-Testes dos blocos & \code{05.Verification/unit}\\
-Evidências das regressões & \code{05.Verification/soc/evidencias}\\
-Plano de verificação & \code{08.Docs/plano_de_verificacao}\\
-Scripts & \code{Makefile}, \code{05.Verification/common/scripts}, \code{07.Synthesis/scripts}\\
-Relatórios brutos de síntese & \code{07.Synthesis/runs}\\
-Análise da síntese & \code{07.Synthesis/resultados.md}\\
-Especificação e decisões de arquitetura & \code{08.Docs/e1_especificacao.md},
-\code{02.Architecture/decisions}\\
-Demonstração em forma de onda & \code{08.Docs/demo}\\
-Slides & \code{08.Docs/apresentacao_final}\\
-\bottomrule
-\end{tabular}
-\end{table}
+\phantomsection
+\addcontentsline{toc}{section}{Referências}
+\bibliography{referencias}
 
 \end{document}
