@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1806" height="712" viewBox="-3 -3 1812 718"><defs><marker id="c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#33508F"/></marker><marker id="m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C2385A"/></marker><marker id="n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#333333"/></marker><marker id="r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B03030"/></marker><pattern id="hach" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#FFF4D6"/><line x1="0" y1="0" x2="0" y2="14" stroke="#B7791F" stroke-width="3" stroke-opacity=".45"/></pattern></defs>
+<text x="2" y="40" font-family="Calibri" font-size="26" fill="#555555" font-weight="400" text-anchor="start">0x0000_0000</text>
+<rect x="0" y="58" width="290" height="156" rx="8" fill="#E6ECF7" stroke="#33508F" stroke-width="2" stroke-dasharray="9 7"/>
+<text x="145.0" y="106" font-family="Calibri" font-size="29" fill="#1B2A4A" font-weight="700" text-anchor="middle">Instruções</text>
+<text x="145.0" y="142" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">4 KiB · fora do barramento</text>
+<text x="145.0" y="182" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">CPU, porta dedicada</text>
+<rect x="296" y="72" width="92" height="128" fill="url(#hach)"/>
+<text x="396" y="40" font-family="Calibri" font-size="26" fill="#1B2A4A" font-weight="400" text-anchor="start">0x1000_0000</text>
+<rect x="394" y="58" width="330" height="156" rx="8" fill="#E6ECF7" stroke="#33508F" stroke-width="2"/>
+<text x="559.0" y="106" font-family="Calibri" font-size="29" fill="#1B2A4A" font-weight="700" text-anchor="middle">Dados</text>
+<text x="559.0" y="142" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">16 KiB</text>
+<text x="559.0" y="182" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">CPU e DMA</text>
+<rect x="730" y="72" width="92" height="128" fill="url(#hach)"/>
+<text x="830" y="40" font-family="Calibri" font-size="26" fill="#1B2A4A" font-weight="400" text-anchor="start">0x2000_0000</text>
+<rect x="828" y="58" width="340" height="156" rx="8" fill="#E6F4EA" stroke="#2E7D4A" stroke-width="2"/>
+<text x="998.0" y="106" font-family="Calibri" font-size="29" fill="#1B2A4A" font-weight="700" text-anchor="middle">Registradores do DMA</text>
+<text x="998.0" y="142" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">4 KiB</text>
+<text x="998.0" y="182" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">CPU</text>
+<rect x="1174" y="72" width="92" height="128" fill="url(#hach)"/>
+<text x="1274" y="40" font-family="Calibri" font-size="26" fill="#1B2A4A" font-weight="400" text-anchor="start">0x4000_0000</text>
+<rect x="1272" y="58" width="430" height="156" rx="8" fill="#F1E8F7" stroke="#6A3FA0" stroke-width="2"/>
+<text x="1487.0" y="106" font-family="Calibri" font-size="29" fill="#1B2A4A" font-weight="700" text-anchor="middle">Acelerador</text>
+<text x="1487.0" y="142" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="400" text-anchor="middle">64 KiB</text>
+<text x="1487.0" y="182" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">DMA</text>
+<rect x="1708" y="72" width="92" height="128" fill="url(#hach)"/>
+<polygon points="400,218 718,218 544,318 6,318" fill="#33508F" fill-opacity=".16"/>
+<rect x="0" y="318" width="550" height="296" rx="14" fill="#FAFAFA" stroke="#33508F" stroke-width="2"/>
+<polygon points="834,218 1162,218 1172,318 634,318" fill="#2E7D4A" fill-opacity=".16"/>
+<rect x="628" y="318" width="550" height="296" rx="14" fill="#FAFAFA" stroke="#2E7D4A" stroke-width="2"/>
+<polygon points="1278,218 1696,218 1800,318 1262,318" fill="#6A3FA0" fill-opacity=".16"/>
+<rect x="1256" y="318" width="550" height="296" rx="14" fill="#FAFAFA" stroke="#6A3FA0" stroke-width="2"/>
+<rect x="22" y="338" width="506" height="57" rx="10" fill="#E6ECF7" stroke="#33508F" stroke-width="2"/>
+<text x="44" y="376" font-family="Calibri" font-size="27" fill="#1B2A4A" font-weight="700" text-anchor="start">Parâmetros</text>
+<text x="508" y="375" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="end">0x1000_0000</text>
+<rect x="22" y="403" width="506" height="57" rx="10" fill="#E6ECF7" stroke="#33508F" stroke-width="2"/>
+<text x="44" y="441" font-family="Calibri" font-size="27" fill="#1B2A4A" font-weight="700" text-anchor="start">Matriz A</text>
+<text x="508" y="440" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="end">0x1000_1000</text>
+<rect x="22" y="468" width="506" height="57" rx="10" fill="#E6ECF7" stroke="#33508F" stroke-width="2"/>
+<text x="44" y="506" font-family="Calibri" font-size="27" fill="#1B2A4A" font-weight="700" text-anchor="start">Matriz B</text>
+<text x="508" y="505" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="end">0x1000_2000</text>
+<rect x="22" y="533" width="506" height="57" rx="10" fill="#E6ECF7" stroke="#33508F" stroke-width="2"/>
+<text x="44" y="571" font-family="Calibri" font-size="27" fill="#1B2A4A" font-weight="700" text-anchor="start">Matriz C</text>
+<text x="508" y="570" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="end">0x1000_3000</text>
+<rect x="650" y="342" width="162" height="74" rx="10" fill="#E6F4EA" stroke="#2E7D4A" stroke-width="2"/>
+<text x="731.0" y="388" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="400" text-anchor="middle">endereço A</text>
+<rect x="822" y="342" width="162" height="74" rx="10" fill="#E6F4EA" stroke="#2E7D4A" stroke-width="2"/>
+<text x="903.0" y="388" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="400" text-anchor="middle">endereço B</text>
+<rect x="994" y="342" width="162" height="74" rx="10" fill="#E6F4EA" stroke="#2E7D4A" stroke-width="2"/>
+<text x="1075.0" y="388" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="400" text-anchor="middle">endereço C</text>
+<rect x="650" y="428" width="162" height="74" rx="10" fill="#E6F4EA" stroke="#2E7D4A" stroke-width="2"/>
+<text x="731.0" y="474" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="400" text-anchor="middle">M</text>
+<rect x="822" y="428" width="162" height="74" rx="10" fill="#E6F4EA" stroke="#2E7D4A" stroke-width="2"/>
+<text x="903.0" y="474" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="400" text-anchor="middle">K</text>
+<rect x="994" y="428" width="162" height="74" rx="10" fill="#E6F4EA" stroke="#2E7D4A" stroke-width="2"/>
+<text x="1075.0" y="474" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="400" text-anchor="middle">N</text>
+<rect x="650" y="514" width="247" height="74" rx="10" fill="#E6F4EA" stroke="#2E7D4A" stroke-width="2"/>
+<text x="773.5" y="560" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="400" text-anchor="middle">controle</text>
+<rect x="907" y="514" width="247" height="74" rx="10" fill="#E6F4EA" stroke="#2E7D4A" stroke-width="2"/>
+<text x="1030.5" y="560" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="400" text-anchor="middle">status</text>
+<rect x="1278" y="342" width="506" height="74" rx="10" fill="#F1E8F7" stroke="#6A3FA0" stroke-width="2"/>
+<text x="1300" y="388" font-family="Calibri" font-size="28" fill="#1B2A4A" font-weight="700" text-anchor="start">controle e status</text>
+<text x="1764" y="388" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="end">0x4000_0000</text>
+<rect x="1278" y="428" width="506" height="74" rx="10" fill="#F1E8F7" stroke="#6A3FA0" stroke-width="2"/>
+<text x="1300" y="474" font-family="Calibri" font-size="28" fill="#1B2A4A" font-weight="700" text-anchor="start">buffer de entrada</text>
+<text x="1764" y="474" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="end">0x4000_1000</text>
+<rect x="1278" y="514" width="506" height="74" rx="10" fill="#F1E8F7" stroke="#6A3FA0" stroke-width="2"/>
+<text x="1300" y="560" font-family="Calibri" font-size="28" fill="#1B2A4A" font-weight="700" text-anchor="start">buffer de saída</text>
+<text x="1764" y="560" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="end">0x4000_2000</text>
+<rect x="0" y="664" width="92" height="44" fill="url(#hach)"/>
+<text x="112" y="695" font-family="Calibri" font-size="27" fill="#1B2A4A" font-weight="400" text-anchor="start">Endereços não mapeados: resposta de erro</text>
+<text x="1806" y="695" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="end">Fora de escala. A, B e C nos endereços usados nos testes.</text>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1806" height="640" viewBox="-2 -2 1810 644"><defs><marker id="c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#33508F"/></marker><marker id="m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C2385A"/></marker><marker id="n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#333333"/></marker><marker id="r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B03030"/></marker><pattern id="hach" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#FFF4D6"/><line x1="0" y1="0" x2="0" y2="14" stroke="#B7791F" stroke-width="3" stroke-opacity=".45"/></pattern></defs>
+<rect x="0" y="220" width="186" height="180" rx="8" fill="#E6ECF7" stroke="#33508F" stroke-width="2"/>
+<text x="93" y="290" font-family="Calibri" font-size="27" fill="#1B2A4A" font-weight="700" text-anchor="middle">Memória de</text>
+<text x="93" y="324" font-family="Calibri" font-size="27" fill="#1B2A4A" font-weight="700" text-anchor="middle">instruções</text>
+<text x="93" y="364" font-family="Consolas" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">mem_instr</text>
+<rect x="286" y="0" width="1270" height="636" rx="14" fill="none" stroke="#B8681E" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="921" y="42" font-family="Consolas" font-size="28" fill="#B8681E" font-weight="700" text-anchor="middle">cpu_top</text>
+<rect x="312" y="66" width="720" height="548" rx="8" fill="#FDF0E2" stroke="#B8681E" stroke-width="2"/>
+<text x="672" y="108" font-family="Calibri" font-size="29" fill="#1B2A4A" font-weight="700" text-anchor="middle">Núcleo RV32I (cpu_core)</text>
+<rect x="330" y="138" width="166" height="120" rx="8" fill="#FFFFFF" stroke="#B8681E" stroke-width="1.5"/>
+<text x="413" y="192" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="700" text-anchor="middle">Unidade de</text>
+<text x="413" y="223" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="700" text-anchor="middle">controle</text>
+<rect x="502" y="138" width="166" height="120" rx="8" fill="#FFFFFF" stroke="#B8681E" stroke-width="1.5"/>
+<text x="585" y="192" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="700" text-anchor="middle">Banco de</text>
+<text x="585" y="223" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="700" text-anchor="middle">registradores</text>
+<rect x="674" y="138" width="166" height="120" rx="8" fill="#FFFFFF" stroke="#B8681E" stroke-width="1.5"/>
+<text x="757" y="192" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="700" text-anchor="middle">Gerador de</text>
+<text x="757" y="223" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="700" text-anchor="middle">imediatos</text>
+<rect x="846" y="138" width="166" height="120" rx="8" fill="#FFFFFF" stroke="#B8681E" stroke-width="1.5"/>
+<text x="929" y="207" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="700" text-anchor="middle">ULA</text>
+<rect x="330" y="280" width="682" height="130" rx="8" fill="#FFFFFF" stroke="#B8681E" stroke-width="1.5"/>
+<text x="671" y="322" font-family="Calibri" font-size="26" fill="#1B2A4A" font-weight="700" text-anchor="middle">Máquina de estados</text>
+<text x="671" y="372" font-family="Consolas" font-size="25" fill="#333333" font-weight="400" text-anchor="middle">EXEC  ·  MEM_WAIT  ·  HALT</text>
+<rect x="330" y="432" width="682" height="160" rx="8" fill="#FFFFFF" stroke="#B8681E" stroke-width="1.5"/>
+<text x="671" y="478" font-family="Calibri" font-size="25" fill="#333333" font-weight="400" text-anchor="middle">Contador de programa e cálculo do próximo endereço</text>
+<text x="671" y="518" font-family="Calibri" font-size="25" fill="#333333" font-weight="400" text-anchor="middle">Alinhamento de leituras e escritas</text>
+<text x="671" y="558" font-family="Calibri" font-size="25" fill="#333333" font-weight="400" text-anchor="middle">Escrita no banco de registradores</text>
+<rect x="1180" y="66" width="356" height="548" rx="8" fill="#FDF0E2" stroke="#B8681E" stroke-width="2"/>
+<text x="1358" y="108" font-family="Calibri" font-size="27" fill="#1B2A4A" font-weight="700" text-anchor="middle">Ponte AXI4-Lite</text>
+<text x="1358" y="142" font-family="Calibri" font-size="27" fill="#1B2A4A" font-weight="700" text-anchor="middle">(cpu_axi_master)</text>
+<rect x="1278" y="172" width="160" height="60" rx="8" fill="#FFFFFF" stroke="#B8681E" stroke-width="1.5"/>
+<text x="1358" y="210" font-family="Consolas" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">IDLE</text>
+<text x="1272" y="304" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="700" text-anchor="middle">Escrita</text>
+<rect x="1192" y="322" width="160" height="84" rx="8" fill="#FFFFFF" stroke="#B8681E" stroke-width="1.5"/>
+<text x="1272" y="358" font-family="Calibri" font-size="24" fill="#333333" font-weight="400" text-anchor="middle">endereço</text>
+<text x="1272" y="388" font-family="Calibri" font-size="24" fill="#333333" font-weight="400" text-anchor="middle">e dado</text>
+<rect x="1192" y="466" width="160" height="72" rx="8" fill="#FFFFFF" stroke="#B8681E" stroke-width="1.5"/>
+<text x="1272" y="510" font-family="Calibri" font-size="24" fill="#333333" font-weight="400" text-anchor="middle">resposta</text>
+<path d="M1272 406 L1272 460" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<text x="1444" y="304" font-family="Calibri" font-size="25" fill="#1B2A4A" font-weight="700" text-anchor="middle">Leitura</text>
+<rect x="1364" y="322" width="160" height="84" rx="8" fill="#FFFFFF" stroke="#B8681E" stroke-width="1.5"/>
+<text x="1444" y="372" font-family="Calibri" font-size="24" fill="#333333" font-weight="400" text-anchor="middle">endereço</text>
+<rect x="1364" y="466" width="160" height="72" rx="8" fill="#FFFFFF" stroke="#B8681E" stroke-width="1.5"/>
+<text x="1444" y="510" font-family="Calibri" font-size="24" fill="#333333" font-weight="400" text-anchor="middle">dado</text>
+<path d="M1444 406 L1444 460" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M1300 232 L1300 254 L1272 254 L1272 276" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M1416 232 L1416 254 L1444 254 L1444 276" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M1272 538 L1272 572 L1444 572 L1444 538" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round"/>
+<text x="1358" y="600" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">retorno a IDLE</text>
+<path d="M186 310 L306 310" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<text x="234" y="296" font-family="Calibri" font-size="24" fill="#333333" font-weight="400" text-anchor="middle">instr.</text>
+<path d="M1032 250 L1174 250" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<text x="1106" y="168" font-family="Calibri" font-size="24" fill="#333333" font-weight="400" text-anchor="middle">requisição,</text>
+<text x="1106" y="198" font-family="Calibri" font-size="24" fill="#333333" font-weight="400" text-anchor="middle">endereço</text>
+<text x="1106" y="228" font-family="Calibri" font-size="24" fill="#333333" font-weight="400" text-anchor="middle">e dado</text>
+<path d="M1180 360 L1038 360" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<text x="1106" y="394" font-family="Calibri" font-size="24" fill="#333333" font-weight="400" text-anchor="middle">resposta,</text>
+<text x="1106" y="424" font-family="Calibri" font-size="24" fill="#333333" font-weight="400" text-anchor="middle">dado lido</text>
+<rect x="1640" y="220" width="166" height="240" rx="8" fill="#E6ECF7" stroke="#33508F" stroke-width="2"/>
+<text x="1723" y="334" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">Interconexão</text>
+<text x="1723" y="368" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">AXI4-Lite</text>
+<path d="M1536 340 L1634 340" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-start="url(#n)" marker-end="url(#n)"/>
+</svg>

@@ -1,22 +1,21 @@
-% Todos os números medidos do relatório, cada um com o arquivo de onde saiu.
-% Número ainda não medido leva a macro de lacuna, e o make final recusa o PDF enquanto houver uma.
+% Números do relatório, cada grupo com o arquivo de origem.
 
 % 05.Verification/soc/evidencias/regressao_topo.md e regressao_sem_cpu.md
 \newcommand{\nExecTopo}{89}
 \newcommand{\nExecSem}{89}
 \newcommand{\nPassa}{75}
 \newcommand{\nFalha}{14}
-\newcommand{\nOps}{1086}
-\newcommand{\nElementos}{59\,118}
+\newcommand{\nOps}{1.086}
+\newcommand{\nElementos}{59.118}
 \newcommand{\nInvalidas}{18}
 \newcommand{\cobertura}{100\%}
 % make regress-accel
 \newcommand{\nAccel}{72}
 
 % 05.Verification/soc/evidencias/ciclos.md
-\newcommand{\ciclosDois}{6841}
-\newcommand{\ciclosQuatro}{3113}
-\newcommand{\ciclosOito}{1534}
+\newcommand{\ciclosDois}{6.841}
+\newcommand{\ciclosQuatro}{3.113}
+\newcommand{\ciclosOito}{1.534}
 \newcommand{\ganhoQuatro}{2,2}
 \newcommand{\ganhoOito}{4,5}
 \newcommand{\meshDois}{288}
@@ -25,6 +24,29 @@
 \newcommand{\fracDois}{4,2\%}
 \newcommand{\fracQuatro}{3,1\%}
 \newcommand{\fracOito}{2,0\%}
+
+% Multiplicação 32 x 32
+\newcommand{\ciclosGrandeDois}{425.737}
+\newcommand{\ciclosGrandeQuatro}{192.905}
+\newcommand{\ciclosGrandeOito}{93.577}
+\newcommand{\fracGrandeDois}{4,0\%}
+\newcommand{\fracGrandeQuatro}{2,8\%}
+\newcommand{\fracGrandeOito}{1,6\%}
+% Soma das fases do DMA, com e sem a leitura contínua do status
+\newcommand{\pollDois}{6.838}
+\newcommand{\pollQuatro}{3.110}
+\newcommand{\pollOito}{1.531}
+\newcommand{\semPollDois}{6.038}
+\newcommand{\semPollQuatro}{2.706}
+\newcommand{\semPollOito}{1.334}
+% Configuração 8 x 8 com elementos de 16 e de 32 bits
+\newcommand{\ciclosMeia}{1.662}
+\newcommand{\ciclosPalavra}{1.918}
+% Estimativa com leitura de palavras inteiras, calculada sobre as medidas
+\newcommand{\leiturasUma}{128}
+\newcommand{\leiturasQuatro}{32}
+\newcommand{\ciclosEstimados}{960}
+\newcommand{\ganhoPalavra}{1,6}
 
 % 07.Synthesis/resultados.md
 \newcommand{\passoVarredura}{50}
@@ -89,96 +111,9 @@
 \newcommand{\razaoAccOito}{13}
 \newcommand{\ganhoAreaTempoOito}{2,3}
 
-% Textos e figuras que dependem das medidas
-\newcommand{\ondaOperacao}{\includegraphics[width=\linewidth]{operacao_completa.png}}
-\newcommand{\figCiclos}{\includegraphics[width=0.94\linewidth]{ciclos_por_fase.png}}
-\newcommand{\textoDesempenho}{%
-A malha faz a sua parte depressa e passa o resto do tempo esperando. Na malha 8, as duas matrizes cabem
-inteiras: são 8 ciclos para carregar os pesos e 22 para passar as entradas, 30 no total. Os outros 1504
-são transporte e controle.
-
-O transporte é caro porque o DMA move um elemento por vez, e o barramento atende um pedido por vez. Cada
-elemento lido da memória custa 6 ciclos; cada palavra entregue à malha, 4. Na volta, cada elemento de
-$C$ custa 4 ciclos para sair da malha e de 5 a 6 para chegar à memória.
-
-\paragraph{Por que a malha maior ajuda menos do que parece.} Dobrar o lado da malha quadruplica os
-multiplicadores e só corta o tempo pela metade. Com blocos maiores, cada elemento de $A$ é reenviado
-menos vezes e há menos somas parciais de $C$ para ler e gravar de novo, e essa economia é proporcional ao
-lado da malha, não à área dela. Na malha 2, cada elemento de $A$ vai quatro vezes da memória para o
-acelerador; na malha 8, uma vez só.}
-\newcommand{\textoLarguras}{%
-Com 8 e 16 bits, $C$ guarda só os $W$ bits baixos da soma. Quem precisa do mesmo resultado de um programa com
-inteiros de 32 bits usa elementos de 32 bits, e paga em transporte: na malha 8, a multiplicação $8 \times 8$ leva
-1534 ciclos com 8 bits, 1662 com 16 e 1918 com 32, ou 25\% a mais. A diferença é que cabem menos elementos em cada
-palavra entregue à malha. A síntese foi feita só com 8 bits.}
-\newcommand{\textoEspera}{%
-Dos 6 ciclos de cada leitura da memória, um não é do DMA. Entre duas transações ele passa um ciclo sem
-pedir nada, a CPU aproveita esse intervalo para ler o status, e a transação seguinte espera. A prioridade do
-DMA não evita isso, porque ela só decide quando os dois pedem no mesmo ciclo.
-
-Para medir o custo, a mesma multiplicação $8 \times 8$ rodou com um firmware de teste que dá a partida e não
-usa o barramento até o fim. O trabalho do DMA caiu de 6838 para 6038 ciclos na malha 2, de 3110 para 2706 na
-malha 4 e de 1531 para 1334 na malha 8: de 12\% a 13\% do tempo. O firmware do projeto lê sem pausa, e os números
-deste relatório são os dele.}
-\newcommand{\textoMatrizGrande}{%
-A conclusão não depende do tamanho escolhido. Com matrizes $32 \times 32$, o sistema leva 425\,737 ciclos
-na malha 2, 192\,905 na malha 4 e 93\,577 na malha 8: 2,2 e 4,5 vezes mais rápido que a malha 2, os mesmos
-ganhos da matriz $8 \times 8$. A malha trabalha em 4,0\%, 2,8\% e 1,6\% do tempo.
-
-A fração cai um pouco porque a malha 8 passa a precisar de 64 blocos, e então também relê as somas
-parciais de $C$, o que não acontecia na matriz que cabia inteira nela.}
-\newcommand{\figArea}{\includegraphics[width=0.94\linewidth]{area_por_bloco.png}}
-\newcommand{\figTrade}{\includegraphics[width=0.78\linewidth]{tempo_contra_area.png}}
-\newcommand{\textoCaminhoCritico}{%
-No período que fecha, o caminho mais longo é o mesmo nas três malhas, e fica dentro da CPU. Ela executa uma instrução inteira em um
-ciclo: o contador de programa endereça a memória de instruções, a instrução lida escolhe os registradores, a
-unidade aritmética compara, e o resultado decide o próximo endereço. Não há registrador no meio do caminho,
-então as etapas somam no mesmo ciclo. Na malha 8, os 3,80\,ns se dividem em 0,82 na memória de
-instruções, 0,77 na leitura dos registradores, 0,86 na unidade aritmética, 0,76 no controle e no próximo
-endereço e 0,59 nos próprios \emph{flip-flops} e na margem do clock.
-
-No primeiro período que não fecha, os piores caminhos são da CPU, e nenhum caminho interno do DMA ou da malha
-falha. Por isso \textbf{aumentar a malha não baixa a
-frequência do sistema}. Para subir o clock, o trabalho é na CPU: dividir a instrução em estágios. Um estágio só para
-buscar a instrução já seria necessário com uma SRAM comum, que entrega o dado no ciclo seguinte ao do endereço.
-
-A folga dentro do sistema não mostra até onde cada bloco iria, porque a ferramenta para de otimizar um caminho
-assim que ele cabe. Para saber o limite da malha, o acelerador também foi sintetizado sozinho.}
-\newcommand{\textoAcelerador}{%
-Sozinho, o acelerador aceita um clock perto do dobro do clock do sistema. O caminho mais longo dele é a conta
-de um elemento de processamento: multiplicar, somar a parcial que vem de cima e guardar. A malha maior fica um
-pouco mais lenta porque a soma tem mais bits e os sinais de controle alcançam mais elementos.
-
-Essa folga não é aproveitada, e dar um clock próprio à malha não resolveria: ela já passa mais de 95\% do tempo
-esperando dados.}
-\newcommand{\textoTrade}{%
-Da malha 2 para a malha 8 são 16 vezes mais multiplicadores. O acelerador cresce \razaoAccOito{} vezes, a área
-do sistema sobe \razaoAreaOito{} vezes e o tempo cai \ganhoTOito{} vezes. As duas formas de olhar a conta levam a
-lugares diferentes:
-\begin{itemize}
-\item \textbf{Pelo sistema inteiro, a malha 8 compensa.} CPU, DMA e interconexão custam o mesmo em qualquer
-configuração, e a malha maior dilui esse custo. O produto área $\times$ tempo, que mede quanto silício se gasta
-por multiplicação, fica \ganhoAreaTempoOito{} vezes menor na malha 8 do que na malha 2.
-\item \textbf{Pelo acelerador, o retorno diminui.} São \razaoAccOito{} vezes mais área para
-\ganhoTOito{} vezes mais velocidade, porque os dados não chegam no ritmo em que a malha consegue usá-los.
-\end{itemize}
-
-A malha 4 é o meio-termo: \ganhoTQuatro{} vezes mais rápida que a malha 2 com \razaoAreaQuatro{} vez a área. Se a área
-for o limite, é a escolha natural.}
-\newcommand{\textoConclusoes}{%
-\begin{itemize}
-\item \textbf{O sistema atende o que foi pedido.} A CPU configura e dá a partida, o DMA faz todo o transporte sem
-ajuda, e $C$ é igual ao do modelo de referência em \nOps{} multiplicações, nas três malhas e nas três larguras.
-\item \textbf{Paralelismo só rende se os dados chegarem.} Com 16 vezes mais multiplicadores o ganho foi de
-\ganhoTOito{} vezes. Na malha 8, a malha trabalha em \fracOito{} do tempo. O resto é o DMA movendo um elemento por vez
-por um barramento que atende um pedido por vez.
-\item \textbf{A área cresce com a malha, e o clock do sistema não cai.} O acelerador vai de \fracAccDois{} a \fracAccOito{} da
-área sem memórias. O clock é de \fmaxOito{}\,MHz nas três, porque quem o limita é a CPU, que executa cada
-instrução em um ciclo. Sozinho, o acelerador cai de \accFmaxDois{} para \accFmaxOito{}\,MHz da malha 2 para a 8. Essa queda
-só apareceria no sistema se a CPU deixasse de ser o limite.
-\item \textbf{O próximo investimento é no transporte, não na malha.} O DMA lê um elemento de 8 bits por acesso, e
-cabem quatro na palavra do barramento. Na malha 8 são 128 leituras de 6 ciclos, metade do tempo total. Com quatro
-elementos por leitura seriam 32, e a operação cairia de \ciclosOito{} para cerca de 960 ciclos, 1,6 vez mais rápido. É
-uma conta feita sobre as medidas, e não uma medida. Uma malha $16 \times 16$ quadruplicaria o acelerador para ficar
-ainda mais tempo parada.
-\end{itemize}}
+% Caminho crítico do sistema na configuração 8 x 8, em ns (07.Synthesis/runs/soc_n8_p3800)
+\newcommand{\ccMem}{0,82}
+\newcommand{\ccReg}{0,77}
+\newcommand{\ccUla}{0,86}
+\newcommand{\ccPc}{0,76}
+\newcommand{\ccFf}{0,59}

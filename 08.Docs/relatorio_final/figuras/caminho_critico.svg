@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1806" height="196" viewBox="0 0 1806 196"><defs><marker id="c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#33508F"/></marker><marker id="m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C2385A"/></marker><marker id="n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#333333"/></marker><marker id="r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B03030"/></marker><pattern id="hach" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#FFF4D6"/><line x1="0" y1="0" x2="0" y2="14" stroke="#B7791F" stroke-width="3" stroke-opacity=".45"/></pattern></defs>
+<rect x="1.5" y="10" width="386.7157894736842" height="92" rx="8" fill="#E6ECF7" stroke="#33508F" stroke-width="2"/>
+<text x="194.8578947368421" y="68" font-family="Calibri" font-size="34" fill="#1B2A4A" font-weight="700" text-anchor="middle">0,82 ns</text>
+<text x="194.8578947368421" y="138" font-family="Calibri" font-size="26" fill="#1B2A4A" font-weight="400" text-anchor="middle">Memória de instruções</text>
+<rect x="391.2157894736842" y="10" width="362.9526315789474" height="92" rx="8" fill="#FDF0E2" stroke="#B8681E" stroke-width="2"/>
+<text x="572.6921052631578" y="68" font-family="Calibri" font-size="34" fill="#1B2A4A" font-weight="700" text-anchor="middle">0,77 ns</text>
+<text x="572.6921052631578" y="138" font-family="Calibri" font-size="26" fill="#1B2A4A" font-weight="400" text-anchor="middle">Banco de registradores</text>
+<rect x="757.1684210526316" y="10" width="405.7263157894737" height="92" rx="8" fill="#FDF0E2" stroke="#B8681E" stroke-width="2"/>
+<text x="960.0315789473684" y="68" font-family="Calibri" font-size="34" fill="#1B2A4A" font-weight="700" text-anchor="middle">0,86 ns</text>
+<text x="960.0315789473684" y="138" font-family="Calibri" font-size="26" fill="#1B2A4A" font-weight="400" text-anchor="middle">Unidade aritmética</text>
+<rect x="1165.8947368421054" y="10" width="358.20000000000005" height="92" rx="8" fill="#FDF0E2" stroke="#B8681E" stroke-width="2"/>
+<text x="1344.9947368421053" y="68" font-family="Calibri" font-size="34" fill="#1B2A4A" font-weight="700" text-anchor="middle">0,76 ns</text>
+<text x="1344.9947368421053" y="138" font-family="Calibri" font-size="26" fill="#1B2A4A" font-weight="400" text-anchor="middle">Controle e próximo PC</text>
+<rect x="1527.0947368421055" y="10" width="277.40526315789475" height="92" rx="8" fill="#F4F5F7" stroke="#5B6472" stroke-width="2"/>
+<text x="1665.7973684210529" y="68" font-family="Calibri" font-size="34" fill="#1B2A4A" font-weight="700" text-anchor="middle">0,59 ns</text>
+<text x="1665.7973684210529" y="138" font-family="Calibri" font-size="26" fill="#1B2A4A" font-weight="400" text-anchor="middle">Flip-flops e margem</text>
+<path d="M4 172 L1802 172" fill="none" stroke="#333333" stroke-width="2" stroke-linejoin="round" marker-start="url(#n)" marker-end="url(#n)"/>
+<rect x="708" y="152" width="390" height="42" rx="0" fill="#FFFFFF"/>
+<text x="903" y="184" font-family="Calibri" font-size="29" fill="#1B2A4A" font-weight="700" text-anchor="middle">período de clock: 3,80 ns</text>
+</svg>

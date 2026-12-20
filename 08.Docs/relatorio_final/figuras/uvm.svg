@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1806" height="770" viewBox="-3 -3 1812 776"><defs><marker id="c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#33508F"/></marker><marker id="m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C2385A"/></marker><marker id="n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#333333"/></marker><marker id="r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B03030"/></marker><pattern id="hach" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#FFF4D6"/><line x1="0" y1="0" x2="0" y2="14" stroke="#B7791F" stroke-width="3" stroke-opacity=".45"/></pattern></defs>
+<rect x="0" y="0" width="1806" height="56" rx="10" fill="#F4F5F7" stroke="#5B6472" stroke-width="2"/>
+<text x="903.0" y="36.32" font-family="Calibri" font-size="26" fill="#1B2A4A" font-weight="700" text-anchor="middle">Teste: seleciona o cenário, constrói o ambiente e inicia a sequência</text>
+<rect x="0" y="78" width="1806" height="400" rx="14" fill="none" stroke="#177A7A" stroke-width="2" stroke-dasharray="9 7"/>
+<path d="M140 56 L140 112" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<text x="310" y="108" font-family="Calibri" font-size="24" fill="#177A7A" font-weight="700" text-anchor="start">ambiente UVM</text>
+<rect x="24" y="120" width="232" height="92" rx="10" fill="#E3F4F4" stroke="#177A7A" stroke-width="2"/>
+<text x="140.0" y="160.64" font-family="Calibri" font-size="27" fill="#1B2A4A" font-weight="700" text-anchor="middle">Sequência</text>
+<text x="140.0" y="188.64" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">uma multiplicação</text>
+<rect x="296" y="126" width="520" height="330" rx="12" fill="none" stroke="#177A7A" stroke-width="2" stroke-dasharray="9 7"/>
+<text x="796" y="158" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="end">agente da multiplicação</text>
+<path d="M256 190 L312 190" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<rect x="320" y="170" width="220" height="66" rx="10" fill="#E3F4F4" stroke="#177A7A" stroke-width="2"/>
+<text x="430.0" y="211.32" font-family="Calibri" font-size="26" fill="#1B2A4A" font-weight="700" text-anchor="middle">Sequencer</text>
+<path d="M430 236 L430 292" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<rect x="320" y="300" width="220" height="132" rx="10" fill="#E3F4F4" stroke="#177A7A" stroke-width="2"/>
+<text x="430.0" y="346.64" font-family="Calibri" font-size="27" fill="#1B2A4A" font-weight="700" text-anchor="middle">Driver</text>
+<text x="430.0" y="374.64" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">escreve A, B e</text>
+<text x="430.0" y="402.64" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">parâmetros</text>
+<rect x="572" y="300" width="220" height="132" rx="10" fill="#E3F4F4" stroke="#177A7A" stroke-width="2"/>
+<text x="682.0" y="346.64" font-family="Calibri" font-size="27" fill="#1B2A4A" font-weight="700" text-anchor="middle">Monitor</text>
+<text x="682.0" y="374.64" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">observação:</text>
+<text x="682.0" y="402.64" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">C e status</text>
+<path d="M792 366 L846 366 L846 170 L888 170" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M846 250 L1256 250 L1256 190 L1312 190" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M846 314 L888 314" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<circle cx="846" cy="250" r="6" fill="#333333"/><circle cx="846" cy="314" r="6" fill="#333333"/>
+<text x="1060" y="242" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">operação observada</text>
+<rect x="896" y="106" width="340" height="108" rx="10" fill="#E3F4F4" stroke="#177A7A" stroke-width="2"/>
+<circle cx="930" cy="138" r="22" fill="#177A7A"/>
+<text x="930" y="146" font-family="Calibri" font-size="25" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="1080" y="147" font-family="Calibri" font-size="26" fill="#1B2A4A" font-weight="700" text-anchor="middle">Modelo de referência</text>
+<text x="1066" y="186" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">calcula a matriz C esperada</text>
+<path d="M1236 146 L1312 146" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<rect x="896" y="270" width="340" height="88" rx="10" fill="#E3F4F4" stroke="#177A7A" stroke-width="2"/>
+<text x="1066.0" y="308.32" font-family="Calibri" font-size="26" fill="#1B2A4A" font-weight="700" text-anchor="middle">Cobertura</text>
+<text x="1066.0" y="336.32" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">64 combinações de M, K e N</text>
+<rect x="896" y="376" width="340" height="88" rx="10" fill="#E3F4F4" stroke="#177A7A" stroke-width="2"/>
+<text x="1066.0" y="414.32" font-family="Calibri" font-size="26" fill="#1B2A4A" font-weight="700" text-anchor="middle">Agentes de barramento</text>
+<text x="1066.0" y="442.32" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">observam a CPU e o DMA</text>
+<path d="M1236 406 L1276 406 L1276 314 L1312 314" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M1236 436 L1312 436" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<rect x="1320" y="106" width="462" height="108" rx="10" fill="#E3F4F4" stroke="#177A7A" stroke-width="2"/>
+<circle cx="1360" cy="160.0" r="25" fill="#177A7A"/>
+<text x="1360" y="168.0" font-family="Calibri" font-size="25" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="1402" y="154.0" font-family="Calibri" font-size="27" fill="#1B2A4A" font-weight="700" text-anchor="start">Scoreboard</text>
+<text x="1402" y="187.0" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="start">C, status e restante da memória</text>
+<rect x="1320" y="270" width="462" height="88" rx="10" fill="#E3F4F4" stroke="#177A7A" stroke-width="2"/>
+<circle cx="1360" cy="314.0" r="25" fill="#177A7A"/>
+<text x="1360" y="322.0" font-family="Calibri" font-size="25" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="1402" y="308.0" font-family="Calibri" font-size="27" fill="#1B2A4A" font-weight="700" text-anchor="start">Verificador de autonomia</text>
+<text x="1402" y="341.0" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="start">a CPU não acessa as matrizes</text>
+<rect x="1320" y="376" width="462" height="88" rx="10" fill="#E3F4F4" stroke="#177A7A" stroke-width="2"/>
+<text x="1551.0" y="414.32" font-family="Calibri" font-size="26" fill="#1B2A4A" font-weight="700" text-anchor="middle">Cobertura do barramento</text>
+<text x="1551.0" y="442.32" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">rotas e respostas</text>
+<path d="M370 432 L370 568" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<text x="354" y="510" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="end">escrita direta</text>
+<text x="354" y="538" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="end">na memória</text>
+<path d="M490 432 L490 568" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)" stroke-dasharray="9 7"/>
+<text x="506" y="510" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="start">sem a CPU:</text>
+<text x="506" y="538" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="start">pelo barramento</text>
+<path d="M730 576 L730 440" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<text x="746" y="524" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="start">C e status</text>
+<path d="M1066 576 L1066 472" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<text x="1082" y="524" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="start">leituras e escritas</text>
+<rect x="0" y="576" width="1806" height="190" rx="14" fill="#FDECEF" stroke="#C2385A" stroke-width="2"/>
+<text x="24" y="614" font-family="Calibri" font-size="27" fill="#1B2A4A" font-weight="700" text-anchor="start">Projeto sob verificação, em duas configurações</text>
+<rect x="24" y="634" width="560" height="112" rx="10" fill="#FFFFFF" stroke="#C2385A" stroke-width="1.5"/>
+<text x="304.0" y="684.14" font-family="Calibri" font-size="27" fill="#1B2A4A" font-weight="700" text-anchor="middle">Com a CPU</text>
+<text x="304.0" y="713.14" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">a CPU executa o firmware e programa o DMA</text>
+<rect x="608" y="634" width="560" height="112" rx="10" fill="#FFFFFF" stroke="#C2385A" stroke-width="1.5" stroke-dasharray="9 7"/>
+<text x="888.0" y="684.14" font-family="Calibri" font-size="27" fill="#1B2A4A" font-weight="700" text-anchor="middle">Sem a CPU</text>
+<text x="888.0" y="713.14" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">o driver programa o DMA</text>
+<rect x="1192" y="634" width="590" height="112" rx="10" fill="#FFF4D6" stroke="#B7791F" stroke-width="2"/>
+<circle cx="1232" cy="690" r="25" fill="#177A7A"/>
+<text x="1232" y="698" font-family="Calibri" font-size="25" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="1274" y="684" font-family="Calibri" font-size="27" fill="#1B2A4A" font-weight="700" text-anchor="start">Asserções do AXI4-Lite e do sistema</text>
+<text x="1274" y="717" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="start">avaliadas a cada ciclo</text>
+</svg>

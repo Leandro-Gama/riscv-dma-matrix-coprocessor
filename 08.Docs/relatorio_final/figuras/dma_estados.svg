@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1806" height="770" viewBox="-2 -2 1810 774"><defs><marker id="c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#33508F"/></marker><marker id="m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#C2385A"/></marker><marker id="n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#333333"/></marker><marker id="r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B03030"/></marker><pattern id="hach" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#FFF4D6"/><line x1="0" y1="0" x2="0" y2="14" stroke="#B7791F" stroke-width="3" stroke-opacity=".45"/></pattern></defs>
+<rect x="0" y="20" width="206" height="78" rx="10" fill="#F4F5F7" stroke="#5B6472" stroke-width="2.4"/>
+<text x="103.0" y="54" font-family="Consolas" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">IDLE</text>
+<text x="103.0" y="82" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">aguarda START</text>
+<rect x="267" y="20" width="206" height="78" rx="10" fill="#F4F5F7" stroke="#5B6472" stroke-width="2.4"/>
+<text x="370.0" y="54" font-family="Consolas" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">INIT</text>
+<text x="370.0" y="82" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">zera contadores</text>
+<rect x="533" y="20" width="206" height="78" rx="10" fill="#FDECEF" stroke="#C2385A" stroke-width="2.4"/>
+<text x="636.0" y="54" font-family="Consolas" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">CLEAR</text>
+<text x="636.0" y="82" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">limpa erro anterior</text>
+<rect x="533" y="160" width="206" height="78" rx="10" fill="#F4F5F7" stroke="#5B6472" stroke-width="2.4"/>
+<text x="636.0" y="194" font-family="Consolas" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">SETUP_B</text>
+<text x="636.0" y="222" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">prepara bloco de B</text>
+<rect x="533" y="300" width="206" height="78" rx="10" fill="#F4F5F7" stroke="#5B6472" stroke-width="2.4"/>
+<text x="636.0" y="334" font-family="Consolas" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">SETUP_A</text>
+<text x="636.0" y="362" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">prepara bloco de A</text>
+<rect x="800" y="230" width="206" height="78" rx="10" fill="#E6ECF7" stroke="#33508F" stroke-width="2.4"/>
+<text x="903.0" y="264" font-family="Consolas" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">GATHER</text>
+<text x="903.0" y="292" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">lê 1 elemento</text>
+<rect x="1067" y="230" width="206" height="78" rx="10" fill="#FDECEF" stroke="#C2385A" stroke-width="2.4"/>
+<text x="1170.0" y="264" font-family="Consolas" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">IN_WRITE</text>
+<text x="1170.0" y="292" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">escreve a palavra</text>
+<rect x="1333" y="160" width="206" height="78" rx="10" fill="#FDECEF" stroke="#C2385A" stroke-width="2.4"/>
+<text x="1436.0" y="194" font-family="Consolas" font-size="21" fill="#1B2A4A" font-weight="700" text-anchor="middle">LOAD</text>
+<text x="1436.0" y="222" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">carrega os pesos</text>
+<rect x="1333" y="300" width="206" height="78" rx="10" fill="#FDECEF" stroke="#C2385A" stroke-width="2.4"/>
+<text x="1436.0" y="334" font-family="Consolas" font-size="23" fill="#1B2A4A" font-weight="700" text-anchor="middle">START</text>
+<text x="1436.0" y="362" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">inicia o cálculo</text>
+<rect x="1600" y="230" width="206" height="78" rx="10" fill="#FDECEF" stroke="#C2385A" stroke-width="2.4"/>
+<text x="1703.0" y="264" font-family="Consolas" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">POLL</text>
+<text x="1703.0" y="292" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">lê o status</text>
+<rect x="1600" y="500" width="206" height="78" rx="10" fill="#F4F5F7" stroke="#5B6472" stroke-width="2.4"/>
+<text x="1703.0" y="534" font-family="Consolas" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">SETUP_C</text>
+<text x="1703.0" y="562" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">prepara bloco de C</text>
+<rect x="1333" y="500" width="206" height="78" rx="10" fill="#FDECEF" stroke="#C2385A" stroke-width="2.4"/>
+<text x="1436.0" y="534" font-family="Consolas" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">OUT_READ</text>
+<text x="1436.0" y="562" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">lê 1 resultado</text>
+<rect x="1333" y="650" width="206" height="78" rx="10" fill="#E6ECF7" stroke="#33508F" stroke-width="2.4"/>
+<text x="1436.0" y="684" font-family="Consolas" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">C_READ</text>
+<text x="1436.0" y="712" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">lê o C parcial</text>
+<rect x="1067" y="500" width="206" height="78" rx="10" fill="#E6ECF7" stroke="#33508F" stroke-width="2.4"/>
+<text x="1170.0" y="534" font-family="Consolas" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">C_WRITE</text>
+<text x="1170.0" y="562" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">escreve 1 elem.</text>
+<rect x="800" y="500" width="206" height="78" rx="10" fill="#F4F5F7" stroke="#5B6472" stroke-width="2.4"/>
+<text x="903.0" y="534" font-family="Consolas" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">NEXT_TILE</text>
+<text x="903.0" y="562" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">avança de bloco</text>
+<rect x="533" y="500" width="206" height="78" rx="10" fill="#F4F5F7" stroke="#5B6472" stroke-width="2.4"/>
+<text x="636.0" y="534" font-family="Consolas" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">FINISH</text>
+<text x="636.0" y="562" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">ativa DONE</text>
+<rect x="267" y="500" width="206" height="78" rx="10" fill="#F4F5F7" stroke="#5B6472" stroke-width="2.4"/>
+<text x="370.0" y="534" font-family="Consolas" font-size="24" fill="#1B2A4A" font-weight="700" text-anchor="middle">FAIL</text>
+<text x="370.0" y="562" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="middle">DONE e ERROR</text>
+<path d="M206 59 L261 59" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M473 59 L527 59" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M636.0 98 L636.0 154" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M370.0 98 L370.0 494" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M739 199 L770 199 L770 255 L794 255" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M739 339 L770 339 L770 283 L794 283" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M1006 269 L1061 269" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M860.0 308 L860.0 336 L946.0 336 L946.0 314" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M1170.0 230 L1170.0 196 L903.0 196 L903.0 224" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M1273 255 L1303 255 L1303 199 L1327 199" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M1273 283 L1303 283 L1303 339 L1327 339" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M1539 199 L1570 199 L1570 255 L1594 255" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M1539 339 L1570 339 L1570 283 L1594 283" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M1660.0 230 L1660.0 196 L1746.0 196 L1746.0 224" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M1746.0 308 L1746.0 494" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M1660.0 308 L1660.0 420 L662.0 420 L662.0 384" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M1600 539 L1545 539" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M1333 539 L1279 539" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M1170.0 500 L1170.0 466 L1436.0 466 L1436.0 494" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M1436.0 578 L1436.0 644" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M1333 689 L1170.0 689 L1170.0 584" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M1067 539 L1012 539" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M903.0 500 L903.0 466 L610.0 466 L610.0 384" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M800 539 L745 539" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M903.0 578 L903.0 620 L501 620 L501 199 L527 199" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<path d="M267 539 L103.0 539 L103.0 104" fill="none" stroke="#333333" stroke-width="3" stroke-linejoin="round" marker-end="url(#n)"/>
+<text x="356.0" y="290" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="400" text-anchor="end">dimensão zero</text>
+<text x="370.0" y="608" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="400" text-anchor="middle">ou erro em qualquer</text>
+<text x="370.0" y="634" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="400" text-anchor="middle">transação</text>
+<text x="117.0" y="440" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="400" text-anchor="start">FINISH e FAIL</text>
+<text x="117.0" y="466" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="400" text-anchor="start">retornam a IDLE</text>
+<text x="903.0" y="364" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="400" text-anchor="middle">mesma palavra</text>
+<text x="1036.5" y="184" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="400" text-anchor="middle">há mais elementos</text>
+<text x="1703.0" y="184" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="400" text-anchor="middle">até DONE</text>
+<text x="1733.0" y="466" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="400" text-anchor="end">fim do cálculo</text>
+<text x="1169.5" y="408" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="400" text-anchor="middle">pesos carregados: bloco de A</text>
+<text x="1303.0" y="456" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="400" text-anchor="middle">há mais elementos</text>
+<text x="1450.0" y="620" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="400" text-anchor="start">a partir do 2º bloco de K</text>
+<text x="1251.5" y="716" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="400" text-anchor="middle">soma e escreve</text>
+<text x="769.5" y="456" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="400" text-anchor="middle">há mais linhas de A</text>
+<text x="769.5" y="648" font-family="Calibri" font-size="24" fill="#1B2A4A" font-weight="400" text-anchor="middle">há mais blocos de B</text>
+<rect x="0" y="738" width="26" height="26" rx="5" fill="#FDECEF" stroke="#C2385A" stroke-width="2.4"/>
+<text x="38" y="759" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="start">acesso ao acelerador</text>
+<rect x="270" y="738" width="26" height="26" rx="5" fill="#E6ECF7" stroke="#33508F" stroke-width="2.4"/>
+<text x="308" y="759" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="start">acesso à memória de dados</text>
+<rect x="590" y="738" width="26" height="26" rx="5" fill="#F4F5F7" stroke="#5B6472" stroke-width="2.4"/>
+<text x="628" y="759" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="start">um ciclo, sem barramento</text>
+<text x="1806" y="759" font-family="Calibri" font-size="24" fill="#555555" font-weight="400" text-anchor="end">Transições das posições de borda omitidas.</text>
+</svg>
